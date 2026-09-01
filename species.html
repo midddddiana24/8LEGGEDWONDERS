@@ -4,9 +4,8 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Species Guide — 8 Legged Wonders</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
 <style>
 :root{--void:#020205;--crimson:#8B0000;--blood:#C40000;--ember:#FF4500;--amber:#C5A028;--ash:#E8DFCF;--ghost:#8A8A8A;--glass:rgba(255,255,255,0.03);--glass-b:rgba(255,255,255,0.07);--ease:cubic-bezier(0.32,0.72,0,1);}
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -217,51 +216,28 @@ footer{border-top:1px solid var(--glass-b);padding:40px 24px 28px;}
   </div>
 </footer>
 </div>
+<script src="js/ambient.js"></script>
 <script>
 (function(){
-gsap.registerPlugin(ScrollTrigger);
-const canvas=document.getElementById('c');
-const W=()=>window.innerWidth,H=()=>window.innerHeight;
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setSize(W(),H());renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
-const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(55,W()/H(),0.1,100);
-camera.position.set(4,3,8);camera.lookAt(0,0,0);
-scene.add(new THREE.AmbientLight(0x0a0510,2.5));
-const kL=new THREE.DirectionalLight(0xfff0d8,2);kL.position.set(4,8,5);scene.add(kL);
-const rL=new THREE.PointLight(0x8B0000,5,22);rL.position.set(-5,2,3);scene.add(rL);
-const fL=new THREE.PointLight(0xff1500,1.8,6);fL.position.set(0,0.5,4.5);scene.add(fL);
-function bm(c){return new THREE.MeshStandardMaterial({color:c||0x1c0905,roughness:0.88,metalness:0.14});}
-const sp=new THREE.Group();scene.add(sp);
-const ab=new THREE.Mesh(new THREE.SphereGeometry(0.85,32,32),bm());ab.scale.set(0.95,0.85,1.42);ab.position.set(0,0,-1.7);sp.add(ab);
-const cp=new THREE.Mesh(new THREE.SphereGeometry(0.72,32,32),bm(0x200a06));cp.scale.set(1,0.76,1.15);cp.position.set(0,0.1,0.4);sp.add(cp);
-const eM=new THREE.MeshStandardMaterial({color:0x050101,emissive:0xff1200,emissiveIntensity:4,roughness:0.05,metalness:0.95});
-[[-0.19,0.53,1.18],[0.19,0.53,1.18]].forEach(([x,y,z])=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.048,10,10),eM);e.position.set(x,y,z);sp.add(e);});
-const lC=[{z:0.7,r:3.1},{z:0.3,r:3.3},{z:-0.1,r:3.2},{z:-0.45,r:2.8}];
-lC.forEach(({z,r})=>[-1,1].forEach(s=>{
-  const pts=[new THREE.Vector3(s*.6,.05,z),new THREE.Vector3(s*1.15,.48,z+s*.1),new THREE.Vector3(s*1.9,.58,z),new THREE.Vector3(s*r,-.05,z-.2)];
-  const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),14,0.065,7,false),bm(0x1a0804));sp.add(m);
-}));
-sp.position.x=-4;sp.rotation.y=0.5;
-const clk=new THREE.Clock();
-(function animate(){
-  requestAnimationFrame(animate);
-  const t=clk.getElapsedTime();
-  sp.rotation.y=0.5+Math.sin(t*.25)*0.12;
-  sp.rotation.x=Math.sin(t*.18)*0.05;
-  fL.intensity=1.8+Math.sin(t*2.1)*0.5;
-  renderer.render(scene,camera);
-})();
-window.addEventListener('resize',()=>{camera.aspect=W()/H();camera.updateProjectionMatrix();renderer.setSize(W(),H());});
-
 // Scroll reveal
 const obs=new IntersectionObserver(entries=>{
   entries.forEach((e,i)=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});
 },{threshold:0.1});
 document.querySelectorAll('.sp-card,.sp-stat').forEach((c,i)=>{c.style.transitionDelay=(i%3)*0.1+'s';obs.observe(c);});
-['#ss1','#ss2','#ss3'].forEach((id,i)=>{
-  ScrollTrigger.create({trigger:id,start:'top 80%',onEnter:()=>gsap.to(id,{opacity:1,y:0,duration:0.9,ease:'expo.out',delay:i*0.1})});
-});
+
+// Animations (GSAP optional)
+function initAnims(){
+  if(!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from('.pg-eyebrow',{opacity:0,y:16,duration:0.8,ease:'expo.out',delay:0.2});
+  gsap.from('.pg-h1',{opacity:0,y:40,duration:1.0,ease:'expo.out',delay:0.35});
+  gsap.from('.pg-sub',{opacity:0,y:24,duration:0.9,ease:'expo.out',delay:0.5});
+  ['#ss1','#ss2','#ss3'].forEach((id,i)=>{
+    ScrollTrigger.create({trigger:id,start:'top 80%',onEnter:()=>gsap.to(id,{opacity:1,y:0,duration:0.9,ease:'expo.out',delay:i*0.1})});
+  });
+}
+if(window.gsap&&window.ScrollTrigger){initAnims();}
+else{window.addEventListener('load',initAnims);}
 })();
 </script>
 </body>

@@ -6,9 +6,8 @@
 <title>8 Legged Wonders — Premium Tarantula Collectors</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
 <style>
 :root {
   --void:#020205; --crimson:#8B0000; --blood:#C40000; --ember:#FF4500;
@@ -111,10 +110,11 @@ body{
 
 /* ===== HERO ===== */
 .hero{
-  min-height:100dvh;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  text-align:center;padding:120px 24px 80px;position:relative;
+  min-height:100dvh;display:grid;
+  grid-template-columns:1.15fr 1fr;align-items:center;
+  padding:140px 48px 90px;position:relative;gap:40px;
 }
+.hero-left{max-width:640px;position:relative;z-index:2;}
 .hero-eyebrow{
   display:inline-flex;align-items:center;gap:8px;
   background:rgba(139,0,0,0.12);border:1px solid rgba(139,0,0,0.35);
@@ -130,19 +130,104 @@ body{
 @keyframes blink{0%,90%,100%{opacity:1}95%{opacity:0}}
 .hero-h1{
   font-family:'Cormorant Garamond',serif;
-  font-size:clamp(54px,9.5vw,128px);font-weight:300;line-height:0.90;
+  font-size:clamp(56px,8.5vw,110px);font-weight:300;line-height:0.92;
   letter-spacing:-0.025em;color:var(--ash);
   margin-bottom:28px;opacity:0;transform:translateY(40px);
 }
 .hero-h1 em{font-style:italic;color:var(--ember);}
 .hero-sub{
   font-size:clamp(14px,1.8vw,17px);color:var(--ghost);font-weight:300;
-  max-width:440px;line-height:1.8;margin:0 auto 48px;
+  max-width:460px;line-height:1.8;margin:0 auto 44px;
   opacity:0;transform:translateY(24px);
 }
+.hero-sub{margin-left:0;}
 .hero-btns{
-  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  display:flex;gap:14px;flex-wrap:wrap;
   opacity:0;transform:translateY(16px);
+}
+.hero-trust{
+  display:flex;gap:28px;margin-top:44px;flex-wrap:wrap;
+  opacity:0;transform:translateY(16px);
+}
+.hero-trust-item{display:flex;align-items:center;gap:10px;}
+.hero-trust-item .chk{width:20px;height:20px;}
+.hero-trust-item span{
+  font-size:11px;color:var(--ghost);letter-spacing:0.06em;
+}
+/* Hero showcase */
+.hero-right{position:relative;z-index:2;opacity:0;transform:translateX(48px) scale(0.96);}
+.hero-frame{
+  position:relative;border-radius:26px;overflow:hidden;
+  aspect-ratio:4/5;border:1px solid var(--glass-b);
+  box-shadow:0 40px 120px rgba(139,0,0,0.22);
+}
+.hero-frame::before{
+  content:'';position:absolute;inset:0;z-index:2;
+  background:linear-gradient(to top,rgba(2,2,5,0.55),transparent 45%);
+}
+.hero-frame img{
+  width:100%;height:100%;object-fit:cover;
+  transform:scale(1.04);
+  transition:transform 1.2s var(--ease);
+}
+.hero-frame:hover img{transform:scale(1.09);}
+.hero-frame-tag{
+  position:absolute;bottom:20px;left:20px;right:20px;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(2,2,5,0.72);backdrop-filter:blur(16px);
+  border:1px solid var(--glass-b);border-radius:16px;
+  padding:14px 18px;
+}
+.hero-frame-tag .t-name{
+  font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--ash);
+}
+.hero-frame-tag .t-lat{
+  font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ember);
+  letter-spacing:0.09em;margin-top:2px;
+}
+.hero-frame-tag .t-price{
+  font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--amber);
+  white-space:nowrap;
+}
+.hero-chip{
+  position:absolute;z-index:4;background:rgba(2,2,5,0.8);
+  backdrop-filter:blur(14px);border:1px solid var(--glass-b);
+  border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;
+  font-size:11px;color:var(--ash);letter-spacing:0.04em;white-space:nowrap;
+  box-shadow:0 12px 40px rgba(0,0,0,0.4);
+}
+.hero-chip .dot{
+  width:7px;height:7px;border-radius:50%;background:#3ddc84;
+  box-shadow:0 0 8px rgba(61,220,132,0.8);
+}
+.hero-chip b{color:var(--amber);font-weight:600;}
+.chip-a{top:26px;left:-26px;animation:chipFloat 5s ease-in-out infinite;}
+.chip-b{bottom:110px;right:-22px;animation:chipFloat 6.5s ease-in-out 0.8s infinite;}
+@keyframes chipFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+.hero-halo{
+  position:absolute;right:-8%;top:8%;width:60%;aspect-ratio:1;z-index:1;
+  background:radial-gradient(ellipse at center,rgba(139,0,0,0.18),transparent 65%);
+  pointer-events:none;
+}
+.scroll-hint{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--ghost);font-size:9px;letter-spacing:0.25em;text-transform:uppercase;
+  opacity:0;
+}
+.scroll-line{
+  width:1px;height:36px;
+  background:linear-gradient(to bottom,var(--ghost),transparent);
+  animation:scrollAnim 2s ease-in-out infinite;
+}
+@keyframes scrollAnim{
+  0%{opacity:0;transform:scaleY(0);transform-origin:top}
+  50%{opacity:1;transform:scaleY(1);transform-origin:top}
+  50.1%{transform-origin:bottom}
+  100%{opacity:0;transform:scaleY(0);transform-origin:bottom}
 }
 .btn-p{
   background:var(--crimson);color:var(--ash);border:none;border-radius:100px;
@@ -526,6 +611,20 @@ footer{
 }
 
 /* ===== RESPONSIVE ===== */
+@media(max-width:1000px){
+  .hero{
+    grid-template-columns:1fr;padding:130px 24px 90px;
+    text-align:center;gap:56px;
+  }
+  .hero-left{max-width:560px;margin:0 auto;}
+  .hero-sub{margin:0 auto 44px;}
+  .hero-btns{justify-content:center;}
+  .hero-trust{justify-content:center;}
+  .hero-right{max-width:440px;width:100%;margin:0 auto;}
+  .chip-a{left:14px;}
+  .chip-b{right:14px;}
+  .hero-halo{left:50%;transform:translateX(-50%);right:auto;}
+}
 @media(max-width:900px){
   .nav-links,.nav-cart{display:none;}
   .hamburger{display:flex;}
@@ -547,6 +646,7 @@ footer{
   .cb-widget{width:calc(100vw - 32px);right:16px;}
   .cb-float{right:16px;bottom:16px;}
   .shop-head{align-items:flex-start;}
+  .hero-frame-tag{left:14px;right:14px;bottom:14px;}
 }
 </style>
 </head>
@@ -596,23 +696,45 @@ footer{
 
 <!-- ===== HERO ===== -->
 <section class="hero" id="hero">
-  <div class="hero-eyebrow" id="eyebrow">
-    <span class="eye-dot"></span>
-    Premium Tarantula Collection
+  <div class="hero-left">
+    <div class="hero-eyebrow" id="eyebrow">
+      <span class="eye-dot"></span>
+      Premium Tarantula Collection
+    </div>
+    <h1 class="hero-h1" id="heroTitle">
+      Eight Legs.<br><em>One Obsession.</em>
+    </h1>
+    <p class="hero-sub" id="heroSub">
+      Ethically-sourced premium tarantulas for serious collectors.
+      Every specimen documented, certified and cared for.
+    </p>
+    <div class="hero-btns" id="heroBtns">
+      <a href="shop.html" class="btn-p">
+        Explore Collection
+        <span class="ico">→</span>
+      </a>
+      <a href="species.html" class="btn-g">Browse Species</a>
+    </div>
+    <div class="hero-trust" id="heroTrust">
+      <div class="hero-trust-item"><span class="chk">✓</span><span>CITES Certified</span></div>
+      <div class="hero-trust-item"><span class="chk">✓</span><span>Live Arrival Guarantee</span></div>
+      <div class="hero-trust-item"><span class="chk">✓</span><span>30-Day Health Warranty</span></div>
+    </div>
   </div>
-  <h1 class="hero-h1" id="heroTitle">
-    Eight Legs.<br><em>One Obsession.</em>
-  </h1>
-  <p class="hero-sub" id="heroSub">
-    Ethically-sourced premium tarantulas for serious collectors.
-    Every specimen documented, certified and cared for.
-  </p>
-  <div class="hero-btns" id="heroBtns">
-    <a href="shop.html" class="btn-p">
-      Explore Collection
-      <span class="ico">→</span>
-    </a>
-    <a href="species.html" class="btn-g">Browse Species</a>
+  <div class="hero-right" id="heroRight">
+    <div class="hero-halo"></div>
+    <div class="hero-frame">
+      <img src="assets/images/gootysapphire.jpeg" alt="Gooty Sapphire tarantula" id="heroImg">
+      <div class="hero-chip chip-a"><span class="dot"></span> 120+ Species In Stock</div>
+      <div class="hero-chip chip-b">99% <b>Survival Rate</b></div>
+      <div class="hero-frame-tag">
+        <div>
+          <div class="t-name">Gooty Sapphire</div>
+          <div class="t-lat">Poecilotheria metallica</div>
+        </div>
+        <div class="t-price">PHP 129.99</div>
+      </div>
+    </div>
   </div>
   <div class="scroll-hint" id="scrollHint">
     Scroll
@@ -927,486 +1049,109 @@ footer{
 </button>
 
 <!-- ===== SCRIPTS ===== -->
+<script src="js/ambient.js"></script>
 <script>
 (function(){
 'use strict';
 
 /* ─────────────────────────────────────────────
-   THREE.JS — 3D SPIDER SETUP
-───────────────────────────────────────────── */
-const canvas = document.getElementById('c');
-const W = ()=>window.innerWidth, H = ()=>window.innerHeight;
-
-const renderer = new THREE.WebGLRenderer({
-  canvas, antialias:true, alpha:true
-});
-renderer.setSize(W(),H());
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-renderer.outputEncoding = THREE.sRGBEncoding;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.3;
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(50, W()/H(), 0.1, 100);
-camera.position.set(0, 2.8, 9.5);
-camera.lookAt(0, 0, 0);
-
-/* ─── LIGHTS ─── */
-const ambL = new THREE.AmbientLight(0x0a0510, 2.5);
-scene.add(ambL);
-
-const keyL = new THREE.DirectionalLight(0xfff0d8, 2.2);
-keyL.position.set(3, 9, 6);
-scene.add(keyL);
-
-const rimL = new THREE.PointLight(0x8B0000, 5.0, 28);
-rimL.position.set(6, 1.5, 3);
-scene.add(rimL);
-
-const rimL2 = new THREE.PointLight(0x6B0000, 3.5, 28);
-rimL2.position.set(-6, -0.5, 2);
-scene.add(rimL2);
-
-const faceL = new THREE.PointLight(0xff1500, 2.0, 7);
-faceL.position.set(0, 0.8, 4.5);
-scene.add(faceL);
-
-const groundL = new THREE.PointLight(0x200008, 1.5, 15);
-groundL.position.set(0, -4, 0);
-scene.add(groundL);
-
-/* ─── MATERIALS ─── */
-function mkBodyMat(col){
-  return new THREE.MeshStandardMaterial({
-    color: col || 0x1c0905, roughness:0.90, metalness:0.12,
-  });
-}
-const eyeMat = new THREE.MeshStandardMaterial({
-  color:0x050101, emissive:0xff1200, emissiveIntensity:4.5,
-  roughness:0.05, metalness:0.95,
-});
-const goldMat = new THREE.MeshStandardMaterial({
-  color:0xC5A028, roughness:0.35, metalness:0.75,
-  emissive:0xC5A028, emissiveIntensity:0.25,
-});
-
-/* ─── SPIDER GROUP ─── */
-const spiderGrp = new THREE.Group();
-scene.add(spiderGrp);
-const parts = []; // {mesh, origPos, origRot, explodeP, explodeR, type, mat0}
-
-function addPart(mesh, eP, eR, type){
-  parts.push({
-    mesh,
-    origPos: mesh.position.clone(),
-    origRot: { x:mesh.rotation.x, y:mesh.rotation.y, z:mesh.rotation.z },
-    explodeP: eP || new THREE.Vector3(),
-    explodeR: eR || { x:0,y:0,z:0 },
-    type: type||'body',
-    mat0: mesh.material
-  });
-  return mesh;
-}
-
-/* ─── ABDOMEN ─── */
-const abdGeo = new THREE.SphereGeometry(1.0, 56, 56);
-const abdomen = new THREE.Mesh(abdGeo, mkBodyMat(0x1c0905));
-abdomen.scale.set(0.96, 0.88, 1.48);
-abdomen.position.set(0, 0.08, -1.95);
-spiderGrp.add(abdomen);
-addPart(abdomen, new THREE.Vector3(0.3,3.2,-5.5), {x:0.5,y:0.1,z:0.35}, 'abdomen');
-
-/* ─── CEPHALOTHORAX ─── */
-const cephGeo = new THREE.SphereGeometry(0.84, 48, 48);
-const ceph = new THREE.Mesh(cephGeo, mkBodyMat(0x200a06));
-ceph.scale.set(1.0, 0.76, 1.18);
-ceph.position.set(0, 0.12, 0.5);
-spiderGrp.add(ceph);
-addPart(ceph, new THREE.Vector3(-0.2,0.6,2.8), {x:-0.35,y:0.05,z:0.12}, 'ceph');
-
-/* ─── PEDIPALPS ─── */
-[-1,1].forEach((s,si)=>{
-  const p0=new THREE.Vector3(s*0.28,-0.05,1.28);
-  const p1=new THREE.Vector3(s*0.48, 0.18,1.70);
-  const p2=new THREE.Vector3(s*0.58,-0.05,2.02);
-  const geo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p0,p1,p2]),8,0.052,6,false);
-  const m=new THREE.Mesh(geo,mkBodyMat());
-  spiderGrp.add(m);
-  addPart(m,new THREE.Vector3(s*4.5,-0.8,3.8),{x:1.3,y:s*0.7,z:s*0.9},'palp');
-});
-
-/* ─── CHELICERAE ─── */
-[-1,1].forEach(s=>{
-  const p0=new THREE.Vector3(s*0.16,-0.05,1.58);
-  const p1=new THREE.Vector3(s*0.22,-0.22,1.90);
-  const geo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p0,p1]),4,0.065,6,false);
-  const m=new THREE.Mesh(geo,mkBodyMat());
-  spiderGrp.add(m);
-  addPart(m,new THREE.Vector3(s*2.8,-1.8,4.8),{x:1.9,y:0.4,z:s*0.6},'chel');
-});
-
-/* ─── EYES (8) ─── */
-const eyeData=[
-  [-0.21,0.60,1.37],[0.21,0.60,1.37],
-  [-0.37,0.53,1.30],[0.37,0.53,1.30],
-  [-0.27,0.43,1.23],[0.27,0.43,1.23],
-  [-0.12,0.41,1.18],[0.12,0.41,1.18],
-];
-eyeData.forEach(([ex,ey,ez],ei)=>{
-  const eGeo=new THREE.SphereGeometry(0.053,12,12);
-  const eye=new THREE.Mesh(eGeo, eyeMat.clone());
-  eye.position.set(ex,ey,ez);
-  spiderGrp.add(eye);
-  addPart(eye,new THREE.Vector3(ex*11,ey*5+2.5,ez+4.5),
-    {x:(Math.random()-0.5)*6,y:(Math.random()-0.5)*6,z:(Math.random()-0.5)*6},'eye');
-});
-
-/* ─── SPINNERETS ─── */
-const spnGeo=new THREE.SphereGeometry(0.11,10,10);
-const spn=new THREE.Mesh(spnGeo,mkBodyMat());
-spn.scale.set(1.3,0.7,1.6);
-spn.position.set(0,-0.16,-3.15);
-spiderGrp.add(spn);
-addPart(spn,new THREE.Vector3(0.5,-3.5,-7),{x:0.5,y:0,z:0.2},'body');
-
-/* ─── 8 LEGS ─── */
-const legCfgs=[
-  {z:0.82,sp:0.95,fd:0.45,ht:0.58,rch:3.3,dz:0.9},
-  {z:0.42,sp:1.05,fd:0.18,ht:0.63,rch:3.55,dz:0.5},
-  {z:0.02,sp:1.05,fd:-0.12,ht:0.60,rch:3.48,dz:0.1},
-  {z:-0.45,sp:0.88,fd:-0.35,ht:0.50,rch:3.15,dz:-0.4},
-];
-const legParts=[];
-legCfgs.forEach((cfg,li)=>{
-  [-1,1].forEach(side=>{
-    const ax=side*0.68, ay=0.04, az=cfg.z;
-    const pts=[
-      new THREE.Vector3(ax, ay, az),
-      new THREE.Vector3(ax+side*0.62, ay+0.28, az+cfg.fd*0.28),
-      new THREE.Vector3(ax+side*1.35, ay+cfg.ht, az+cfg.fd*0.18),
-      new THREE.Vector3(ax+side*2.22, ay+0.28, az+cfg.fd*0.08),
-      new THREE.Vector3(ax+side*cfg.rch, ay-0.28, cfg.dz),
-      new THREE.Vector3(ax+side*(cfg.rch-0.18), ay-0.55, cfg.dz+side*0.08),
-    ];
-    const curve=new THREE.CatmullRomCurve3(pts);
-    const geo=new THREE.TubeGeometry(curve,20,0.088-li*0.012,8,false);
-    const leg=new THREE.Mesh(geo, mkBodyMat(0x1a0804));
-    spiderGrp.add(leg);
-    const sideEx=side*(3.8+Math.random()*1.6);
-    const yEx=(Math.random()-0.5)*2.8;
-    const zEx=(Math.random()-0.5)*3.8;
-    const rnd=()=>(Math.random()-0.5)*Math.PI;
-    const partIdx=addPart(leg,
-      new THREE.Vector3(sideEx,yEx,zEx),
-      {x:rnd(),y:rnd(),z:rnd()}, 'leg');
-    legParts.push(parts[parts.length-1]);
-  });
-});
-
-/* ─── PARTICLE CLOUD ─── */
-const PCNT=400;
-const pPos=new Float32Array(PCNT*3);
-const pCol=new Float32Array(PCNT*3);
-for(let i=0;i<PCNT;i++){
-  const r=5+Math.random()*4;
-  const th=Math.random()*Math.PI*2;
-  const ph=Math.acos(2*Math.random()-1);
-  pPos[i*3]=r*Math.sin(ph)*Math.cos(th);
-  pPos[i*3+1]=r*Math.sin(ph)*Math.sin(th)*.5;
-  pPos[i*3+2]=r*Math.cos(ph);
-  const t=Math.random();
-  pCol[i*3]=0.45+t*0.45;
-  pCol[i*3+1]=t*0.22;
-  pCol[i*3+2]=0;
-}
-const pGeo=new THREE.BufferGeometry();
-pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
-pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
-const pMat=new THREE.PointsMaterial({size:0.055,vertexColors:true,transparent:true,opacity:0,sizeAttenuation:true});
-const particles=new THREE.Points(pGeo,pMat);
-scene.add(particles);
-
-/* ─── WEB LINES (for compliance section) ─── */
-const webGeo=new THREE.BufferGeometry();
-const webPts=[];
-const WC=16;
-for(let i=0;i<WC;i++){
-  const a=(i/WC)*Math.PI*2;
-  for(let r=1;r<4;r++){
-    webPts.push(Math.cos(a)*r,Math.sin(a)*r*0.6,0);
-    webPts.push(Math.cos(a+Math.PI*2/WC)*r,Math.sin(a+Math.PI*2/WC)*r*0.6,0);
-    webPts.push(Math.cos(a)*r,Math.sin(a)*r*0.6,0);
-    webPts.push(Math.cos(a)*(r+1),Math.sin(a)*(r+1)*0.6,0);
-  }
-}
-webGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(webPts),3));
-const webMat=new THREE.LineBasicMaterial({color:0x8B0000,transparent:true,opacity:0});
-const web=new THREE.LineSegments(webGeo,webMat);
-web.position.z=1;
-scene.add(web);
-
-/* ─────────────────────────────────────────────
    GSAP SCROLL ANIMATIONS
-───────────────────────────────────────────── */
-gsap.registerPlugin(ScrollTrigger);
+   ───────────────────────────────────────────── */
+function initAnimations(){
+  gsap.registerPlugin(ScrollTrigger);
 
-/* Hero entry */
-window.addEventListener('load',()=>{
-  const tl=gsap.timeline({delay:0.4});
+  /* Hero entry */
+  const tl=gsap.timeline({delay:0.2});
   tl.to('#eyebrow',{opacity:1,y:0,duration:0.9,ease:'expo.out'})
     .to('#heroTitle',{opacity:1,y:0,duration:1.0,ease:'expo.out'},'-=0.6')
     .to('#heroSub',{opacity:1,y:0,duration:0.9,ease:'expo.out'},'-=0.7')
     .to('#heroBtns',{opacity:1,y:0,duration:0.8,ease:'expo.out'},'-=0.6')
+    .to('#heroTrust',{opacity:1,y:0,duration:0.8,ease:'expo.out'},'-=0.6')
+    .to('#heroRight',{opacity:1,x:0,scale:1,duration:1.2,ease:'expo.out'},'-=1.0')
     .to('#scrollHint',{opacity:1,duration:0.8,ease:'expo.out'},'-=0.4');
-  
-  // Subtle spider entry (scale from 0.7 to 1)
-  gsap.from(spiderGrp.scale,{x:0.7,y:0.7,z:0.7,duration:2.0,ease:'expo.out'});
-});
 
-/* Progress bar */
-ScrollTrigger.create({
-  trigger:'.page', start:'top top', end:'bottom bottom',
-  onUpdate:self=>{ document.getElementById('pbar').style.width=(self.progress*100)+'%'; }
-});
-
-/* ── VIDEO SECTION: Abdomen breathes apart ── */
-ScrollTrigger.create({
-  trigger:'#videoSec', start:'top 60%', end:'top 10%', scrub:1,
-  onUpdate:self=>{
-    const p=self.progress;
-    gsap.set(abdomen.position,{z:-1.95 - p*0.5, y:0.08+p*0.15});
-    gsap.set(camera.position,{x:p*0.8, y:2.8+p*0.2, z:9.5-p*0.8});
-  }
-});
-/* video text reveal */
-ScrollTrigger.create({
-  trigger:'#videoSec', start:'top 70%',
-  onEnter:()=>{
-    gsap.to('#vidText',{opacity:1,x:0,duration:1.0,ease:'expo.out'});
-    gsap.to('#vidWrap',{opacity:1,x:0,duration:1.0,ease:'expo.out',delay:0.15});
-  }
-});
-
-/* ── SHOP SECTION: Legs explode outward ── */
-ScrollTrigger.create({
-  trigger:'#shopSec', start:'top 65%',
-  onEnter:()=>{
-    pMat.opacity=0.35;
-    // Legs fly out
-    legParts.forEach((part,i)=>{
-      gsap.to(part.mesh.position,{
-        x:part.explodeP.x, y:part.explodeP.y, z:part.explodeP.z,
-        duration:1.4, ease:'expo.out', delay:i*0.07
-      });
-      gsap.to(part.mesh.rotation,{
-        x:part.explodeR.x, y:part.explodeR.y, z:part.explodeR.z,
-        duration:1.4, ease:'expo.out', delay:i*0.07
-      });
-    });
-    // Camera shift
-    gsap.to(camera.position,{z:8.5,y:2.2,x:-0.5,duration:1.5,ease:'power2.out'});
-    // Reveal product cards
-    ['#pc1','#pc2','#pc3'].forEach((id,i)=>{
-      gsap.to(id,{opacity:1,y:0,scale:1,duration:0.9,ease:'expo.out',delay:0.2+i*0.12});
-    });
-  },
-  onLeaveBack:()=>{
-    pMat.opacity=0;
-    legParts.forEach((part,i)=>{
-      gsap.to(part.mesh.position,{x:0,y:0,z:0,duration:1.1,ease:'expo.out',delay:i*0.04});
-      gsap.to(part.mesh.rotation,{x:0,y:0,z:0,duration:1.1,ease:'expo.out',delay:i*0.04});
-    });
-    gsap.to(camera.position,{z:9.5,y:2.8,x:0,duration:1.2,ease:'power2.inOut'});
-  }
-});
-
-/* ── SPECIES SECTION: Body fragments scatter ── */
-ScrollTrigger.create({
-  trigger:'#speciesSec', start:'top 65%',
-  onEnter:()=>{
-    // Ceph and abdomen scatter
-    const bodyPs=parts.filter(p=>['abdomen','ceph','palp','chel','body'].includes(p.type));
-    bodyPs.forEach((part,i)=>{
-      gsap.to(part.mesh.position,{
-        x:part.explodeP.x, y:part.explodeP.y, z:part.explodeP.z,
-        duration:1.3, ease:'expo.out', delay:i*0.08
-      });
-      gsap.to(part.mesh.rotation,{
-        x:part.explodeR.x, y:part.explodeR.y, z:part.explodeR.z,
-        duration:1.3, ease:'expo.out', delay:i*0.08
-      });
-    });
-    // Eyes scatter
-    const eyePs=parts.filter(p=>p.type==='eye');
-    eyePs.forEach((part,i)=>{
-      gsap.to(part.mesh.position,{
-        x:part.explodeP.x, y:part.explodeP.y, z:part.explodeP.z,
-        duration:0.9, ease:'expo.out', delay:0.2+i*0.05
-      });
-    });
-    pMat.opacity=0.6;
-    particles.rotation.y=0.5;
-    gsap.to(camera.position,{z:9.0,y:3.0,x:0.5,duration:1.4,ease:'power2.out'});
-    // Species cards
-    ['#sc1','#sc2','#sc3','#sc4'].forEach((id,i)=>{
-      gsap.to(id,{opacity:1,y:0,duration:0.85,ease:'expo.out',delay:0.1+i*0.1});
-    });
-  },
-  onLeaveBack:()=>{
-    const bodyPs=parts.filter(p=>['abdomen','ceph','palp','chel','body'].includes(p.type));
-    bodyPs.forEach((part,i)=>{
-      gsap.to(part.mesh.position,{x:part.origPos.x,y:part.origPos.y,z:part.origPos.z,
-        duration:1.0,ease:'back.out(1.2)',delay:i*0.04});
-      gsap.to(part.mesh.rotation,{x:part.origRot.x,y:part.origRot.y,z:part.origRot.z,
-        duration:1.0,ease:'back.out(1.2)',delay:i*0.04});
-    });
-    const eyePs=parts.filter(p=>p.type==='eye');
-    eyePs.forEach((part,i)=>{
-      gsap.to(part.mesh.position,{x:part.origPos.x,y:part.origPos.y,z:part.origPos.z,
-        duration:0.8,ease:'back.out',delay:i*0.03});
-    });
-  }
-});
-
-/* ── COMPLIANCE: Web appears ── */
-ScrollTrigger.create({
-  trigger:'#compSec', start:'top 65%',
-  onEnter:()=>{
-    gsap.to(webMat,{opacity:0.4,duration:1.5,ease:'expo.out'});
-    gsap.to(web.scale,{x:1.5,y:1.5,z:1,duration:1.5,ease:'expo.out'});
-    ['#cc1','#cc2','#cc3','#cc4'].forEach((id,i)=>{
-      gsap.to(id,{opacity:1,y:0,duration:0.85,ease:'expo.out',delay:i*0.11});
-    });
-  },
-  onLeaveBack:()=>{
-    gsap.to(webMat,{opacity:0,duration:0.8});
-    gsap.to(web.scale,{x:0.8,y:0.8,z:1,duration:0.8});
-  }
-});
-
-/* ── STATS: Spider reassembles in GOLD ── */
-ScrollTrigger.create({
-  trigger:'#statsSec', start:'top 65%',
-  onEnter:()=>{
-    // Reassemble all parts
-    parts.forEach((part,i)=>{
-      const d=i*0.04;
-      gsap.to(part.mesh.position,{
-        x:part.origPos.x, y:part.origPos.y, z:part.origPos.z,
-        duration:1.5, ease:'expo.out', delay:d
-      });
-      gsap.to(part.mesh.rotation,{
-        x:part.origRot.x, y:part.origRot.y, z:part.origRot.z,
-        duration:1.5, ease:'expo.out', delay:d
-      });
-      // Turn gold
-      if(part.type!=='eye'){
-        gsap.to(part.mesh.material.color,{
-          r:0.773, g:0.627, b:0.157,
-          duration:1.2, delay:d+0.4
-        });
-        gsap.to(part.mesh.material,{
-          roughness:0.35, metalness:0.72,
-          duration:1.2, delay:d+0.4
-        });
-        gsap.to(part.mesh.material.emissive,{
-          r:0.2, g:0.14, b:0.0,
-          duration:1.2, delay:d+0.4
-        });
-        gsap.to(part.mesh.material,{
-          emissiveIntensity:0.4,
-          duration:1.2, delay:d+0.4
-        });
-      }
-    });
-    rimL.color.set(0xC5A028);
-    gsap.to(rimL,{intensity:6.0,duration:1.5,ease:'expo.out'});
-    gsap.to(camera.position,{z:9.5,y:2.8,x:0,duration:1.5,ease:'power2.out'});
-    // Fade particles
-    gsap.to(pMat,{opacity:0,duration:1.0});
-    gsap.to(webMat,{opacity:0,duration:0.8});
-    // Stats reveal
-    ['#st1','#st2','#st3','#st4'].forEach((id,i)=>{
-      gsap.to(id,{opacity:1,scale:1,duration:0.9,ease:'expo.out',delay:0.3+i*0.12});
-    });
-  },
-  onLeaveBack:()=>{
-    // Revert to dark
-    parts.forEach(part=>{
-      if(part.type!=='eye'){
-        gsap.to(part.mesh.material.color,{r:0.11,g:0.035,b:0.02,duration:0.8});
-        gsap.to(part.mesh.material,{roughness:0.90,metalness:0.12,emissiveIntensity:0,duration:0.8});
-      }
-    });
-    rimL.color.set(0x8B0000);
-    gsap.to(rimL,{intensity:5.0,duration:0.8});
-  }
-});
-
-/* ── FAQ reveal ── */
-ScrollTrigger.create({
-  trigger:'#faqSec', start:'top 65%',
-  onEnter:()=>{
-    document.querySelectorAll('.faq-item').forEach((el,i)=>{
-      gsap.to(el,{opacity:1,x:0,duration:0.85,ease:'expo.out',delay:i*0.1});
-    });
-  }
-});
-
-/* ─────────────────────────────────────────────
-   ANIMATION LOOP
-───────────────────────────────────────────── */
-const clock = new THREE.Clock();
-let mouseX=0, mouseY=0;
-document.addEventListener('mousemove',e=>{
-  mouseX=(e.clientX/window.innerWidth-0.5)*2;
-  mouseY=(e.clientY/window.innerHeight-0.5)*2;
-});
-
-function animate(){
-  requestAnimationFrame(animate);
-  const t=clock.getElapsedTime();
-
-  // Idle spider breath
-  const scrollP=ScrollTrigger.getAll()[0]?.progress||0;
-  if(scrollP<0.18){
-    spiderGrp.rotation.y=Math.sin(t*0.28)*0.06 + mouseX*0.04;
-    spiderGrp.rotation.x=Math.sin(t*0.18)*0.03 + mouseY*0.02;
-    abdomen.scale.z=1.48+Math.sin(t*0.7)*0.018;
-    abdomen.scale.y=0.88+Math.sin(t*0.7)*0.01;
-  } else {
-    // Slow global rotation during explosion
-    spiderGrp.rotation.y+=0.003;
-  }
-
-  // Eye pulse
-  faceL.intensity=2.0+Math.sin(t*2.2)*0.6;
-  const eyeLParts=parts.filter(p=>p.type==='eye');
-  eyeLParts.forEach(ep=>{
-    ep.mesh.material.emissiveIntensity=4.5+Math.sin(t*1.8+Math.random()*0.02)*1.0;
+  /* Parallax on hero image */
+  gsap.to('#heroImg',{
+    yPercent:6,ease:'none',
+    scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}
   });
 
-  // Particle drift
-  particles.rotation.y=t*0.04;
-  particles.rotation.x=t*0.015;
+  /* Progress bar */
+  ScrollTrigger.create({
+    trigger:'.page', start:'top top', end:'bottom bottom',
+    onUpdate:self=>{ document.getElementById('pbar').style.width=(self.progress*100)+'%'; }
+  });
 
-  renderer.render(scene, camera);
+  /* video text reveal */
+  ScrollTrigger.create({
+    trigger:'#videoSec', start:'top 70%',
+    onEnter:()=>{
+      gsap.to('#vidText',{opacity:1,x:0,duration:1.0,ease:'expo.out'});
+      gsap.to('#vidWrap',{opacity:1,x:0,duration:1.0,ease:'expo.out',delay:0.15});
+    }
+  });
+
+  /* Product cards */
+  ScrollTrigger.create({
+    trigger:'#shopSec', start:'top 65%',
+    onEnter:()=>{
+      ['#pc1','#pc2','#pc3'].forEach((id,i)=>{
+        gsap.to(id,{opacity:1,y:0,scale:1,duration:0.9,ease:'expo.out',delay:0.2+i*0.12});
+      });
+    }
+  });
+
+  /* Species cards */
+  ScrollTrigger.create({
+    trigger:'#speciesSec', start:'top 65%',
+    onEnter:()=>{
+      ['#sc1','#sc2','#sc3','#sc4'].forEach((id,i)=>{
+        gsap.to(id,{opacity:1,y:0,duration:0.85,ease:'expo.out',delay:0.1+i*0.1});
+      });
+    }
+  });
+
+  /* Compliance cards */
+  ScrollTrigger.create({
+    trigger:'#compSec', start:'top 65%',
+    onEnter:()=>{
+      ['#cc1','#cc2','#cc3','#cc4'].forEach((id,i)=>{
+        gsap.to(id,{opacity:1,y:0,duration:0.85,ease:'expo.out',delay:i*0.11});
+      });
+    }
+  });
+
+  /* Stats */
+  ScrollTrigger.create({
+    trigger:'#statsSec', start:'top 65%',
+    onEnter:()=>{
+      ['#st1','#st2','#st3','#st4'].forEach((id,i)=>{
+        gsap.to(id,{opacity:1,scale:1,duration:0.9,ease:'expo.out',delay:0.3+i*0.12});
+      });
+    }
+  });
+
+  /* FAQ reveal */
+  ScrollTrigger.create({
+    trigger:'#faqSec', start:'top 65%',
+    onEnter:()=>{
+      document.querySelectorAll('.faq-item').forEach((el,i)=>{
+        gsap.to(el,{opacity:1,x:0,duration:0.85,ease:'expo.out',delay:i*0.1});
+      });
+    }
+  });
 }
-animate();
 
-/* ─────────────────────────────────────────────
-   RESIZE
-───────────────────────────────────────────── */
-window.addEventListener('resize',()=>{
-  camera.aspect=W()/H();
-  camera.updateProjectionMatrix();
-  renderer.setSize(W(),H());
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-});
+/* Run once GSAP (loaded with defer) is available */
+if(window.gsap){
+  initAnimations();
+}else{
+  window.addEventListener('load',initAnimations);
+}
 
 /* ─────────────────────────────────────────────
    NAV / MOBILE MENU
-───────────────────────────────────────────── */
+   ───────────────────────────────────────────── */
 const menuToggle=document.getElementById('menuToggle');
 const mobileMenu=document.getElementById('mobileMenu');
 menuToggle.addEventListener('click',()=>{
