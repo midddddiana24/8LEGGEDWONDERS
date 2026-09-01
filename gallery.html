@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Gallery — 8 Legged Wonders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--void:#020205;--crimson:#8B0000;--blood:#C40000;--ember:#FF4500;--amber:#C5A028;--ash:#E8DFCF;--ghost:#8A8A8A;--glass:rgba(255,255,255,0.03);--glass-b:rgba(255,255,255,0.07);--ease:cubic-bezier(0.32,0.72,0,1);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;}
+#c{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");}
+.page{position:relative;z-index:10;}
+.nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:100;width:calc(100% - 40px);max-width:1200px;}
+.nav-pill{background:rgba(2,2,5,0.82);backdrop-filter:blur(24px);border:1px solid var(--glass-b);border-radius:100px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-mark{width:30px;height:30px;background:var(--crimson);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--ash);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{color:var(--ghost);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.4s;}
+.nav-links a:hover,.nav-links a.act{color:var(--ash);}
+.nav-cta{background:var(--crimson);color:var(--ash);border:none;border-radius:100px;padding:10px 22px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;cursor:pointer;}
+/* HERO */
+.gal-hero{min-height:52vh;display:flex;align-items:flex-end;padding:0 24px 52px;}
+.pg-inner{max-width:1240px;margin:0 auto;width:100%;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(139,0,0,0.1);border:1px solid rgba(139,0,0,0.3);border-radius:100px;padding:5px 14px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#FF6633;margin-bottom:22px;}
+.gal-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,8vw,96px);font-weight:300;line-height:0.90;letter-spacing:-0.025em;margin-bottom:18px;}
+.gal-h1 em{font-style:italic;color:var(--ember);}
+.gal-sub{font-size:15px;color:var(--ghost);max-width:400px;line-height:1.75;}
+/* FILTER */
+.gal-filter{padding:0 24px 36px;max-width:1240px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.gf-lbl{font-size:11px;color:var(--ghost);letter-spacing:0.15em;text-transform:uppercase;}
+.gtag{background:rgba(255,255,255,0.03);border:1px solid var(--glass-b);border-radius:100px;padding:8px 18px;font-size:11px;color:var(--ghost);cursor:pointer;transition:all 0.35s;font-family:'Space Grotesk',sans-serif;}
+.gtag:hover,.gtag.act{background:rgba(139,0,0,0.18);border-color:rgba(139,0,0,0.4);color:var(--ash);}
+/* MASONRY GRID */
+.gal-grid{max-width:1240px;margin:0 auto;padding:0 24px 100px;columns:3 280px;column-gap:16px;}
+.gal-item{break-inside:avoid;margin-bottom:16px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.gal-item.vis{opacity:1;transform:translateY(0);}
+.gal-item img{width:100%;display:block;transition:transform 0.7s var(--ease);}
+.gal-item:hover img{transform:scale(1.04);}
+.gal-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(2,2,5,0.85),transparent 50%);opacity:0;transition:opacity 0.4s;}
+.gal-item:hover .gal-overlay{opacity:1;}
+.gal-meta{position:absolute;bottom:0;left:0;right:0;padding:20px 16px;transform:translateY(8px);transition:transform 0.4s var(--ease);}
+.gal-item:hover .gal-meta{transform:translateY(0);}
+.gal-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:500;color:var(--ash);}
+.gal-lat{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ember);letter-spacing:0.09em;margin-top:3px;}
+.gal-zoom{position:absolute;top:14px;right:14px;width:32px;height:32px;background:rgba(2,2,5,0.7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;opacity:0;transition:opacity 0.4s;}
+.gal-item:hover .gal-zoom{opacity:1;}
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(2,2,5,0.95);backdrop-filter:blur(20px);display:none;align-items:center;justify-content:center;padding:20px;}
+.lightbox.open{display:flex;}
+.lb-inner{max-width:900px;width:100%;position:relative;}
+.lb-img{width:100%;max-height:80vh;object-fit:contain;border-radius:12px;}
+.lb-info{margin-top:16px;text-align:center;}
+.lb-name{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--ash);}
+.lb-lat{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ember);letter-spacing:0.1em;margin-top:4px;}
+.lb-close{position:absolute;top:-52px;right:0;background:rgba(255,255,255,0.08);border:1px solid var(--glass-b);border-radius:50%;width:40px;height:40px;color:var(--ash);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;border:none;}
+.lb-close:hover{background:rgba(139,0,0,0.4);}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);display:flex;gap:8px;}
+.lb-nav-l{left:-60px;}.lb-nav-r{right:-60px;}
+.lb-arrow{width:44px;height:44px;background:rgba(255,255,255,0.06);border:1px solid var(--glass-b);border-radius:50%;color:var(--ash);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all 0.3s;}
+.lb-arrow:hover{background:rgba(139,0,0,0.4);border-color:var(--crimson);}
+footer{border-top:1px solid var(--glass-b);padding:36px 24px 24px;}
+.foot-bottom{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--ghost);}
+@media(max-width:900px){.nav-links{display:none;}.gal-grid{columns:2 200px;}}
+@media(max-width:480px){.gal-grid{columns:1;}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="grain"></div>
+<div class="page">
+<nav class="nav">
+  <div class="nav-pill">
+    <a href="index.html" class="nav-logo"><div class="nav-mark">🕷</div><span class="nav-brand">8 Legged Wonders</span></a>
+    <ul class="nav-links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="species.html">Species</a></li>
+      <li><a href="care-guides.html">Care</a></li>
+      <li><a href="gallery.html" class="act">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-cta" onclick="location.href='shop.html'">Shop Now</button>
+  </div>
+</nav>
+
+<section class="gal-hero">
+  <div class="pg-inner">
+    <div class="eyebrow">Photo Archive</div>
+    <h1 class="gal-h1">Eight Legs,<br><em>Infinite Beauty</em></h1>
+    <p class="gal-sub">Extreme macro photography of our most stunning specimens. Every photo taken in our facility.</p>
+  </div>
+</section>
+
+<div class="gal-filter">
+  <span class="gf-lbl">View:</span>
+  <button class="gtag act" data-cat="all">All Photos</button>
+  <button class="gtag" data-cat="arboreal">Arboreal</button>
+  <button class="gtag" data-cat="terrestrial">Terrestrial</button>
+  <button class="gtag" data-cat="macro">Extreme Macro</button>
+  <button class="gtag" data-cat="enclosure">Enclosures</button>
+</div>
+
+<div class="gal-grid" id="galGrid">
+
+  <div class="gal-item" data-cat="arboreal" data-name="Singapore Blue" data-lat="Omothymus violipes">
+    <img src="assets/images/Singapore_blue.jpg" alt="Singapore Blue" loading="lazy">
+    <div class="gal-overlay"></div>
+    <div class="gal-meta"><div class="gal-name">Singapore Blue</div><div class="gal-lat">Omothymus violipes</div></div>
+    <div class="gal-zoom">⊕</div>
+  </div>
+
+  <div class="gal-item" data-cat="arboreal macro" data-name="Gooty Sapphire" data-lat="Poecilotheria metallica">
+    <img src="assets/images/gootysapphire.jpeg" alt="Gooty Sapphire" loading="lazy">
+    <div class="gal-overlay"></div>
+    <div class="gal-meta"><div class="gal-name">Gooty Sapphire</div><div class="gal-lat">Poecilotheria metallica</div></div>
+    <div class="gal-zoom">⊕</div>
+  </div>
+
+  <div class="gal-item" data-cat="terrestrial" data-name="Mexican Red Knee" data-lat="Brachypelma hamorii">
+    <img src="assets/images/mexicanredknee.jpg" alt="Mexican Red Knee" loading="lazy">
+    <div class="gal-overlay"></div>
+    <div class="gal-meta"><div class="gal-name">Mexican Red Knee</div><div class="gal-lat">Brachypelma hamorii</div></div>
+    <div class="gal-zoom">⊕</div>
+  </div>
+
+  <div class="gal-item" data-cat="fossorial" data-name="Cobalt Blue" data-lat="Cyriopagopus lividum">
+    <img src="assets/images/cobaltblue.webp" alt="Cobalt Blue" loading="lazy">
+    <div class="gal-overlay"></div>
+    <div class="gal-meta"><div class="gal-name">Cobalt Blue</div><div class="gal-lat">Cyriopagopus lividum</div></div>
+    <div class="gal-zoom">⊕</div>
+  </div>
+
+  <div class="gal-item" data-cat="terrestrial" data-name="Salmon Pink" data-lat="Lasiodora parahybana">
+    <img src="assets/images/salmonpink.webp" alt="Salmon Pink" loading="lazy">
+    <div class="gal-overlay"></div>
+    <div class="gal-meta"><div class="gal-name">Salmon Pink</div><div class="gal-lat">Lasiodora parahybana</div></div>
+    <div class="gal-zoom">⊕</div>
+  </div>
+
+  <div class="gal-item" data-cat="macro" data-name="OBT Baboon" data-lat="Pterinochilus murinus">
+    <img src="assets/images/obt.jpg" alt="OBT Baboon" loading="lazy">
+    <div class="gal-overlay"></div>
+    <div class="gal-meta"><div class="gal-name">OBT Baboon</div><div class="gal-lat">Pterinochilus murinus</div></div>
+    <div class="gal-zoom">⊕</div>
+  </div>
+
+  <div class="gal-item" data-cat="fossorial" data-name="Skeleton Tarantula" data-lat="Ephebopus murinus">
+    <img src="assets/images/skeleton.webp" alt="Skeleton Tarantula" loading="lazy">
+    <div class="gal-overlay"></div>
+    <div class="gal-meta"><div class="gal-name">Skeleton Tarantula</div><div class="gal-lat">Ephebopus murinus</div></div>
+    <div class="gal-zoom">⊕</div>
+  </div>
+
+  <div class="gal-item" data-cat="arboreal macro" data-name="Singapore Blue Sling" data-lat="Omothymus violipes (sling)">
+    <img src="assets/images/singaporebluesling.jpg" alt="Singapore Blue Sling" loading="lazy">
+    <div class="gal-overlay"></div>
+    <div class="gal-meta"><div class="gal-name">Singapore Blue Sling</div><div class="gal-lat">Omothymus violipes</div></div>
+    <div class="gal-zoom">⊕</div>
+  </div>
+
+  <div class="gal-item" data-cat="terrestrial" data-name="Chilean Rose Hair" data-lat="Grammostola rosea">
+    <img src="assets/images/chilieanrose.webp" alt="Chilean Rose" loading="lazy">
+    <div class="gal-overlay"></div>
+    <div class="gal-meta"><div class="gal-name">Chilean Rose Hair</div><div class="gal-lat">Grammostola rosea</div></div>
+    <div class="gal-zoom">⊕</div>
+  </div>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lb-inner">
+    <button class="lb-close" id="lbClose">✕</button>
+    <img class="lb-img" id="lbImg" src="" alt="">
+    <div class="lb-info">
+      <div class="lb-name" id="lbName"></div>
+      <div class="lb-lat" id="lbLat"></div>
+    </div>
+    <button class="lb-arrow lb-nav-l" id="lbPrev">←</button>
+    <button class="lb-arrow lb-nav-r" id="lbNext">→</button>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-bottom">
+    <span>© 2026 8 Legged Wonders</span>
+    <a href="index.html" style="color:var(--ember);text-decoration:none;">← Back to Home</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+// 3D mini spider
+const canvas=document.getElementById('c');
+const W=()=>window.innerWidth,H=()=>window.innerHeight;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setSize(W(),H());renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(55,W()/H(),0.1,100);
+camera.position.set(0,2,9);camera.lookAt(0,0,0);
+scene.add(new THREE.AmbientLight(0x0a0510,3));
+const kL=new THREE.DirectionalLight(0xfff0d8,1.8);kL.position.set(3,8,5);scene.add(kL);
+const rL=new THREE.PointLight(0x8B0000,4,22);rL.position.set(5,2,3);scene.add(rL);
+const fL=new THREE.PointLight(0xff1500,1.8,7);fL.position.set(0,0.6,5);scene.add(fL);
+function bm(c){return new THREE.MeshStandardMaterial({color:c||0x1c0905,roughness:0.88,metalness:0.14});}
+const sp=new THREE.Group();scene.add(sp);
+const ab=new THREE.Mesh(new THREE.SphereGeometry(0.8,32,32),bm());ab.scale.set(0.95,0.85,1.4);ab.position.set(0,0,-1.5);sp.add(ab);
+const cp=new THREE.Mesh(new THREE.SphereGeometry(0.65,32,32),bm(0x200a06));cp.scale.set(1,0.76,1.15);cp.position.set(0,0.1,0.4);sp.add(cp);
+const eM=new THREE.MeshStandardMaterial({color:0x050101,emissive:0xff1200,emissiveIntensity:4,roughness:0.05,metalness:0.95});
+[[-0.17,0.48,1.08],[0.17,0.48,1.08]].forEach(([x,y,z])=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.044,10,10),eM);e.position.set(x,y,z);sp.add(e);});
+[{z:0.6,r:2.5},{z:0.25,r:2.7},{z:-0.1,r:2.6},{z:-0.38,r:2.3}].forEach(({z,r})=>[-1,1].forEach(s=>{
+  const pts=[new THREE.Vector3(s*.52,.05,z),new THREE.Vector3(s*1.05,.42,z),new THREE.Vector3(s*1.65,.48,z-.1),new THREE.Vector3(s*r,-.1,z-.2)];
+  const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),14,0.056,7,false),bm(0x1a0804));sp.add(m);
+}));
+sp.scale.set(0.8,0.8,0.8);sp.position.set(0,0.5,0);
+let mx=0,my=0;
+document.addEventListener('mousemove',e=>{mx=(e.clientX/W()-0.5)*2;my=(e.clientY/H()-0.5)*2;});
+const clk=new THREE.Clock();
+(function animate(){
+  requestAnimationFrame(animate);
+  const t=clk.getElapsedTime();
+  sp.rotation.y=mx*0.15+Math.sin(t*0.3)*0.08;
+  sp.rotation.x=-my*0.08+Math.sin(t*0.2)*0.04;
+  fL.intensity=1.8+Math.sin(t*2)*0.5;
+  renderer.render(scene,camera);
+})();
+window.addEventListener('resize',()=>{camera.aspect=W()/H();camera.updateProjectionMatrix();renderer.setSize(W(),H());});
+
+// Gallery scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});
+},{threshold:0.1});
+const items=document.querySelectorAll('.gal-item');
+items.forEach((c,i)=>{c.style.transitionDelay=(i%3)*0.08+'s';obs.observe(c);});
+
+// Filter
+document.querySelectorAll('.gtag').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.gtag').forEach(b=>b.classList.remove('act'));
+    this.classList.add('act');
+    const f=this.dataset.cat;
+    items.forEach(c=>{c.style.display=(f==='all'||c.dataset.cat.includes(f))?'':'none';});
+  });
+});
+
+// Lightbox
+let currentIdx=0;
+const lb=document.getElementById('lightbox');
+const lbImg=document.getElementById('lbImg');
+const lbName=document.getElementById('lbName');
+const lbLat=document.getElementById('lbLat');
+function openLb(item){
+  const visItems=Array.from(items).filter(i=>i.style.display!=='none');
+  currentIdx=visItems.indexOf(item);
+  const img=item.querySelector('img');
+  lbImg.src=img.src;lbImg.alt=img.alt;
+  lbName.textContent=item.dataset.name;
+  lbLat.textContent=item.dataset.lat;
+  lb.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function navLb(dir){
+  const visItems=Array.from(items).filter(i=>i.style.display!=='none');
+  currentIdx=(currentIdx+dir+visItems.length)%visItems.length;
+  const item=visItems[currentIdx];
+  const img=item.querySelector('img');
+  lbImg.src=img.src;lbName.textContent=item.dataset.name;lbLat.textContent=item.dataset.lat;
+}
+items.forEach(item=>item.addEventListener('click',()=>openLb(item)));
+document.getElementById('lbClose').addEventListener('click',()=>{lb.classList.remove('open');document.body.style.overflow='';});
+document.getElementById('lbPrev').addEventListener('click',()=>navLb(-1));
+document.getElementById('lbNext').addEventListener('click',()=>navLb(1));
+lb.addEventListener('click',e=>{if(e.target===lb){lb.classList.remove('open');document.body.style.overflow='';}});
+document.addEventListener('keydown',e=>{
+  if(lb.classList.contains('open')){
+    if(e.key==='ArrowLeft')navLb(-1);
+    if(e.key==='ArrowRight')navLb(1);
+    if(e.key==='Escape'){lb.classList.remove('open');document.body.style.overflow='';}
+  }
+});
+})();
+</script>
+</body>
+</html>

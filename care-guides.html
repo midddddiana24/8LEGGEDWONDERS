@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Care Guides — 8 Legged Wonders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+:root{--void:#020205;--crimson:#8B0000;--blood:#C40000;--ember:#FF4500;--amber:#C5A028;--ash:#E8DFCF;--ghost:#8A8A8A;--glass:rgba(255,255,255,0.03);--glass-b:rgba(255,255,255,0.07);--ease:cubic-bezier(0.32,0.72,0,1);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;}
+#c{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");}
+.page{position:relative;z-index:10;}
+/* NAV */
+.nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:100;width:calc(100% - 40px);max-width:1200px;}
+.nav-pill{background:rgba(2,2,5,0.82);backdrop-filter:blur(24px);border:1px solid var(--glass-b);border-radius:100px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-mark{width:30px;height:30px;background:var(--crimson);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--ash);letter-spacing:0.04em;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{color:var(--ghost);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.4s;}
+.nav-links a:hover,.nav-links a.act{color:var(--ash);}
+.nav-cta{background:var(--crimson);color:var(--ash);border:none;border-radius:100px;padding:10px 22px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.4s;}
+.nav-cta:hover{background:var(--blood);}
+/* HERO */
+.pg-hero{min-height:58vh;display:flex;align-items:flex-end;padding:0 24px 56px;}
+.pg-inner{max-width:1240px;margin:0 auto;width:100%;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(139,0,0,0.1);border:1px solid rgba(139,0,0,0.3);border-radius:100px;padding:5px 14px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#FF6633;margin-bottom:22px;}
+.pg-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,7vw,92px);font-weight:300;line-height:0.92;letter-spacing:-0.025em;margin-bottom:18px;}
+.pg-h1 em{font-style:italic;color:var(--ember);}
+.pg-sub{font-size:15px;color:var(--ghost);max-width:480px;line-height:1.75;}
+/* QUICK NAV */
+.qnav{background:rgba(255,255,255,0.025);border:1px solid var(--glass-b);border-radius:20px;margin:0 auto 72px;max-width:1240px;padding:24px 32px;}
+.qnav-inner{max-width:1240px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;}
+.qlink{background:rgba(255,255,255,0.04);border:1px solid var(--glass-b);border-radius:100px;padding:9px 20px;font-size:12px;color:var(--ghost);text-decoration:none;transition:all 0.4s var(--ease);}
+.qlink:hover{background:rgba(139,0,0,0.18);border-color:rgba(139,0,0,0.4);color:var(--ash);}
+/* GUIDE SECTIONS */
+.guide-wrap{max-width:1240px;margin:0 auto;padding:0 24px;}
+.guide-sec{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;padding-bottom:100px;opacity:0;transform:translateY(40px);}
+.guide-sec.vis{opacity:1;transform:translateY(0);}
+.guide-sec.rev{direction:rtl;}
+.guide-sec.rev>*{direction:ltr;}
+.guide-label{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--ember);margin-bottom:16px;}
+.guide-label::before{content:'';display:block;width:18px;height:1px;background:var(--ember);}
+.guide-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,52px);font-weight:300;line-height:1.05;letter-spacing:-0.02em;color:var(--ash);margin-bottom:18px;}
+.guide-h2 em{font-style:italic;color:var(--ember);}
+.guide-p{font-size:14px;color:var(--ghost);line-height:1.82;margin-bottom:24px;}
+/* INFO CARDS */
+.info-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;}
+.info-card{background:rgba(255,255,255,0.03);border:1px solid var(--glass-b);border-radius:14px;padding:16px;}
+.info-card-ico{font-size:22px;margin-bottom:8px;}
+.info-card-l{font-size:10px;color:var(--ghost);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:4px;}
+.info-card-v{font-size:16px;color:var(--ash);font-weight:600;font-family:'Cormorant Garamond',serif;}
+/* VISUAL BOX */
+.guide-visual{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;}
+.guide-visual img{width:100%;height:100%;object-fit:cover;}
+.guide-visual-glow{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(139,0,0,0.2),transparent 70%);}
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:16px;}
+.step{display:flex;gap:16px;align-items:flex-start;}
+.step-n{width:32px;height:32px;background:rgba(139,0,0,0.18);border:1px solid rgba(139,0,0,0.38);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--ember);flex-shrink:0;margin-top:2px;}
+.step-body{}
+.step-t{font-size:15px;font-weight:600;color:var(--ash);margin-bottom:4px;}
+.step-d{font-size:13px;color:var(--ghost);line-height:1.7;}
+/* ENCLOSURE TABLE */
+.enc-table{width:100%;border-collapse:collapse;margin-top:24px;}
+.enc-table th{font-size:10px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--ghost);padding:10px 16px;text-align:left;border-bottom:1px solid var(--glass-b);}
+.enc-table td{font-size:13px;color:var(--ash);padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.03);}
+.enc-table tr:hover td{background:rgba(255,255,255,0.02);}
+.tag{display:inline-block;background:rgba(139,0,0,0.14);border:1px solid rgba(139,0,0,0.28);color:var(--ember);font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:2px 8px;border-radius:100px;}
+/* TIPS GRID */
+.tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px;}
+.tip-card{background:rgba(255,255,255,0.025);border:1px solid var(--glass-b);border-radius:18px;padding:28px 22px;transition:all 0.5s var(--ease);opacity:0;transform:translateY(24px);}
+.tip-card.vis{opacity:1;transform:translateY(0);}
+.tip-card:hover{border-color:rgba(139,0,0,0.25);transform:translateY(-4px)!important;}
+.tip-ico{font-size:28px;margin-bottom:14px;}
+.tip-t{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--ash);margin-bottom:8px;}
+.tip-d{font-size:13px;color:var(--ghost);line-height:1.75;}
+/* DANGER BOX */
+.danger-box{background:rgba(139,0,0,0.08);border:1px solid rgba(139,0,0,0.3);border-radius:18px;padding:28px 28px;margin:52px 0;display:flex;gap:20px;align-items:flex-start;}
+.danger-ico{font-size:32px;flex-shrink:0;}
+.danger-t{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--ash);margin-bottom:8px;}
+.danger-d{font-size:13px;color:var(--ghost);line-height:1.75;}
+footer{border-top:1px solid var(--glass-b);padding:40px 24px 28px;margin-top:60px;}
+.foot-bottom{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--ghost);}
+@media(max-width:900px){.guide-sec{grid-template-columns:1fr;gap:40px;}.guide-sec.rev{direction:ltr;}.nav-links{display:none;}.tips-grid{grid-template-columns:1fr 1fr;}.qnav{margin:0 24px 52px;}}
+@media(max-width:600px){.tips-grid{grid-template-columns:1fr;}.info-cards{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="grain"></div>
+<div class="page">
+<nav class="nav">
+  <div class="nav-pill">
+    <a href="index.html" class="nav-logo"><div class="nav-mark">🕷</div><span class="nav-brand">8 Legged Wonders</span></a>
+    <ul class="nav-links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="species.html">Species</a></li>
+      <li><a href="care-guides.html" class="act">Care</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-cta" onclick="location.href='shop.html'">Shop Now</button>
+  </div>
+</nav>
+
+<section class="pg-hero">
+  <div class="pg-inner">
+    <div class="eyebrow">Expert Care System</div>
+    <h1 class="pg-h1">Keep Them<br><em>Thriving</em></h1>
+    <p class="pg-sub">Complete, science-backed care guides for every species we carry. Written by keepers with 15+ years of experience.</p>
+  </div>
+</section>
+
+<div class="qnav">
+  <div class="qnav-inner">
+    <span style="font-size:11px;color:var(--ghost);letter-spacing:0.15em;text-transform:uppercase;padding:9px 0;flex-shrink:0;">Jump to:</span>
+    <a href="#housing" class="qlink">🏠 Housing</a>
+    <a href="#feeding" class="qlink">🦗 Feeding</a>
+    <a href="#molting" class="qlink">🧬 Molting</a>
+    <a href="#hydration" class="qlink">💧 Hydration</a>
+    <a href="#handling" class="qlink">🤲 Handling</a>
+    <a href="#health" class="qlink">⚕️ Health</a>
+    <a href="#tips" class="qlink">💡 Pro Tips</a>
+  </div>
+</div>
+
+<div class="guide-wrap">
+
+  <!-- HOUSING -->
+  <div class="guide-sec" id="housing">
+    <div>
+      <span class="guide-label">Section 01</span>
+      <h2 class="guide-h2">Enclosure &<br><em>Housing</em></h2>
+      <p class="guide-p">The right enclosure is everything. Tarantulas are sensitive to their environment, and a well-set-up home reduces stress, encourages natural behavior, and prevents illness. The rule of thumb: enclosure width should be 2–3× the tarantula's leg span.</p>
+      <div class="info-cards">
+        <div class="info-card"><div class="info-card-ico">📦</div><div class="info-card-l">Terrestrial</div><div class="info-card-v">Wide & shallow</div></div>
+        <div class="info-card"><div class="info-card-ico">🌿</div><div class="info-card-l">Arboreal</div><div class="info-card-v">Tall & vertical</div></div>
+        <div class="info-card"><div class="info-card-ico">🪨</div><div class="info-card-l">Fossorial</div><div class="info-card-v">Deep substrate</div></div>
+        <div class="info-card"><div class="info-card-ico">🔒</div><div class="info-card-l">Security</div><div class="info-card-v">Escape-proof lid</div></div>
+      </div>
+    </div>
+    <div class="guide-visual">
+      <img src="assets/images/enclosure.jpg" alt="Tarantula Enclosure" onerror="this.style.background='linear-gradient(135deg,#1a0500,#0a0205)';this.style.display='flex';this.alt='';">
+      <div class="guide-visual-glow"></div>
+    </div>
+  </div>
+
+  <!-- ENCLOSURE GUIDE TABLE -->
+  <div style="padding-bottom:100px;opacity:0;transform:translateY(30px)" class="guide-sec-full" id="encTable">
+    <div style="background:rgba(255,255,255,0.02);border:1px solid var(--glass-b);border-radius:22px;overflow:hidden;">
+      <table class="enc-table">
+        <thead>
+          <tr>
+            <th>Type</th><th>Min Size (Sling)</th><th>Min Size (Adult)</th><th>Substrate Depth</th><th>Ventilation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Terrestrial</td><td>Deli cup 2–4 oz</td><td>10–20 gal wide</td><td>3–4 inches</td><td>Cross + top</td></tr>
+          <tr><td>Arboreal</td><td>Deli cup 4 oz tall</td><td>12–18″ tall enclosure</td><td>2 inches</td><td>Cross + top</td></tr>
+          <tr><td>Fossorial</td><td>Deli cup 2 oz</td><td>10 gal deep</td><td>8–12 inches</td><td>Top-heavy</td></tr>
+          <tr><td>Communal</td><td>N/A</td><td>20+ gal</td><td>4–6 inches</td><td>Full cross</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FEEDING -->
+  <div class="guide-sec rev" id="feeding">
+    <div>
+      <span class="guide-label">Section 02</span>
+      <h2 class="guide-h2">Feeding &<br><em>Nutrition</em></h2>
+      <p class="guide-p">Tarantulas are obligate carnivores. In captivity, they thrive on a diet of gut-loaded insects. The key is variety, appropriate prey size, and proper feeding intervals. Never feed prey larger than the spider's abdomen.</p>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><div class="step-body"><div class="step-t">Choose prey size</div><div class="step-d">Prey should be no wider than the tarantula's abdomen. For slings, use small fruit flies or pinhead crickets.</div></div></div>
+        <div class="step"><div class="step-n">2</div><div class="step-body"><div class="step-t">Gut-load your feeders</div><div class="step-d">Feed your crickets or roaches nutritious food 24–48 hours before offering them to your T for maximum nutritional value.</div></div></div>
+        <div class="step"><div class="step-n">3</div><div class="step-body"><div class="step-t">Remove uneaten prey</div><div class="step-d">Always remove uneaten prey within 24 hours, especially when the T is near a molt. Prey can harm a vulnerable spider.</div></div></div>
+        <div class="step"><div class="step-n">4</div><div class="step-body"><div class="step-t">Watch the abdomen</div><div class="step-d">A plump, rounded abdomen = well-fed. Shriveled = needs water or food. Adjust feeding schedule accordingly.</div></div></div>
+      </div>
+    </div>
+    <div class="guide-visual">
+      <img src="assets/images/feeding.jpg" alt="Feeding" onerror="this.style.background='linear-gradient(135deg,#120300,#080215)';this.style.display='flex';">
+      <div class="guide-visual-glow"></div>
+    </div>
+  </div>
+
+  <!-- MOLTING -->
+  <div class="guide-sec" id="molting">
+    <div>
+      <span class="guide-label">Section 03</span>
+      <h2 class="guide-h2">The Art of<br><em>Molting</em></h2>
+      <p class="guide-p">Molting (ecdysis) is when tarantulas shed their old exoskeleton to grow. It's one of the most critical — and fascinating — events in a tarantula's life. During this period, the spider is extremely vulnerable. Your job: do nothing.</p>
+      <div class="info-cards">
+        <div class="info-card"><div class="info-card-ico">⚠️</div><div class="info-card-l">Pre-molt sign</div><div class="info-card-v">Abdomen darkens</div></div>
+        <div class="info-card"><div class="info-card-ico">🚫</div><div class="info-card-l">During molt</div><div class="info-card-v">Do NOT disturb</div></div>
+        <div class="info-card"><div class="info-card-ico">⏱</div><div class="info-card-l">Wait time</div><div class="info-card-v">2 weeks post-molt</div></div>
+        <div class="info-card"><div class="info-card-ico">💧</div><div class="info-card-l">After molt</div><div class="info-card-v">Fresh water only</div></div>
+      </div>
+      <div class="danger-box" style="margin-top:24px;">
+        <div class="danger-ico">⚠️</div>
+        <div>
+          <div class="danger-t">Never Feed During Molt</div>
+          <div class="danger-d">A tarantula in premolt is in a vulnerable state. Remove all live prey immediately. Live crickets have been known to kill adult tarantulas during the molting process. Wait 2 weeks after a molt before offering food.</div>
+        </div>
+      </div>
+    </div>
+    <div class="guide-visual">
+      <img src="assets/images/molt.jpg" alt="Molting" onerror="this.style.background='linear-gradient(135deg,#0a0800,#020205)';this.style.display='flex';">
+      <div class="guide-visual-glow"></div>
+    </div>
+  </div>
+
+  <!-- HYDRATION -->
+  <div class="guide-sec rev" id="hydration">
+    <div>
+      <span class="guide-label">Section 04</span>
+      <h2 class="guide-h2">Water &<br><em>Humidity</em></h2>
+      <p class="guide-p">Hydration needs vary dramatically between species. Desert species like Brachypelma do fine with a dry enclosure and a water dish. Tropical species like Singapore Blue require higher ambient humidity maintained through substrate moisture.</p>
+      <div class="info-cards">
+        <div class="info-card"><div class="info-card-ico">🏜️</div><div class="info-card-l">Desert species</div><div class="info-card-v">40–55% humidity</div></div>
+        <div class="info-card"><div class="info-card-ico">🌴</div><div class="info-card-l">Tropical species</div><div class="info-card-v">75–90% humidity</div></div>
+        <div class="info-card"><div class="info-card-ico">🚰</div><div class="info-card-l">Water dish</div><div class="info-card-v">Always fresh</div></div>
+        <div class="info-card"><div class="info-card-ico">🌧️</div><div class="info-card-l">Overflow method</div><div class="info-card-v">One corner moist</div></div>
+      </div>
+    </div>
+    <div class="guide-visual">
+      <img src="assets/images/hydration.jpg" alt="Hydration" onerror="this.style.background='linear-gradient(135deg,#020510,#0a0205)';this.style.display='flex';">
+      <div class="guide-visual-glow"></div>
+    </div>
+  </div>
+
+  <!-- TIPS GRID -->
+  <div id="tips" style="padding-bottom:100px;">
+    <div style="margin-bottom:40px;">
+      <span style="display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--ember);">
+        <span style="display:block;width:18px;height:1px;background:var(--ember)"></span>Pro Tips
+      </span>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,52px);font-weight:300;color:var(--ash);margin-top:14px;">Expert Keeper <em style="font-style:italic;color:var(--ember)">Secrets</em></h2>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card"><div class="tip-ico">🌡️</div><h3 class="tip-t">Temperature Gradient</h3><p class="tip-d">Create a warm and cool end in the enclosure. This lets the tarantula thermoregulate naturally, just like in the wild.</p></div>
+      <div class="tip-card"><div class="tip-ico">📸</div><h3 class="tip-t">Keep a Log</h3><p class="tip-d">Track feeding dates, molts, and behavior changes. A simple notebook reveals patterns and health trends that guide better care.</p></div>
+      <div class="tip-card"><div class="tip-ico">🪵</div><h3 class="tip-t">Natural Décor</h3><p class="tip-d">Cork bark, fake plants, and climbing structures reduce stress and encourage natural behavior, especially for arboreal species.</p></div>
+      <div class="tip-card"><div class="tip-ico">🔦</div><h3 class="tip-t">Red Light for Viewing</h3><p class="tip-d">Tarantulas cannot see red light well. Use a red torch for nighttime observation without disturbing their natural nocturnal behavior.</p></div>
+      <div class="tip-card"><div class="tip-ico">🐛</div><h3 class="tip-t">Roaches Over Crickets</h3><p class="tip-d">Dubia roaches make superior feeders — they're quieter, less likely to escape, gut-load better, and can't bite during a molt.</p></div>
+      <div class="tip-card"><div class="tip-ico">🧘</div><h3 class="tip-t">Patience is Everything</h3><p class="tip-d">Tarantulas are not interactive pets. They're display animals. Learn to appreciate stillness — and the explosive action when they strike.</p></div>
+    </div>
+  </div>
+</div><!-- /guide-wrap -->
+
+<footer>
+  <div class="foot-bottom">
+    <span>© 2026 8 Legged Wonders</span>
+    <a href="index.html" style="color:var(--ember);text-decoration:none;">← Back to Home</a>
+  </div>
+</footer>
+</div>
+
+<script>
+(function(){
+gsap.registerPlugin(ScrollTrigger);
+const canvas=document.getElementById('c');
+const W=()=>window.innerWidth,H=()=>window.innerHeight;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setSize(W(),H());renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(55,W()/H(),0.1,100);
+camera.position.set(0,3,9);camera.lookAt(0,0,0);
+scene.add(new THREE.AmbientLight(0x0a0510,2.5));
+const kL=new THREE.DirectionalLight(0xfff0d8,2);kL.position.set(3,8,5);scene.add(kL);
+const rL=new THREE.PointLight(0x8B0000,5,22);rL.position.set(5,2,3);scene.add(rL);
+const fL=new THREE.PointLight(0xff1500,2,7);fL.position.set(0,0.6,5);scene.add(fL);
+function bm(c){return new THREE.MeshStandardMaterial({color:c||0x1c0905,roughness:0.88,metalness:0.14});}
+const sp=new THREE.Group();scene.add(sp);
+const ab=new THREE.Mesh(new THREE.SphereGeometry(0.88,32,32),bm());ab.scale.set(0.95,0.85,1.42);ab.position.set(0,0,-1.7);sp.add(ab);
+const cp=new THREE.Mesh(new THREE.SphereGeometry(0.72,32,32),bm(0x200a06));cp.scale.set(1,0.76,1.15);cp.position.set(0,0.1,0.4);sp.add(cp);
+const eM=new THREE.MeshStandardMaterial({color:0x050101,emissive:0xff1200,emissiveIntensity:4,roughness:0.05,metalness:0.95});
+[[-0.19,0.53,1.18],[0.19,0.53,1.18]].forEach(([x,y,z])=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.048,10,10),eM);e.position.set(x,y,z);sp.add(e);});
+const lC=[{z:0.7,r:3.0},{z:0.3,r:3.2},{z:-0.1,r:3.1},{z:-0.45,r:2.7}];
+lC.forEach(({z,r})=>[-1,1].forEach(s=>{
+  const pts=[new THREE.Vector3(s*.6,.05,z),new THREE.Vector3(s*1.2,.48,z),new THREE.Vector3(s*1.9,.55,z-.1),new THREE.Vector3(s*r,-.1,z-.25)];
+  const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),14,0.065,7,false),bm(0x1a0804));sp.add(m);
+}));
+// Spider floats on the right
+sp.position.set(3.5,0,0);sp.rotation.y=-0.5;
+// Scroll: spider crawls left as you scroll
+ScrollTrigger.create({
+  trigger:'.page',start:'top top',end:'bottom bottom',scrub:1,
+  onUpdate:self=>{
+    const p=self.progress;
+    sp.position.x=3.5-p*7;
+    sp.position.y=Math.sin(p*Math.PI*3)*0.3;
+    sp.rotation.y=-0.5+p*Math.PI*0.5;
+  }
+});
+const clk=new THREE.Clock();
+(function animate(){
+  requestAnimationFrame(animate);
+  const t=clk.getElapsedTime();
+  sp.rotation.x=Math.sin(t*0.2)*0.04;
+  fL.intensity=2+Math.sin(t*2.1)*0.5;
+  renderer.render(scene,camera);
+})();
+window.addEventListener('resize',()=>{camera.aspect=W()/H();camera.updateProjectionMatrix();renderer.setSize(W(),H());});
+// Section reveals
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';e.target.style.transition='opacity 0.9s ease, transform 0.9s ease';obs.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.guide-sec,.guide-sec-full,.tip-card').forEach(c=>obs.observe(c));
+})();
+</script>
+</body>
+</html>

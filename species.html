@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Species Guide — 8 Legged Wonders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+:root{--void:#020205;--crimson:#8B0000;--blood:#C40000;--ember:#FF4500;--amber:#C5A028;--ash:#E8DFCF;--ghost:#8A8A8A;--glass:rgba(255,255,255,0.03);--glass-b:rgba(255,255,255,0.07);--ease:cubic-bezier(0.32,0.72,0,1);}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;}
+#c{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");}
+.page{position:relative;z-index:10;}
+.nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:100;width:calc(100% - 40px);max-width:1200px;}
+.nav-pill{background:rgba(2,2,5,0.8);backdrop-filter:blur(24px);border:1px solid var(--glass-b);border-radius:100px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-mark{width:30px;height:30px;background:var(--crimson);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--ash);letter-spacing:0.04em;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{color:var(--ghost);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.4s;}
+.nav-links a:hover,.nav-links a.act{color:var(--ash);}
+.nav-cta{background:var(--crimson);color:var(--ash);border:none;border-radius:100px;padding:10px 22px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.4s;}
+.nav-cta:hover{background:var(--blood);}
+
+/* HERO */
+.pg-hero{min-height:60vh;display:flex;align-items:flex-end;padding:0 24px 60px;}
+.pg-inner{max-width:1240px;margin:0 auto;width:100%;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(139,0,0,0.1);border:1px solid rgba(139,0,0,0.3);border-radius:100px;padding:5px 14px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#FF6633;margin-bottom:22px;}
+.pg-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,7vw,96px);font-weight:300;line-height:0.92;letter-spacing:-0.025em;margin-bottom:18px;}
+.pg-h1 em{font-style:italic;color:var(--ember);}
+.pg-sub{font-size:15px;color:var(--ghost);max-width:480px;line-height:1.75;}
+
+/* INTRO STATS */
+.sp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:1240px;margin:0 auto 80px;padding:0 24px;}
+.sp-stat{background:rgba(255,255,255,0.025);border:1px solid var(--glass-b);padding:32px;text-align:center;border-radius:18px;opacity:0;transform:translateY(24px);}
+.sp-stat-n{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:var(--amber);line-height:1;}
+.sp-stat-l{font-size:11px;color:var(--ghost);letter-spacing:0.18em;text-transform:uppercase;margin-top:6px;}
+
+/* CATEGORY SECTIONS */
+.sp-cat{max-width:1240px;margin:0 auto;padding:0 24px 100px;}
+.cat-header{display:flex;align-items:center;gap:20px;margin-bottom:36px;border-bottom:1px solid var(--glass-b);padding-bottom:20px;}
+.cat-badge{background:rgba(139,0,0,0.18);border:1px solid rgba(139,0,0,0.35);border-radius:100px;padding:6px 16px;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--ember);}
+.cat-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,48px);font-weight:300;color:var(--ash);}
+.cat-h2 em{font-style:italic;color:var(--ember);}
+.cat-cnt{margin-left:auto;font-size:11px;color:var(--ghost);letter-spacing:0.15em;}
+
+/* SPECIES GRID */
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.sp-card{background:rgba(255,255,255,0.02);border:1px solid var(--glass-b);border-radius:22px;overflow:hidden;opacity:0;transform:translateY(30px);transition:all 0.55s var(--ease);}
+.sp-card.vis{opacity:1;transform:translateY(0);}
+.sp-card:hover{border-color:rgba(139,0,0,0.28);transform:translateY(-6px)!important;box-shadow:0 24px 56px rgba(139,0,0,0.12);}
+.sp-img{position:relative;aspect-ratio:3/2;overflow:hidden;}
+.sp-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s var(--ease);}
+.sp-card:hover .sp-img img{transform:scale(1.06);}
+.diff-badge{position:absolute;top:12px;left:12px;border-radius:100px;padding:4px 11px;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;}
+.diff-easy{background:rgba(30,90,30,0.8);color:#7fff7f;border:1px solid rgba(100,200,100,0.3);}
+.diff-med{background:rgba(100,70,0,0.8);color:#ffd480;border:1px solid rgba(200,150,0,0.3);}
+.diff-adv{background:rgba(100,0,0,0.8);color:#ff9999;border:1px solid rgba(200,50,50,0.3);}
+.sp-info{padding:22px;}
+.sp-lat{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ember);letter-spacing:0.1em;margin-bottom:4px;}
+.sp-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--ash);margin-bottom:10px;}
+.sp-desc{font-size:12.5px;color:var(--ghost);line-height:1.7;margin-bottom:16px;}
+.sp-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;}
+.sp-spec{background:rgba(255,255,255,0.03);border:1px solid var(--glass-b);border-radius:10px;padding:8px 12px;}
+.sp-spec-l{font-size:9px;color:var(--ghost);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:2px;}
+.sp-spec-v{font-size:13px;color:var(--ash);font-weight:500;}
+.sp-foot{display:flex;gap:10px;}
+.sp-btn{flex:1;padding:10px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:0.05em;cursor:pointer;transition:all 0.4s;text-align:center;font-family:'Space Grotesk',sans-serif;}
+.sp-btn-p{background:var(--crimson);color:var(--ash);border:none;}
+.sp-btn-p:hover{background:var(--blood);}
+.sp-btn-g{background:transparent;color:var(--ghost);border:1px solid var(--glass-b);}
+.sp-btn-g:hover{border-color:rgba(232,223,207,0.25);color:var(--ash);}
+
+/* CARE LEVEL LEGEND */
+.legend{max-width:1240px;margin:0 auto 60px;padding:0 24px;}
+.legend-inner{display:flex;gap:20px;flex-wrap:wrap;}
+.leg-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ghost);}
+.leg-dot{width:10px;height:10px;border-radius:50%;}
+.leg-green{background:#7fff7f;}
+.leg-amber{background:#ffd480;}
+.leg-red{background:#ff9999;}
+
+footer{border-top:1px solid var(--glass-b);padding:40px 24px 28px;}
+.foot-bottom{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--ghost);}
+
+@media(max-width:900px){.sp-grid{grid-template-columns:repeat(2,1fr);}.nav-links{display:none;}.sp-stats{grid-template-columns:1fr 1fr 1fr;}}
+@media(max-width:600px){.sp-grid{grid-template-columns:1fr;}.sp-stats{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="grain"></div>
+<div class="page">
+<nav class="nav">
+  <div class="nav-pill">
+    <a href="index.html" class="nav-logo"><div class="nav-mark">🕷</div><span class="nav-brand">8 Legged Wonders</span></a>
+    <ul class="nav-links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="species.html" class="act">Species</a></li>
+      <li><a href="care-guides.html">Care</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-cta" onclick="location.href='shop.html'">Shop Now</button>
+  </div>
+</nav>
+
+<section class="pg-hero">
+  <div class="pg-inner">
+    <div class="eyebrow">Species Database</div>
+    <h1 class="pg-h1">The World of<br><em>Tarantulas</em></h1>
+    <p class="pg-sub">An expert-curated guide to 120+ species — from beginner-friendly terrestrials to rare old-world arboreals.</p>
+  </div>
+</section>
+
+<div class="sp-stats">
+  <div class="sp-stat" id="ss1"><div class="sp-stat-n">120+</div><div class="sp-stat-l">Species Catalogued</div></div>
+  <div class="sp-stat" id="ss2"><div class="sp-stat-n">35+</div><div class="sp-stat-l">Available in Stock</div></div>
+  <div class="sp-stat" id="ss3"><div class="sp-stat-n">6</div><div class="sp-stat-l">Continents Covered</div></div>
+</div>
+
+<div class="legend"><div class="legend-inner">
+  <span class="leg-item"><span class="leg-dot leg-green"></span> Beginner Friendly</span>
+  <span class="leg-item"><span class="leg-dot leg-amber"></span> Intermediate</span>
+  <span class="leg-item"><span class="leg-dot leg-red"></span> Advanced Keeper</span>
+</div></div>
+
+<!-- TERRESTRIAL -->
+<section class="sp-cat">
+  <div class="cat-header">
+    <span class="cat-badge">Terrestrial</span>
+    <h2 class="cat-h2">Ground-Dwelling <em>Giants</em></h2>
+    <span class="cat-cnt">12 species</span>
+  </div>
+  <div class="sp-grid">
+    <div class="sp-card">
+      <div class="sp-img"><img src="assets/images/mexicanredknee.jpg" alt="Mexican Red Knee" loading="lazy"><span class="diff-badge diff-easy">Beginner</span></div>
+      <div class="sp-info"><p class="sp-lat">Brachypelma hamorii</p><h3 class="sp-name">Mexican Red Knee</h3><p class="sp-desc">The iconic beginner's tarantula. Bold red-orange knee patches, docile temperament, and incredibly long lifespan make this species a collector's staple.</p><div class="sp-specs"><div class="sp-spec"><div class="sp-spec-l">Max Size</div><div class="sp-spec-v">5.5″ DLS</div></div><div class="sp-spec"><div class="sp-spec-l">Lifespan ♀</div><div class="sp-spec-v">25+ years</div></div><div class="sp-spec"><div class="sp-spec-l">Temp</div><div class="sp-spec-v">24–28°C</div></div><div class="sp-spec"><div class="sp-spec-l">Humidity</div><div class="sp-spec-v">60–70%</div></div></div><div class="sp-foot"><button class="sp-btn sp-btn-p">Buy Now</button><button class="sp-btn sp-btn-g">Care Guide</button></div></div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-img"><img src="assets/images/salmonpink.webp" alt="Salmon Pink" loading="lazy"><span class="diff-badge diff-easy">Beginner</span></div>
+      <div class="sp-info"><p class="sp-lat">Lasiodora parahybana</p><h3 class="sp-name">Salmon Pink Bird-Eater</h3><p class="sp-desc">One of the world's largest tarantulas. Fast-growing, hardy, and impressively sized. Its pink-tipped hairs make for a striking display animal.</p><div class="sp-specs"><div class="sp-spec"><div class="sp-spec-l">Max Size</div><div class="sp-spec-v">10–11″ DLS</div></div><div class="sp-spec"><div class="sp-spec-l">Lifespan ♀</div><div class="sp-spec-v">12–15 yrs</div></div><div class="sp-spec"><div class="sp-spec-l">Temp</div><div class="sp-spec-v">26–30°C</div></div><div class="sp-spec"><div class="sp-spec-l">Humidity</div><div class="sp-spec-v">70–80%</div></div></div><div class="sp-foot"><button class="sp-btn sp-btn-p">Buy Now</button><button class="sp-btn sp-btn-g">Care Guide</button></div></div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-img"><img src="assets/images/chilieanrose.webp" alt="Chilean Rose" loading="lazy"><span class="diff-badge diff-easy">Beginner</span></div>
+      <div class="sp-info"><p class="sp-lat">Grammostola rosea</p><h3 class="sp-name">Chilean Rose Hair</h3><p class="sp-desc">Renowned for its docile nature and striking rose-tipped setae. Extremely long-lived and remarkably hardy — an ideal first tarantula for any keeper.</p><div class="sp-specs"><div class="sp-spec"><div class="sp-spec-l">Max Size</div><div class="sp-spec-v">5.0″ DLS</div></div><div class="sp-spec"><div class="sp-spec-l">Lifespan ♀</div><div class="sp-spec-v">20+ years</div></div><div class="sp-spec"><div class="sp-spec-l">Temp</div><div class="sp-spec-v">22–28°C</div></div><div class="sp-spec"><div class="sp-spec-l">Humidity</div><div class="sp-spec-v">40–60%</div></div></div><div class="sp-foot"><button class="sp-btn sp-btn-p">Buy Now</button><button class="sp-btn sp-btn-g">Care Guide</button></div></div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-img"><img src="assets/images/obt.jpg" alt="OBT Baboon" loading="lazy"><span class="diff-badge diff-adv">Advanced</span></div>
+      <div class="sp-info"><p class="sp-lat">Pterinochilus murinus</p><h3 class="sp-name">OBT / Mombasa Baboon</h3><p class="sp-desc">Nicknamed "Orange Baboon Tarantula," this African species is bold, fast, and not for the faint-hearted. Defensive but stunning orange coloration.</p><div class="sp-specs"><div class="sp-spec"><div class="sp-spec-l">Max Size</div><div class="sp-spec-v">5.0″ DLS</div></div><div class="sp-spec"><div class="sp-spec-l">Lifespan ♀</div><div class="sp-spec-v">12–15 yrs</div></div><div class="sp-spec"><div class="sp-spec-l">Temp</div><div class="sp-spec-v">25–30°C</div></div><div class="sp-spec"><div class="sp-spec-l">Humidity</div><div class="sp-spec-v">50–60%</div></div></div><div class="sp-foot"><button class="sp-btn sp-btn-p">Buy Now</button><button class="sp-btn sp-btn-g">Care Guide</button></div></div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-img"><img src="assets/images/brazilianwhiteknee.jpg" alt="Brazilian White Knee" loading="lazy"><span class="diff-badge diff-easy">Beginner</span></div>
+      <div class="sp-info"><p class="sp-lat">Acanthoscurria geniculata</p><h3 class="sp-name">Brazilian White Knee</h3><p class="sp-desc">A stunning black-bodied New World tarantula with bold white knee bands. Grows impressively large and is notably active compared to other terrestrials.</p><div class="sp-specs"><div class="sp-spec"><div class="sp-spec-l">Max Size</div><div class="sp-spec-v">8–9″ DLS</div></div><div class="sp-spec"><div class="sp-spec-l">Lifespan ♀</div><div class="sp-spec-v">15+ years</div></div><div class="sp-spec"><div class="sp-spec-l">Temp</div><div class="sp-spec-v">26–30°C</div></div><div class="sp-spec"><div class="sp-spec-l">Humidity</div><div class="sp-spec-v">70–80%</div></div></div><div class="sp-foot"><button class="sp-btn sp-btn-p">Buy Now</button><button class="sp-btn sp-btn-g">Care Guide</button></div></div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-img"><img src="assets/images/arizona.webp" alt="Arizona Blonde" loading="lazy"><span class="diff-badge diff-easy">Beginner</span></div>
+      <div class="sp-info"><p class="sp-lat">Aphonopelma chalcodes</p><h3 class="sp-name">Arizona Blonde</h3><p class="sp-desc">Native to the Sonoran Desert, this gentle giant has a golden-tan coloration and an exceptionally calm temperament. One of North America's most beloved native species.</p><div class="sp-specs"><div class="sp-spec"><div class="sp-spec-l">Max Size</div><div class="sp-spec-v">5–6″ DLS</div></div><div class="sp-spec"><div class="sp-spec-l">Lifespan ♀</div><div class="sp-spec-v">25+ years</div></div><div class="sp-spec"><div class="sp-spec-l">Temp</div><div class="sp-spec-v">20–26°C</div></div><div class="sp-spec"><div class="sp-spec-l">Humidity</div><div class="sp-spec-v">30–50%</div></div></div><div class="sp-foot"><button class="sp-btn sp-btn-p">Buy Now</button><button class="sp-btn sp-btn-g">Care Guide</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARBOREAL -->
+<section class="sp-cat">
+  <div class="cat-header">
+    <span class="cat-badge">Arboreal</span>
+    <h2 class="cat-h2">Tree-Dwelling <em>Beauties</em></h2>
+    <span class="cat-cnt">8 species</span>
+  </div>
+  <div class="sp-grid">
+    <div class="sp-card">
+      <div class="sp-img"><img src="assets/images/Singapore_blue.jpg" alt="Singapore Blue" loading="lazy"><span class="diff-badge diff-adv">Advanced</span></div>
+      <div class="sp-info"><p class="sp-lat">Omothymus violipes</p><h3 class="sp-name">Singapore Blue</h3><p class="sp-desc">One of the most sought-after arboreal species with breathtaking iridescent blue coloration on its legs. Fast and defensive — for experienced keepers only.</p><div class="sp-specs"><div class="sp-spec"><div class="sp-spec-l">Max Size</div><div class="sp-spec-v">9–10″ DLS</div></div><div class="sp-spec"><div class="sp-spec-l">Lifespan ♀</div><div class="sp-spec-v">12+ years</div></div><div class="sp-spec"><div class="sp-spec-l">Temp</div><div class="sp-spec-v">27–30°C</div></div><div class="sp-spec"><div class="sp-spec-l">Humidity</div><div class="sp-spec-v">75–90%</div></div></div><div class="sp-foot"><button class="sp-btn sp-btn-p">Buy Now</button><button class="sp-btn sp-btn-g">Care Guide</button></div></div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-img"><img src="assets/images/gootysapphire.jpeg" alt="Gooty Sapphire" loading="lazy"><span class="diff-badge diff-adv">Advanced</span></div>
+      <div class="sp-info"><p class="sp-lat">Poecilotheria metallica</p><h3 class="sp-name">Gooty Sapphire</h3><p class="sp-desc">Critically endangered and extraordinarily beautiful. Metallic sapphire-blue with geometric fractal patterns. CITES-protected and legally captive-bred only.</p><div class="sp-specs"><div class="sp-spec"><div class="sp-spec-l">Max Size</div><div class="sp-spec-v">6–7″ DLS</div></div><div class="sp-spec"><div class="sp-spec-l">Lifespan ♀</div><div class="sp-spec-v">12+ years</div></div><div class="sp-spec"><div class="sp-spec-l">Temp</div><div class="sp-spec-v">24–28°C</div></div><div class="sp-spec"><div class="sp-spec-l">Humidity</div><div class="sp-spec-v">70–80%</div></div></div><div class="sp-foot"><button class="sp-btn sp-btn-p">Buy Now</button><button class="sp-btn sp-btn-g">Care Guide</button></div></div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-img"><img src="assets/images/venezuelansuntiger.jpg" alt="Venezuelan Sun Tiger" loading="lazy"><span class="diff-badge diff-med">Intermediate</span></div>
+      <div class="sp-info"><p class="sp-lat">Psalmopoeus irminia</p><h3 class="sp-name">Venezuelan Sun Tiger</h3><p class="sp-desc">A stunning arboreal with vivid orange and black contrast. Fast and defensive but absolutely gorgeous. Highly rewarding for intermediate keepers.</p><div class="sp-specs"><div class="sp-spec"><div class="sp-spec-l">Max Size</div><div class="sp-spec-v">6–7″ DLS</div></div><div class="sp-spec"><div class="sp-spec-l">Lifespan ♀</div><div class="sp-spec-v">12+ years</div></div><div class="sp-spec"><div class="sp-spec-l">Temp</div><div class="sp-spec-v">25–28°C</div></div><div class="sp-spec"><div class="sp-spec-l">Humidity</div><div class="sp-spec-v">70–80%</div></div></div><div class="sp-foot"><button class="sp-btn sp-btn-p">Buy Now</button><button class="sp-btn sp-btn-g">Care Guide</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOSSORIAL -->
+<section class="sp-cat">
+  <div class="cat-header">
+    <span class="cat-badge">Fossorial</span>
+    <h2 class="cat-h2">Burrowing <em>Enigmas</em></h2>
+    <span class="cat-cnt">6 species</span>
+  </div>
+  <div class="sp-grid">
+    <div class="sp-card">
+      <div class="sp-img"><img src="assets/images/cobaltblue.webp" alt="Cobalt Blue" loading="lazy"><span class="diff-badge diff-adv">Advanced</span></div>
+      <div class="sp-info"><p class="sp-lat">Cyriopagopus lividum</p><h3 class="sp-name">Cobalt Blue</h3><p class="sp-desc">Famous for its spectacular cobalt-blue legs that shimmer under light. Spends most time underground but emerges to reveal one of nature's most vivid displays.</p><div class="sp-specs"><div class="sp-spec"><div class="sp-spec-l">Max Size</div><div class="sp-spec-v">5–6″ DLS</div></div><div class="sp-spec"><div class="sp-spec-l">Lifespan ♀</div><div class="sp-spec-v">12+ years</div></div><div class="sp-spec"><div class="sp-spec-l">Temp</div><div class="sp-spec-v">27–30°C</div></div><div class="sp-spec"><div class="sp-spec-l">Humidity</div><div class="sp-spec-v">80–90%</div></div></div><div class="sp-foot"><button class="sp-btn sp-btn-p">Buy Now</button><button class="sp-btn sp-btn-g">Care Guide</button></div></div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-img"><img src="assets/images/skeleton.webp" alt="Skeleton Tarantula" loading="lazy"><span class="diff-badge diff-med">Intermediate</span></div>
+      <div class="sp-info"><p class="sp-lat">Ephebopus murinus</p><h3 class="sp-name">Skeleton Tarantula</h3><p class="sp-desc">Named for the distinctive skeleton-like pattern on its legs. A unique New World fossorial that is surprisingly fast and defensive for its size.</p><div class="sp-specs"><div class="sp-spec"><div class="sp-spec-l">Max Size</div><div class="sp-spec-v">5–6″ DLS</div></div><div class="sp-spec"><div class="sp-spec-l">Lifespan ♀</div><div class="sp-spec-v">15+ years</div></div><div class="sp-spec"><div class="sp-spec-l">Temp</div><div class="sp-spec-v">26–30°C</div></div><div class="sp-spec"><div class="sp-spec-l">Humidity</div><div class="sp-spec-v">75–85%</div></div></div><div class="sp-foot"><button class="sp-btn sp-btn-p">Buy Now</button><button class="sp-btn sp-btn-g">Care Guide</button></div></div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-img"><img src="assets/images/pstriata.webp" alt="Poecilotheria striata" loading="lazy"><span class="diff-badge diff-adv">Advanced</span></div>
+      <div class="sp-info"><p class="sp-lat">Poecilotheria striata</p><h3 class="sp-name">Mysore Ornamental</h3><p class="sp-desc">An Indian ornamental species with incredible geometric markings. Fast and nervous but rewarding for collectors who appreciate old-world arboreals.</p><div class="sp-specs"><div class="sp-spec"><div class="sp-spec-l">Max Size</div><div class="sp-spec-v">7–8″ DLS</div></div><div class="sp-spec"><div class="sp-spec-l">Lifespan ♀</div><div class="sp-spec-v">12+ years</div></div><div class="sp-spec"><div class="sp-spec-l">Temp</div><div class="sp-spec-v">24–28°C</div></div><div class="sp-spec"><div class="sp-spec-l">Humidity</div><div class="sp-spec-v">70–80%</div></div></div><div class="sp-foot"><button class="sp-btn sp-btn-p">Buy Now</button><button class="sp-btn sp-btn-g">Care Guide</button></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-bottom">
+    <span>© 2026 8 Legged Wonders</span>
+    <a href="index.html" style="color:var(--ember);text-decoration:none;">← Back to Home</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+gsap.registerPlugin(ScrollTrigger);
+const canvas=document.getElementById('c');
+const W=()=>window.innerWidth,H=()=>window.innerHeight;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setSize(W(),H());renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(55,W()/H(),0.1,100);
+camera.position.set(4,3,8);camera.lookAt(0,0,0);
+scene.add(new THREE.AmbientLight(0x0a0510,2.5));
+const kL=new THREE.DirectionalLight(0xfff0d8,2);kL.position.set(4,8,5);scene.add(kL);
+const rL=new THREE.PointLight(0x8B0000,5,22);rL.position.set(-5,2,3);scene.add(rL);
+const fL=new THREE.PointLight(0xff1500,1.8,6);fL.position.set(0,0.5,4.5);scene.add(fL);
+function bm(c){return new THREE.MeshStandardMaterial({color:c||0x1c0905,roughness:0.88,metalness:0.14});}
+const sp=new THREE.Group();scene.add(sp);
+const ab=new THREE.Mesh(new THREE.SphereGeometry(0.85,32,32),bm());ab.scale.set(0.95,0.85,1.42);ab.position.set(0,0,-1.7);sp.add(ab);
+const cp=new THREE.Mesh(new THREE.SphereGeometry(0.72,32,32),bm(0x200a06));cp.scale.set(1,0.76,1.15);cp.position.set(0,0.1,0.4);sp.add(cp);
+const eM=new THREE.MeshStandardMaterial({color:0x050101,emissive:0xff1200,emissiveIntensity:4,roughness:0.05,metalness:0.95});
+[[-0.19,0.53,1.18],[0.19,0.53,1.18]].forEach(([x,y,z])=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.048,10,10),eM);e.position.set(x,y,z);sp.add(e);});
+const lC=[{z:0.7,r:3.1},{z:0.3,r:3.3},{z:-0.1,r:3.2},{z:-0.45,r:2.8}];
+lC.forEach(({z,r})=>[-1,1].forEach(s=>{
+  const pts=[new THREE.Vector3(s*.6,.05,z),new THREE.Vector3(s*1.15,.48,z+s*.1),new THREE.Vector3(s*1.9,.58,z),new THREE.Vector3(s*r,-.05,z-.2)];
+  const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),14,0.065,7,false),bm(0x1a0804));sp.add(m);
+}));
+sp.position.x=-4;sp.rotation.y=0.5;
+const clk=new THREE.Clock();
+(function animate(){
+  requestAnimationFrame(animate);
+  const t=clk.getElapsedTime();
+  sp.rotation.y=0.5+Math.sin(t*.25)*0.12;
+  sp.rotation.x=Math.sin(t*.18)*0.05;
+  fL.intensity=1.8+Math.sin(t*2.1)*0.5;
+  renderer.render(scene,camera);
+})();
+window.addEventListener('resize',()=>{camera.aspect=W()/H();camera.updateProjectionMatrix();renderer.setSize(W(),H());});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.sp-card,.sp-stat').forEach((c,i)=>{c.style.transitionDelay=(i%3)*0.1+'s';obs.observe(c);});
+['#ss1','#ss2','#ss3'].forEach((id,i)=>{
+  ScrollTrigger.create({trigger:id,start:'top 80%',onEnter:()=>gsap.to(id,{opacity:1,y:0,duration:0.9,ease:'expo.out',delay:i*0.1})});
+});
+})();
+</script>
+</body>
+</html>

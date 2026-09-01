@@ -1,0 +1,318 @@
+<!-- ============================================
+     ADVANCED SEARCH & FILTER SECTION
+     ============================================ -->
+
+<section id="shop" class="search-filter-section">
+    <div class="section-header">
+        <h2>Find Your Perfect Tarantula</h2>
+        <p>Advanced search and filters to discover the ideal species for you</p>
+    </div>
+
+    <div class="search-filter-container">
+        <!-- Search Bar -->
+        <div class="main-search-bar">
+            <div class="search-input-wrapper">
+                <i class="fas fa-search"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search by species name, scientific name, or characteristics..."
+                    class="search-input-large"
+                >
+                <button class="search-clear" id="clearSearch" style="display: none;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="search-suggestions" id="searchSuggestions"></div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="filter-controls">
+            <button class="filter-toggle" id="filterToggle">
+                <i class="fas fa-sliders-h"></i>
+                Filters
+                <span class="filter-count" id="filterCount">0</span>
+            </button>
+            <div class="sort-options">
+                <label for="sortBy">Sort by:</label>
+                <select id="sortBy" class="sort-select">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                    <option value="newest">Newest Arrivals</option>
+                    <option value="popular">Most Popular</option>
+                </select>
+            </div>
+            <button class="reset-filters" id="resetFilters">
+                <i class="fas fa-redo"></i>
+                Reset
+            </button>
+        </div>
+
+        <!-- Filter Sidebar -->
+        <div class="filter-sidebar" id="filterSidebar">
+            <div class="filter-header">
+                <h3>Filters</h3>
+                <button class="close-filters" id="closeFilters">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Difficulty Level Filter -->
+            <div class="filter-group">
+                <h4 class="filter-title">
+                    Difficulty Level
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </h4>
+                <div class="filter-options">
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="beginner" data-filter-type="difficulty">
+                        <span class="checkbox-custom"></span>
+                        <span>Beginner Friendly</span>
+                        <span class="count">(12)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="intermediate" data-filter-type="difficulty">
+                        <span class="checkbox-custom"></span>
+                        <span>Intermediate</span>
+                        <span class="count">(28)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="advanced" data-filter-type="difficulty">
+                        <span class="checkbox-custom"></span>
+                        <span>Advanced Keepers</span>
+                        <span class="count">(35)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Size Filter -->
+            <div class="filter-group">
+                <h4 class="filter-title">
+                    Size (DLS)
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </h4>
+                <div class="filter-options">
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="small" data-filter-type="size">
+                        <span class="checkbox-custom"></span>
+                        <span>Small (&lt; 3")</span>
+                        <span class="count">(18)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="medium" data-filter-type="size">
+                        <span class="checkbox-custom"></span>
+                        <span>Medium (3" - 5")</span>
+                        <span class="count">(42)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="large" data-filter-type="size">
+                        <span class="checkbox-custom"></span>
+                        <span>Large (5" - 7")</span>
+                        <span class="count">(31)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="xlarge" data-filter-type="size">
+                        <span class="checkbox-custom"></span>
+                        <span>XL Large (&gt; 7")</span>
+                        <span class="count">(15)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Price Filter -->
+            <div class="filter-group">
+                <h4 class="filter-title">
+                    Price Range
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </h4>
+                <div class="price-filter">
+                    <div class="price-inputs">
+                        <input type="number" id="minPrice" placeholder="Min" class="price-input">
+                        <span>-</span>
+                        <input type="number" id="maxPrice" placeholder="Max" class="price-input">
+                    </div>
+                    <input type="range" id="priceRange" min="0" max="500" value="500" class="price-slider">
+                    <div class="price-display">
+                        PHP <span id="minPriceDisplay">0</span> - PHP <span id="maxPriceDisplay">500</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Temperament Filter -->
+            <div class="filter-group">
+                <h4 class="filter-title">
+                    Temperament
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </h4>
+                <div class="filter-options">
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="docile" data-filter-type="temperament">
+                        <span class="checkbox-custom"></span>
+                        <span>Docile & Calm</span>
+                        <span class="count">(24)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="defensive" data-filter-type="temperament">
+                        <span class="checkbox-custom"></span>
+                        <span>Defensive</span>
+                        <span class="count">(38)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="aggressive" data-filter-type="temperament">
+                        <span class="checkbox-custom"></span>
+                        <span>Aggressive/Fast</span>
+                        <span class="count">(20)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Origin Filter -->
+            <div class="filter-group">
+                <h4 class="filter-title">
+                    Origin
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </h4>
+                <div class="filter-options">
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="south-america" data-filter-type="origin">
+                        <span class="checkbox-custom"></span>
+                        <span>South America</span>
+                        <span class="count">(35)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="africa" data-filter-type="origin">
+                        <span class="checkbox-custom"></span>
+                        <span>Africa</span>
+                        <span class="count">(18)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="asia" data-filter-type="origin">
+                        <span class="checkbox-custom"></span>
+                        <span>Asia</span>
+                        <span class="count">(28)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="australia" data-filter-type="origin">
+                        <span class="checkbox-custom"></span>
+                        <span>Australia & Oceania</span>
+                        <span class="count">(12)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Gender Filter -->
+            <div class="filter-group">
+                <h4 class="filter-title">
+                    Gender
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </h4>
+                <div class="filter-options">
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="female" data-filter-type="gender">
+                        <span class="checkbox-custom"></span>
+                        <span>Female</span>
+                        <span class="count">(45)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="male" data-filter-type="gender">
+                        <span class="checkbox-custom"></span>
+                        <span>Male</span>
+                        <span class="count">(32)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="unsexed" data-filter-type="gender">
+                        <span class="checkbox-custom"></span>
+                        <span>Unsexed</span>
+                        <span class="count">(16)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Availability Filter -->
+            <div class="filter-group">
+                <h4 class="filter-title">
+                    Availability
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </h4>
+                <div class="filter-options">
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="in-stock" data-filter-type="availability">
+                        <span class="checkbox-custom"></span>
+                        <span>In Stock</span>
+                        <span class="count">(58)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="pre-order" data-filter-type="availability">
+                        <span class="checkbox-custom"></span>
+                        <span>Pre-Order Available</span>
+                        <span class="count">(15)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Special Characteristics -->
+            <div class="filter-group">
+                <h4 class="filter-title">
+                    Special Features
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </h4>
+                <div class="filter-options">
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="color-changing" data-filter-type="special">
+                        <span class="checkbox-custom"></span>
+                        <span>Color Changing</span>
+                        <span class="count">(8)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="web-spinner" data-filter-type="special">
+                        <span class="checkbox-custom"></span>
+                        <span>Web Spinner</span>
+                        <span class="count">(22)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="burrower" data-filter-type="special">
+                        <span class="checkbox-custom"></span>
+                        <span>Burrower</span>
+                        <span class="count">(35)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="arboreal" data-filter-type="special">
+                        <span class="checkbox-custom"></span>
+                        <span>Arboreal</span>
+                        <span class="count">(18)</span>
+                    </label>
+                </div>
+            </div>
+
+            <button class="apply-filters" id="applyFilters">Apply Filters</button>
+        </div>
+
+        <!-- Results View -->
+        <div class="search-results-wrapper">
+            <div class="results-info">
+                <span class="results-count">Showing <strong id="resultCount">75</strong> products</span>
+                <span class="active-filters" id="activeFilters"></span>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="tarantula-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No tarantulas found</h3>
+                <p>Try adjusting your filters or search terms</p>
+                <button class="btn btn-primary" id="clearAllFilters">Clear All Filters</button>
+            </div>
+
+            <!-- Load More -->
+            <div class="load-more-container">
+                <button class="btn btn-outline" id="loadMore">Load More Products</button>
+            </div>
+        </div>
+    </div>
+</section>

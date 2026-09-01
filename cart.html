@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - 8 Legged Wonders</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    
+    <!-- Icons (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .cart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            margin-top: 120px;
+        }
+
+        .cart-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .cart-header h1 {
+            font-size: 3rem;
+            color: #d4af37;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-header p {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+        }
+
+        .cart-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .cart-items-section h2 {
+            color: #d4af37;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .cart-item {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(255, 140, 66, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: grid;
+            grid-template-columns: 80px 1fr 120px;
+            gap: 1.5rem;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item:hover {
+            border-color: #d4af37;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .cart-item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .cart-item-name {
+            color: #d4af37;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .cart-item-category {
+            color: #ff8c42;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .cart-item-price {
+            color: #ffd700;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 6px;
+            padding: 0.5rem;
+        }
+
+        .qty-control button {
+            background: transparent;
+            border: none;
+            color: #d4af37;
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s ease;
+        }
+
+        .qty-control button:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 4px;
+        }
+
+        .qty-control input {
+            width: 40px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .remove-btn {
+            background: #f44336;
+            border: none;
+            color: white;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+        }
+
+        .remove-btn:hover {
+            background: #d32f2f;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem;
+            color: #aaa;
+        }
+
+        .cart-empty i {
+            font-size: 4rem;
+            color: #d4af37;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .cart-sidebar {
+            height: fit-content;
+            position: sticky;
+            top: 140px;
+        }
+
+        .order-summary {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 140, 66, 0.05));
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .order-summary h3 {
+            color: #d4af37;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            color: #b0b0b0;
+        }
+
+        .summary-row.total {
+            border: none;
+            padding-top: 1rem;
+            margin-bottom: 0;
+            font-size: 1.3rem;
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #d4af37, #ff8c42);
+            color: #0a0a0a;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .continue-shopping {
+            width: 100%;
+            padding: 0.8rem;
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .continue-shopping:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .clear-cart-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: transparent;
+            border: 2px solid #f44336;
+            color: #f44336;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .clear-cart-btn:hover {
+            background: rgba(244, 67, 54, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .cart-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-sidebar {
+                position: static;
+            }
+
+            .cart-item {
+                grid-template-columns: 60px 1fr;
+                gap: 1rem;
+            }
+
+            .cart-item-image {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+
+            .cart-item-controls {
+                grid-column: 1 / -1;
+                justify-content: space-between;
+            }
+
+            .qty-control {
+                order: 1;
+            }
+
+            .remove-btn {
+                order: 2;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <a href="index.html" class="brand-title">8 Legged Wonders</a>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="shop.html" class="nav-link">Shop</a></li>
+                <li><a href="species.html" class="nav-link">Species</a></li>
+                <li><a href="care-guides.html" class="nav-link">Care Guides</a></li>
+                <li><a href="supplies.html" class="nav-link">Supplies</a></li>
+                <li><a href="permits.html" class="nav-link">Legal</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="navbar-right">
+                <button class="nav-icon search-toggle" aria-label="Search"><i class="fas fa-search"></i></button>
+                <button class="nav-icon" onclick="location.href='cart.html'" aria-label="Shopping Cart"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></button>
+                <button class="nav-icon account-toggle" aria-label="Account"><i class="fas fa-user"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1>🛒 Shopping Cart</h1>
+            <p>Review and manage your selected products</p>
+        </div>
+
+        <div class="cart-content">
+            <div class="cart-items-section">
+                <h2>Items in Your Cart</h2>
+                <div id="cartItemsContainer">
+                    <!-- Cart items will be loaded here -->
+                </div>
+            </div>
+
+            <div class="cart-sidebar">
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">PHP 0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Items:</span>
+                        <span id="itemCount">0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="totalPrice">PHP 0.00</span>
+                    </div>
+                    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+                    <button class="continue-shopping" onclick="continueShopping()">Continue Shopping</button>
+                    <button class="clear-cart-btn" onclick="clearCartConfirm()">Clear Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>8 LEGGED WONDERS</h3>
+                <p>Your trusted source for premium tarantulas and expert care guidance.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="shop.html">Products</a></li>
+                    <li><a href="care-guides.html">Care Guides</a></li>
+                    <li><a href="supplies.html">Supplies</a></li>
+                    <li><a href="species.html">Species Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="contact.html">Help Center</a></li>
+                    <li><a href="permits.html">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="permits.html">Permits & Legality</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 8 Legged Wonders. All rights reserved. | Ethical Collection | Legally Compliant | Collector Focused</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-widget">
+            <div class="chatbot-header">
+                <div class="chatbot-logo"></div>
+                <h3>Leggy</h3>
+                <button class="chatbot-close" id="closeChatbot"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    <p>Hey! 👋 Need help with your order? I'm here to assist!</p>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Ask me anything...">
+                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button class="chatbot-float" id="chatbotFloat" aria-label="Open Chat - Meet Leggy!">
+            <img src="assets/icons/leggy.png" alt="Leggy" class="leggy-icon-img">
+            <span class="pulse"></span>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/chatbot.js"></script>
+
+    <script>
+        // Load and display cart items
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+            const container = document.getElementById('cartItemsContainer');
+            
+            console.log('Cart loaded:', cart);
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Browse our supplies and species to add items to your cart</p>
+                        <a href="supplies.html" style="color: #d4af37; text-decoration: none; margin-top: 1rem; display: inline-block;">
+                            <button style="background: linear-gradient(135deg, #d4af37, #ff8c42); color: #0a0a0a; border: none; padding: 0.8rem 2rem; border-radius: 6px; cursor: pointer; font-weight: 600;">
+                                Go to Supplies
+                            </button>
+                        </a>
+                    </div>
+                `;
+                document.getElementById('subtotal').textContent = 'PHP 0.00';
+                document.getElementById('itemCount').textContent = '0';
+                document.getElementById('totalPrice').textContent = 'PHP 0.00';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            let totalItems = 0;
+
+            cart.forEach((item, index) => {
+                try {
+                    // Handle price - remove 'PHP ' if present and convert to number
+                    let priceValue = item.price;
+                    if (typeof priceValue === 'string') {
+                        priceValue = parseFloat(priceValue.replace(/[^\d.]/g, ''));
+                    } else {
+                        priceValue = parseFloat(priceValue);
+                    }
+                    
+                    // Handle quantity - ensure it's a number
+                    let itemQty = parseInt(item.qty) || 1;
+                    
+                    const itemTotal = priceValue * itemQty;
+                    total += itemTotal;
+                    totalItems += itemQty;
+
+                    html += `
+                        <div class="cart-item">
+                            <div class="cart-item-image">📦</div>
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">${item.name || 'Unknown Product'}</div>
+                                <div class="cart-item-category">${item.category || 'Product'}</div>
+                                <div class="cart-item-price">${item.price}</div>
+                            </div>
+                            <div class="cart-item-controls">
+                                <div class="qty-control">
+                                    <button onclick="updateQty(${index}, -1)">−</button>
+                                    <input type="number" value="${itemQty}" min="1" readonly>
+                                    <button onclick="updateQty(${index}, 1)">+</button>
+                                </div>
+                                <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                            </div>
+                        </div>
+                    `;
+                } catch(e) {
+                    console.error('Error processing item:', item, e);
+                }
+            });
+
+            if (html === '') {
+                container.innerHTML = '<div class="cart-empty"><p>No valid items in cart</p></div>';
+                document.getElementById('subtotal').textContent = 'PHP 0.00';
+                document.getElementById('itemCount').textContent = '0';
+                document.getElementById('totalPrice').textContent = 'PHP 0.00';
+                return;
+            }
+
+            container.innerHTML = html;
+            document.getElementById('subtotal').textContent = `PHP ${total.toFixed(2)}`;
+            document.getElementById('itemCount').textContent = totalItems;
+            document.getElementById('totalPrice').textContent = `PHP ${total.toFixed(2)}`;
+        }
+
+        // Update quantity
+        function updateQty(index, change) {
+            try {
+                const cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+                if (!cart[index]) return;
+                
+                let currentQty = parseInt(cart[index].qty) || 1;
+                currentQty += change;
+                
+                if (currentQty < 1) currentQty = 1;
+                if (currentQty > 50) currentQty = 50;
+                
+                cart[index].qty = currentQty;
+                localStorage.setItem('tarantula-cart', JSON.stringify(cart));
+                loadCart();
+                updateCartCount();
+            } catch(e) {
+                console.error('Error updating quantity:', e);
+            }
+        }
+
+        // Remove item
+        function removeItem(index) {
+            try {
+                const cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+                if (cart[index]) {
+                    const itemName = cart[index].name || 'Item';
+                    cart.splice(index, 1);
+                    localStorage.setItem('tarantula-cart', JSON.stringify(cart));
+                    loadCart();
+                    updateCartCount();
+                    console.log(`Removed: ${itemName}`);
+                }
+            } catch(e) {
+                console.error('Error removing item:', e);
+            }
+        }
+
+        // Clear cart
+        function clearCartConfirm() {
+            if (confirm('Are you sure you want to clear your entire cart?')) {
+                try {
+                    localStorage.setItem('tarantula-cart', '[]');
+                    loadCart();
+                    updateCartCount();
+                    console.log('Cart cleared');
+                } catch(e) {
+                    console.error('Error clearing cart:', e);
+                }
+            }
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+                const cartCountElement = document.querySelector('.cart-count');
+                if (cartCountElement) {
+                    cartCountElement.textContent = cart.length || '0';
+                }
+            } catch(e) {
+                console.error('Error updating cart count:', e);
+            }
+        }
+
+        // Checkout
+        function checkout() {
+            alert('Thank you for your order! Checkout functionality coming soon.');
+        }
+
+        // Continue shopping
+        function continueShopping() {
+            window.location.href = 'supplies.html';
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            loadCart();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

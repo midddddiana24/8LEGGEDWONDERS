@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Contact — 8 Legged Wonders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--void:#020205;--crimson:#8B0000;--blood:#C40000;--ember:#FF4500;--amber:#C5A028;--ash:#E8DFCF;--ghost:#8A8A8A;--glass:rgba(255,255,255,0.03);--glass-b:rgba(255,255,255,0.07);--ease:cubic-bezier(0.32,0.72,0,1);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;}
+#c{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");}
+.page{position:relative;z-index:10;}
+.nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:100;width:calc(100% - 40px);max-width:1200px;}
+.nav-pill{background:rgba(2,2,5,0.82);backdrop-filter:blur(24px);border:1px solid var(--glass-b);border-radius:100px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-mark{width:30px;height:30px;background:var(--crimson);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--ash);letter-spacing:0.04em;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{color:var(--ghost);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.4s;}
+.nav-links a:hover{color:var(--ash);}
+.nav-cta{background:var(--crimson);color:var(--ash);border:none;border-radius:100px;padding:10px 22px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;cursor:pointer;}
+/* MAIN LAYOUT */
+.contact-wrap{min-height:100dvh;display:grid;grid-template-columns:1fr 1fr;max-width:1440px;margin:0 auto;}
+.contact-left{padding:140px 60px 80px 40px;display:flex;flex-direction:column;justify-content:center;}
+.contact-right{padding:140px 40px 80px 60px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--glass-b);}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(139,0,0,0.1);border:1px solid rgba(139,0,0,0.3);border-radius:100px;padding:5px 14px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#FF6633;margin-bottom:24px;}
+.contact-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,6vw,80px);font-weight:300;line-height:0.92;letter-spacing:-0.025em;margin-bottom:22px;}
+.contact-h1 em{font-style:italic;color:var(--ember);}
+.contact-lead{font-size:14px;color:var(--ghost);line-height:1.82;max-width:400px;margin-bottom:52px;}
+/* CONTACT CARDS */
+.contact-cards{display:flex;flex-direction:column;gap:14px;}
+.contact-card{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,0.025);border:1px solid var(--glass-b);border-radius:16px;padding:20px 22px;transition:all 0.4s var(--ease);text-decoration:none;}
+.contact-card:hover{border-color:rgba(139,0,0,0.28);transform:translateX(4px);}
+.cc-ico{width:44px;height:44px;background:rgba(139,0,0,0.18);border:1px solid rgba(139,0,0,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.cc-label{font-size:10px;color:var(--ghost);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:3px;}
+.cc-val{font-size:14px;color:var(--ash);font-weight:500;}
+/* FORM */
+.form-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.5vw,44px);font-weight:300;color:var(--ash);margin-bottom:8px;}
+.form-h2 em{font-style:italic;color:var(--ember);}
+.form-sub{font-size:13px;color:var(--ghost);margin-bottom:36px;line-height:1.7;}
+.contact-form{display:flex;flex-direction:column;gap:16px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:7px;}
+.form-label{font-size:10px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--ghost);}
+.form-input,.form-select,.form-textarea{background:rgba(255,255,255,0.04);border:1px solid var(--glass-b);border-radius:12px;padding:13px 16px;color:var(--ash);font-family:'Space Grotesk',sans-serif;font-size:13px;outline:none;transition:all 0.4s var(--ease);width:100%;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(139,0,0,0.5);background:rgba(139,0,0,0.04);}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(138,138,138,0.6);}
+.form-select{appearance:none;cursor:pointer;}
+.form-textarea{resize:vertical;min-height:120px;}
+.submit-btn{background:var(--crimson);color:var(--ash);border:none;border-radius:100px;padding:16px 32px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.06em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.5s var(--ease);margin-top:8px;}
+.submit-btn:hover{background:var(--blood);transform:translateY(-2px);}
+.submit-btn .ico{width:28px;height:28px;background:rgba(255,255,255,0.18);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;}
+.form-note{font-size:11px;color:var(--ghost);text-align:center;margin-top:8px;line-height:1.6;}
+/* SUCCESS */
+.form-success{display:none;text-align:center;padding:40px;background:rgba(30,80,30,0.1);border:1px solid rgba(80,150,80,0.3);border-radius:20px;}
+.form-success h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;color:var(--ash);margin-bottom:12px;}
+.form-success p{font-size:13px;color:var(--ghost);line-height:1.7;}
+/* HOURS */
+.hours{margin-top:52px;}
+.hours-title{font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--ghost);margin-bottom:16px;}
+.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.hour-item{background:rgba(255,255,255,0.025);border:1px solid var(--glass-b);border-radius:12px;padding:14px 16px;}
+.hour-day{font-size:11px;color:var(--ghost);letter-spacing:0.1em;margin-bottom:4px;}
+.hour-time{font-size:14px;color:var(--ash);font-weight:500;}
+footer{border-top:1px solid var(--glass-b);padding:32px 24px 24px;}
+.foot-bottom{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--ghost);}
+@media(max-width:900px){.contact-wrap{grid-template-columns:1fr;}.contact-right{border-left:none;border-top:1px solid var(--glass-b);}.contact-left,.contact-right{padding:80px 24px 52px;}.nav-links{display:none;}.form-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="grain"></div>
+<div class="page">
+<nav class="nav">
+  <div class="nav-pill">
+    <a href="index.html" class="nav-logo"><div class="nav-mark">🕷</div><span class="nav-brand">8 Legged Wonders</span></a>
+    <ul class="nav-links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="species.html">Species</a></li>
+      <li><a href="care-guides.html">Care</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="location.href='shop.html'">Shop Now</button>
+  </div>
+</nav>
+
+<div class="contact-wrap">
+  <div class="contact-left">
+    <div class="eyebrow">Get In Touch</div>
+    <h1 class="contact-h1">We'd Love<br>to <em>Hear</em> From You</h1>
+    <p class="contact-lead">Questions about a specific species, care advice, shipping details, or just want to talk tarantulas? Our expert team responds within 24 hours.</p>
+    <div class="contact-cards">
+      <a href="mailto:care@8leggedwonders.com" class="contact-card">
+        <div class="cc-ico">✉️</div>
+        <div><div class="cc-label">Email</div><div class="cc-val">care@8leggedwonders.com</div></div>
+      </a>
+      <a href="https://wa.me/639000000000" class="contact-card">
+        <div class="cc-ico">📱</div>
+        <div><div class="cc-label">WhatsApp</div><div class="cc-val">+63 900 000 0000</div></div>
+      </a>
+      <div class="contact-card">
+        <div class="cc-ico">📍</div>
+        <div><div class="cc-label">Location</div><div class="cc-val">Metro Manila, Philippines</div></div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-ico">🤖</div>
+        <div><div class="cc-label">AI Support</div><div class="cc-val">Chat with Leggy, 24/7</div></div>
+      </div>
+    </div>
+    <div class="hours">
+      <div class="hours-title">Support Hours</div>
+      <div class="hours-grid">
+        <div class="hour-item"><div class="hour-day">Mon – Fri</div><div class="hour-time">8 AM – 8 PM</div></div>
+        <div class="hour-item"><div class="hour-day">Saturday</div><div class="hour-time">9 AM – 6 PM</div></div>
+        <div class="hour-item"><div class="hour-day">Sunday</div><div class="hour-time">10 AM – 4 PM</div></div>
+        <div class="hour-item"><div class="hour-day">AI Chat</div><div class="hour-time">24 / 7</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-right">
+    <h2 class="form-h2">Send a <em>Message</em></h2>
+    <p class="form-sub">Fill out the form and a member of our team will get back to you within one business day.</p>
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" placeholder="Marcus" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" placeholder="Rivera" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Topic</label>
+        <select class="form-select">
+          <option value="">Select a topic...</option>
+          <option>Order & Shipping Inquiry</option>
+          <option>Species Availability</option>
+          <option>Care Advice</option>
+          <option>Legal & CITES Documentation</option>
+          <option>Wholesale & Trade</option>
+          <option>General Question</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Species of Interest</label>
+        <input type="text" class="form-input" placeholder="e.g. Poecilotheria metallica (optional)">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Message</label>
+        <textarea class="form-textarea" placeholder="Tell us how we can help..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">
+        Send Message
+        <span class="ico">→</span>
+      </button>
+      <p class="form-note">By submitting, you agree to our Privacy Policy. We'll never share your data.</p>
+    </form>
+    <div class="form-success" id="formSuccess">
+      <div style="font-size:40px;margin-bottom:16px;">🕷</div>
+      <h3>Message Received!</h3>
+      <p>Thank you for reaching out. A member of our expert team will reply to your email within 24 hours. In the meantime, check out our Care Guides or chat with Leggy!</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-bottom">
+    <span>© 2026 8 Legged Wonders</span>
+    <a href="index.html" style="color:var(--ember);text-decoration:none;">← Back to Home</a>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+const canvas=document.getElementById('c');
+const W=()=>window.innerWidth,H=()=>window.innerHeight;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setSize(W(),H());renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(55,W()/H(),0.1,100);
+camera.position.set(0,2,9);camera.lookAt(0,0,0);
+scene.add(new THREE.AmbientLight(0x0a0510,3));
+const kL=new THREE.DirectionalLight(0xfff0d8,1.8);kL.position.set(3,8,5);scene.add(kL);
+const rL=new THREE.PointLight(0x8B0000,4,22);rL.position.set(-5,2,3);scene.add(rL);
+const fL=new THREE.PointLight(0xff1500,1.8,7);fL.position.set(0,0.6,5);scene.add(fL);
+function bm(c){return new THREE.MeshStandardMaterial({color:c||0x1c0905,roughness:0.88,metalness:0.14});}
+const sp=new THREE.Group();scene.add(sp);
+const ab=new THREE.Mesh(new THREE.SphereGeometry(0.8,32,32),bm());ab.scale.set(0.95,0.85,1.4);ab.position.set(0,0,-1.5);sp.add(ab);
+const cp=new THREE.Mesh(new THREE.SphereGeometry(0.65,32,32),bm(0x200a06));cp.scale.set(1,0.76,1.15);cp.position.set(0,0.1,0.4);sp.add(cp);
+const eM=new THREE.MeshStandardMaterial({color:0x050101,emissive:0xff1200,emissiveIntensity:4,roughness:0.05,metalness:0.95});
+[[-0.17,0.48,1.08],[0.17,0.48,1.08]].forEach(([x,y,z])=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.044,10,10),eM);e.position.set(x,y,z);sp.add(e);});
+const lC=[{z:0.65,r:2.7},{z:0.28,r:2.9},{z:-0.08,r:2.8},{z:-0.4,r:2.5}];
+lC.forEach(({z,r})=>[-1,1].forEach(s=>{
+  const pts=[new THREE.Vector3(s*.55,.05,z),new THREE.Vector3(s*1.1,.44,z),new THREE.Vector3(s*1.75,.5,z-.1),new THREE.Vector3(s*r,-.1,z-.2)];
+  const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),14,0.06,7,false),bm(0x1a0804));sp.add(m);
+}));
+sp.position.set(0,0,0);sp.scale.set(0.85,0.85,0.85);
+const clk=new THREE.Clock();
+(function animate(){
+  requestAnimationFrame(animate);
+  const t=clk.getElapsedTime();
+  sp.rotation.y=t*0.25;
+  sp.rotation.x=Math.sin(t*0.3)*0.1;
+  fL.intensity=1.8+Math.sin(t*2)*0.5;
+  renderer.render(scene,camera);
+})();
+window.addEventListener('resize',()=>{camera.aspect=W()/H();camera.updateProjectionMatrix();renderer.setSize(W(),H());});
+// Form submit
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  this.style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+});
+})();
+</script>
+</body>
+</html>

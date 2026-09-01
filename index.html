@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8 Legged Wonders — Premium Tarantula Collectors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+:root {
+  --void:#020205; --crimson:#8B0000; --blood:#C40000; --ember:#FF4500;
+  --amber:#C5A028; --ash:#E8DFCF; --ghost:#8A8A8A;
+  --glass:rgba(255,255,255,0.03); --glass-b:rgba(255,255,255,0.07);
+  --ease:cubic-bezier(0.32,0.72,0,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--void);color:var(--ash);
+  font-family:'Space Grotesk',sans-serif;
+  overflow-x:hidden; line-height:1.6;
+}
+/* — CANVAS — */
+#c{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+
+/* — GRAIN OVERLAY — */
+.grain{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* — SCROLL PROGRESS — */
+.progress-bar{position:fixed;top:0;left:0;height:1px;background:linear-gradient(90deg,var(--crimson),var(--amber));z-index:200;width:0%;}
+
+/* — PAGE LAYER — */
+.page{position:relative;z-index:10;}
+
+/* ===== NAV ===== */
+.nav{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  z-index:100;width:calc(100% - 40px);max-width:1200px;
+}
+.nav-pill{
+  background:rgba(2,2,5,0.75);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid var(--glass-b);border-radius:100px;
+  padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-mark{
+  width:30px;height:30px;background:var(--crimson);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  flex-shrink:0;
+}
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;
+  color:var(--ash);letter-spacing:0.04em;white-space:nowrap;
+}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{
+  color:var(--ghost);text-decoration:none;font-size:12px;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  transition:color 0.4s var(--ease);
+}
+.nav-links a:hover{color:var(--ash);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-cart{
+  position:relative;background:none;border:1px solid var(--glass-b);
+  border-radius:100px;padding:8px 14px;color:var(--ghost);cursor:pointer;
+  font-size:12px;letter-spacing:0.06em;font-family:'Space Grotesk',sans-serif;
+  transition:all 0.4s var(--ease);
+}
+.nav-cart:hover{border-color:rgba(139,0,0,0.5);color:var(--ash);}
+.nav-cta{
+  background:var(--crimson);color:var(--ash);border:none;border-radius:100px;
+  padding:10px 22px;font-family:'Space Grotesk',sans-serif;font-size:12px;
+  font-weight:600;letter-spacing:0.08em;cursor:pointer;white-space:nowrap;
+  transition:all 0.4s var(--ease);
+}
+.nav-cta:hover{background:var(--blood);transform:translateY(-1px);}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;background:none;border:none;
+  cursor:pointer;padding:4px;
+}
+.hamburger span{
+  display:block;width:20px;height:1.5px;background:var(--ash);
+  transition:all 0.4s var(--ease);transform-origin:center;
+}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+/* Mobile menu */
+.mobile-menu{
+  position:fixed;inset:0;z-index:90;
+  background:rgba(2,2,5,0.96);backdrop-filter:blur(30px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:32px;opacity:0;pointer-events:none;transition:opacity 0.4s var(--ease);
+}
+.mobile-menu.open{opacity:1;pointer-events:all;}
+.mobile-menu a{
+  font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;
+  color:var(--ash);text-decoration:none;letter-spacing:0.05em;
+  opacity:0;transform:translateY(20px);transition:opacity 0.4s var(--ease),transform 0.4s var(--ease);
+}
+.mobile-menu.open a{opacity:1;transform:translateY(0);}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100dvh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:120px 24px 80px;position:relative;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(139,0,0,0.12);border:1px solid rgba(139,0,0,0.35);
+  border-radius:100px;padding:6px 16px;
+  font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;
+  color:#FF6633;margin-bottom:28px;
+  opacity:0;transform:translateY(16px);
+}
+.eye-dot{
+  width:6px;height:6px;background:var(--ember);border-radius:50%;
+  animation:blink 3s infinite;
+}
+@keyframes blink{0%,90%,100%{opacity:1}95%{opacity:0}}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(54px,9.5vw,128px);font-weight:300;line-height:0.90;
+  letter-spacing:-0.025em;color:var(--ash);
+  margin-bottom:28px;opacity:0;transform:translateY(40px);
+}
+.hero-h1 em{font-style:italic;color:var(--ember);}
+.hero-sub{
+  font-size:clamp(14px,1.8vw,17px);color:var(--ghost);font-weight:300;
+  max-width:440px;line-height:1.8;margin:0 auto 48px;
+  opacity:0;transform:translateY(24px);
+}
+.hero-btns{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  opacity:0;transform:translateY(16px);
+}
+.btn-p{
+  background:var(--crimson);color:var(--ash);border:none;border-radius:100px;
+  padding:15px 30px;font-family:'Space Grotesk',sans-serif;font-size:13px;
+  font-weight:600;letter-spacing:0.06em;cursor:pointer;
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  transition:all 0.5s var(--ease);
+}
+.btn-p .ico{
+  width:26px;height:26px;background:rgba(255,255,255,0.18);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:11px;
+  transition:transform 0.5s var(--ease);
+}
+.btn-p:hover{background:var(--blood);transform:translateY(-2px);}
+.btn-p:hover .ico{transform:translate(2px,-1px) scale(1.1);}
+.btn-g{
+  background:transparent;color:var(--ghost);border:1px solid var(--glass-b);
+  border-radius:100px;padding:15px 30px;font-family:'Space Grotesk',sans-serif;
+  font-size:13px;font-weight:500;letter-spacing:0.06em;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;
+  transition:all 0.5s var(--ease);
+}
+.btn-g:hover{border-color:rgba(232,223,207,0.3);color:var(--ash);}
+.scroll-hint{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--ghost);font-size:9px;letter-spacing:0.25em;text-transform:uppercase;
+  opacity:0;
+}
+.scroll-line{
+  width:1px;height:36px;
+  background:linear-gradient(to bottom,var(--ghost),transparent);
+  animation:scrollAnim 2s ease-in-out infinite;
+}
+@keyframes scrollAnim{
+  0%{opacity:0;transform:scaleY(0);transform-origin:top}
+  50%{opacity:1;transform:scaleY(1);transform-origin:top}
+  50.1%{transform-origin:bottom}
+  100%{opacity:0;transform:scaleY(0);transform-origin:bottom}
+}
+
+/* ===== SECTION UTILITIES ===== */
+.sec{position:relative;padding:120px 24px;}
+.sec-inner{max-width:1240px;margin:0 auto;}
+.sec-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--ember);margin-bottom:18px;
+}
+.sec-label::before{content:'';display:block;width:20px;height:1px;background:var(--ember);}
+.sec-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(34px,5vw,68px);font-weight:300;line-height:1.05;
+  letter-spacing:-0.02em;color:var(--ash);margin-bottom:20px;
+}
+.sec-h2 em{font-style:italic;color:var(--ember);}
+.sec-p{
+  font-size:15px;color:var(--ghost);font-weight:300;line-height:1.8;
+  max-width:540px;
+}
+
+/* ===== GLASS CARD ===== */
+.gc{
+  background:rgba(255,255,255,0.025);border:1px solid var(--glass-b);
+  border-radius:22px;position:relative;overflow:hidden;
+  transition:all 0.5s var(--ease);
+}
+.gc::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.09),transparent);
+}
+.gc:hover{
+  background:rgba(255,255,255,0.04);
+  border-color:rgba(139,0,0,0.25);
+  transform:translateY(-4px);
+  box-shadow:0 24px 60px rgba(139,0,0,0.12);
+}
+
+/* ===== VIDEO SECTION ===== */
+.vid-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;
+}
+.vid-text{opacity:0;transform:translateX(-32px);}
+.vid-wrap{
+  position:relative;border-radius:22px;overflow:hidden;
+  aspect-ratio:16/9;opacity:0;transform:translateX(32px);
+}
+.vid-wrap video{width:100%;height:100%;object-fit:cover;}
+.vid-glow{
+  position:absolute;inset:-30%;
+  background:radial-gradient(ellipse at center,rgba(139,0,0,0.25),transparent 70%);
+  pointer-events:none;
+}
+.feat-list{list-style:none;margin:24px 0 34px;display:flex;flex-direction:column;gap:11px;}
+.feat-list li{display:flex;align-items:center;gap:11px;color:var(--ghost);font-size:14px;}
+.chk{
+  width:18px;height:18px;background:rgba(139,0,0,0.18);
+  border:1px solid rgba(139,0,0,0.45);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;color:var(--ember);flex-shrink:0;
+}
+
+/* ===== SHOP SECTION ===== */
+.shop-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:52px;flex-wrap:wrap;gap:20px;
+}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.prod-card{
+  background:rgba(255,255,255,0.02);border:1px solid var(--glass-b);
+  border-radius:22px;overflow:hidden;
+  opacity:0;transform:translateY(40px) scale(0.97);
+  transition:all 0.55s var(--ease);
+}
+.prod-card:hover{
+  border-color:rgba(139,0,0,0.28);
+  transform:translateY(-8px) scale(1.01)!important;
+  box-shadow:0 32px 64px rgba(139,0,0,0.14);
+}
+.prod-img{position:relative;aspect-ratio:4/3;overflow:hidden;}
+.prod-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.8s var(--ease);
+}
+.prod-card:hover .prod-img img{transform:scale(1.08);}
+.prod-badge{
+  position:absolute;top:14px;right:14px;background:var(--crimson);
+  color:var(--ash);font-size:9px;font-weight:700;letter-spacing:0.18em;
+  text-transform:uppercase;padding:4px 12px;border-radius:100px;
+}
+.prod-ov{
+  position:absolute;bottom:0;left:0;right:0;height:45%;
+  background:linear-gradient(to top,rgba(2,2,5,0.85),transparent);
+}
+.prod-info{padding:22px;}
+.prod-sp{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:var(--ember);letter-spacing:0.1em;margin-bottom:5px;
+}
+.prod-name{
+  font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:500;
+  color:var(--ash);margin-bottom:10px;
+}
+.prod-tags{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
+.ptag{
+  font-size:10px;color:var(--ghost);background:rgba(255,255,255,0.04);
+  border:1px solid var(--glass-b);border-radius:100px;padding:3px 10px;
+}
+.prod-foot{display:flex;align-items:center;justify-content:space-between;}
+.prod-price{
+  font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;
+  color:var(--amber);
+}
+.add-btn{
+  background:var(--crimson);color:var(--ash);border:none;border-radius:100px;
+  padding:9px 18px;font-family:'Space Grotesk',sans-serif;font-size:11px;
+  font-weight:600;cursor:pointer;letter-spacing:0.05em;
+  transition:all 0.4s var(--ease);
+}
+.add-btn:hover{background:var(--blood);transform:scale(1.05);}
+
+/* ===== SPECIES SECTION ===== */
+.sp-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:16px;margin-top:52px;
+}
+.sp-card{
+  position:relative;border-radius:18px;overflow:hidden;
+  aspect-ratio:3/4;cursor:pointer;
+  opacity:0;transform:translateY(30px);
+  transition:all 0.55s var(--ease);
+}
+.sp-card:nth-child(even){margin-top:28px;}
+.sp-card img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.8s var(--ease);
+}
+.sp-card:hover img{transform:scale(1.1);}
+.sp-ov{
+  position:absolute;bottom:0;left:0;right:0;padding:20px 14px;
+  background:linear-gradient(to top,rgba(2,2,5,0.95),transparent);
+}
+.sp-name{
+  font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:500;
+  color:var(--ash);
+}
+.sp-lat{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  color:var(--ember);letter-spacing:0.09em;margin-top:3px;
+}
+
+/* ===== COMPLIANCE SECTION ===== */
+.comp-sec{
+  background:rgba(139,0,0,0.04);
+  border-top:1px solid rgba(139,0,0,0.09);
+  border-bottom:1px solid rgba(139,0,0,0.09);
+}
+.comp-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:22px;margin-top:52px;
+}
+.comp-card{
+  background:rgba(255,255,255,0.02);border:1px solid var(--glass-b);
+  border-radius:20px;padding:30px 22px;text-align:center;
+  opacity:0;transform:translateY(30px);
+  transition:all 0.5s var(--ease);
+}
+.comp-card:hover{
+  border-color:rgba(139,0,0,0.28);background:rgba(139,0,0,0.04);
+  transform:translateY(-4px);
+}
+.comp-ico{
+  width:52px;height:52px;background:rgba(139,0,0,0.14);
+  border:1px solid rgba(139,0,0,0.28);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 18px;font-size:22px;
+}
+.comp-title{
+  font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;
+  color:var(--ash);margin-bottom:8px;
+}
+.comp-txt{font-size:13px;color:var(--ghost);line-height:1.75;}
+
+/* ===== STATS SECTION ===== */
+.stats-inner{max-width:1240px;margin:0 auto;text-align:center;}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2px;margin-top:52px;
+  background:var(--glass-b);border:1px solid var(--glass-b);
+  border-radius:22px;overflow:hidden;
+}
+.stat{
+  background:var(--void);padding:44px 20px;text-align:center;
+  opacity:0;transform:scale(0.88);
+  transition:all 0.55s var(--ease);
+}
+.stat:hover{background:rgba(139,0,0,0.04);}
+.stat-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(44px,5vw,68px);font-weight:300;
+  color:var(--amber);line-height:1;margin-bottom:8px;
+}
+.stat-l{font-size:11px;color:var(--ghost);letter-spacing:0.18em;text-transform:uppercase;}
+
+/* ===== FAQ ===== */
+.faq-inner{max-width:780px;margin:0 auto;}
+.faq-list{margin-top:52px;display:flex;flex-direction:column;gap:3px;}
+.faq-item{
+  background:var(--glass);border:1px solid var(--glass-b);
+  border-radius:16px;overflow:hidden;
+  opacity:0;transform:translateX(-20px);
+}
+.faq-q{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 26px;cursor:pointer;gap:14px;user-select:none;
+}
+.faq-qt{
+  font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;
+  color:var(--ash);
+}
+.faq-tog{
+  width:26px;height:26px;background:rgba(139,0,0,0.14);
+  border:1px solid rgba(139,0,0,0.28);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ember);font-size:14px;flex-shrink:0;
+  transition:transform 0.4s var(--ease);
+}
+.faq-item.open .faq-tog{transform:rotate(45deg);}
+.faq-item.open{border-color:rgba(139,0,0,0.22);}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height 0.5s var(--ease);}
+.faq-item.open .faq-ans{max-height:260px;}
+.faq-ai{padding:0 26px 22px;font-size:13px;color:var(--ghost);line-height:1.8;}
+
+/* ===== FOOTER ===== */
+footer{
+  border-top:1px solid var(--glass-b);padding:72px 24px 36px;
+}
+.foot-inner{max-width:1240px;margin:0 auto;}
+.foot-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:52px;margin-bottom:52px;
+}
+.foot-brand{
+  font-family:'Cormorant Garamond',serif;font-size:22px;
+  font-weight:600;color:var(--ash);margin-bottom:11px;
+}
+.foot-desc{font-size:13px;color:var(--ghost);line-height:1.75;margin-bottom:22px;}
+.foot-social{display:flex;gap:10px;}
+.soc{
+  width:34px;height:34px;background:var(--glass);border:1px solid var(--glass-b);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:var(--ghost);font-size:13px;text-decoration:none;
+  transition:all 0.4s var(--ease);
+}
+.soc:hover{background:rgba(139,0,0,0.18);border-color:rgba(139,0,0,0.38);color:var(--ember);}
+.foot-col h5{
+  font-size:10px;font-weight:700;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--ash);margin-bottom:18px;
+}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.foot-links a{font-size:13px;color:var(--ghost);text-decoration:none;transition:color 0.3s;}
+.foot-links a:hover{color:var(--ash);}
+.foot-bottom{
+  border-top:1px solid var(--glass-b);padding-top:22px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;color:var(--ghost);flex-wrap:wrap;gap:10px;
+}
+
+/* ===== CHATBOT ===== */
+.cb-float{
+  position:fixed;bottom:28px;right:28px;z-index:1000;
+  width:56px;height:56px;background:var(--crimson);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  border:none;box-shadow:0 0 0 0 rgba(139,0,0,0.4);
+  animation:cbPulse 3.5s infinite;transition:all 0.4s var(--ease);
+}
+@keyframes cbPulse{0%,100%{box-shadow:0 0 0 0 rgba(139,0,0,0.4)}60%{box-shadow:0 0 0 14px rgba(139,0,0,0)}}
+.cb-float:hover{transform:scale(1.1);background:var(--blood);}
+.cb-float img{width:32px;height:32px;object-fit:contain;border-radius:50%;}
+.cb-widget{
+  position:fixed;bottom:96px;right:28px;z-index:1000;
+  width:340px;background:#060208;border:1px solid var(--glass-b);
+  border-radius:22px;overflow:hidden;display:none;
+  box-shadow:0 24px 80px rgba(0,0,0,0.6);flex-direction:column;
+}
+.cb-widget.open{display:flex;}
+.cb-head{
+  background:var(--crimson);padding:14px 18px;
+  display:flex;align-items:center;gap:10px;
+}
+.cb-head h3{
+  font-family:'Cormorant Garamond',serif;font-size:17px;
+  font-weight:600;color:var(--ash);flex:1;
+}
+.cb-cls{
+  background:none;border:none;color:var(--ash);cursor:pointer;
+  opacity:0.7;font-size:16px;transition:opacity 0.2s;
+}
+.cb-cls:hover{opacity:1;}
+.cb-msgs{
+  padding:18px;height:256px;overflow-y:auto;
+  display:flex;flex-direction:column;gap:11px;
+}
+.cb-msgs::-webkit-scrollbar{width:4px;}
+.cb-msgs::-webkit-scrollbar-track{background:transparent;}
+.cb-msgs::-webkit-scrollbar-thumb{background:rgba(139,0,0,0.3);border-radius:2px;}
+.bot-msg,.usr-msg{
+  max-width:88%;padding:9px 13px;border-radius:14px;
+  font-size:12.5px;line-height:1.65;
+}
+.bot-msg{
+  background:rgba(255,255,255,0.04);border:1px solid var(--glass-b);
+  color:var(--ash);align-self:flex-start;border-radius:4px 14px 14px 14px;
+}
+.usr-msg{
+  background:var(--crimson);color:var(--ash);
+  align-self:flex-end;border-radius:14px 4px 14px 14px;
+}
+.cb-inp-row{
+  padding:14px;border-top:1px solid var(--glass-b);
+  display:flex;gap:8px;
+}
+.cb-inp{
+  flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--glass-b);
+  border-radius:100px;padding:9px 14px;color:var(--ash);
+  font-family:'Space Grotesk',sans-serif;font-size:12.5px;outline:none;
+}
+.cb-inp:focus{border-color:rgba(139,0,0,0.45);}
+.cb-send{
+  width:36px;height:36px;background:var(--crimson);border:none;
+  border-radius:50%;color:var(--ash);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;transition:all 0.3s;
+}
+.cb-send:hover{background:var(--blood);transform:scale(1.05);}
+
+/* ===== SECTION DIVIDER ===== */
+.divider{
+  width:1px;height:80px;background:linear-gradient(to bottom,transparent,var(--glass-b),transparent);
+  margin:0 auto;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .nav-links,.nav-cart{display:none;}
+  .hamburger{display:flex;}
+  .vid-grid{grid-template-columns:1fr;gap:40px;}
+  .prod-grid{grid-template-columns:1fr 1fr;}
+  .sp-grid{grid-template-columns:repeat(2,1fr);}
+  .sp-card:nth-child(even){margin-top:0;}
+  .comp-grid{grid-template-columns:1fr 1fr;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .foot-top{grid-template-columns:1fr;gap:32px;}
+}
+@media(max-width:600px){
+  .hero-h1{font-size:46px;line-height:0.95;}
+  .sec-h2{font-size:34px;}
+  .prod-grid{grid-template-columns:1fr;}
+  .sp-grid{grid-template-columns:repeat(2,1fr);}
+  .comp-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .cb-widget{width:calc(100vw - 32px);right:16px;}
+  .cb-float{right:16px;bottom:16px;}
+  .shop-head{align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- 3D CANVAS -->
+<canvas id="c"></canvas>
+<div class="grain"></div>
+<div class="progress-bar" id="pbar"></div>
+
+<div class="page">
+
+<!-- ===== NAV ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-pill">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-mark">🕷</div>
+      <span class="nav-brand">8 Legged Wonders</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="species.html">Species</a></li>
+      <li><a href="care-guides.html">Care</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-cart">🛒 Cart <span id="cartCount">0</span></button>
+      <button class="nav-cta" onclick="location.href='shop.html'">Shop Now</button>
+      <button class="hamburger" id="menuToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="shop.html">Shop</a>
+  <a href="species.html">Species</a>
+  <a href="care-guides.html">Care</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-eyebrow" id="eyebrow">
+    <span class="eye-dot"></span>
+    Premium Tarantula Collection
+  </div>
+  <h1 class="hero-h1" id="heroTitle">
+    Eight Legs.<br><em>One Obsession.</em>
+  </h1>
+  <p class="hero-sub" id="heroSub">
+    Ethically-sourced premium tarantulas for serious collectors.
+    Every specimen documented, certified and cared for.
+  </p>
+  <div class="hero-btns" id="heroBtns">
+    <a href="shop.html" class="btn-p">
+      Explore Collection
+      <span class="ico">→</span>
+    </a>
+    <a href="species.html" class="btn-g">Browse Species</a>
+  </div>
+  <div class="scroll-hint" id="scrollHint">
+    Scroll
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== VIDEO SECTION ===== -->
+<section class="sec" id="videoSec" style="padding-top:0;">
+  <div class="sec-inner">
+    <div class="vid-grid">
+      <div class="vid-text" id="vidText">
+        <span class="sec-label">Experience</span>
+        <h2 class="sec-h2">Nature's Most<br><em>Captivating</em> Architects</h2>
+        <p class="sec-p">Up close and personal with our stunning tarantulas. Watch how they move with grace and precision. Every specimen is carefully selected for unique characteristics and temperament.</p>
+        <ul class="feat-list">
+          <li><span class="chk">✓</span> Extreme macro footage of live specimens</li>
+          <li><span class="chk">✓</span> Ethically sourced & fully documented</li>
+          <li><span class="chk">✓</span> Health certificates included with every order</li>
+          <li><span class="chk">✓</span> Expert care support for the lifetime of your T</li>
+        </ul>
+        <a href="about.html" class="btn-p">
+          Our Story
+          <span class="ico">→</span>
+        </a>
+      </div>
+      <div class="vid-wrap" id="vidWrap">
+        <div class="vid-glow"></div>
+        <video autoplay muted loop playsinline>
+          <source src="assets/videos/motion2Fast_Ultrarealistic_tarantula_captured_in_extreme_macro_0.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== SHOP SECTION ===== -->
+<section class="sec" id="shopSec">
+  <div class="sec-inner">
+    <div class="shop-head">
+      <div>
+        <span class="sec-label">Collection</span>
+        <h2 class="sec-h2">Featured <em>Specimens</em></h2>
+      </div>
+      <a href="shop.html" class="btn-g">View All →</a>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card" id="pc1">
+        <div class="prod-img">
+          <img src="assets/images/Singapore_blue.jpg" alt="Singapore Blue" loading="lazy">
+          <span class="prod-badge">Featured</span>
+          <div class="prod-ov"></div>
+        </div>
+        <div class="prod-info">
+          <p class="prod-sp">Omothymus violipes</p>
+          <h3 class="prod-name">Singapore Blue</h3>
+          <div class="prod-tags">
+            <span class="ptag">5.5″ DLS</span>
+            <span class="ptag">♀ Female</span>
+            <span class="ptag">Arboreal</span>
+          </div>
+          <div class="prod-foot">
+            <span class="prod-price">PHP 89.99</span>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card" id="pc2">
+        <div class="prod-img">
+          <img src="assets/images/gootysapphire.jpeg" alt="Gooty Sapphire" loading="lazy">
+          <span class="prod-badge">Rare</span>
+          <div class="prod-ov"></div>
+        </div>
+        <div class="prod-info">
+          <p class="prod-sp">Poecilotheria metallica</p>
+          <h3 class="prod-name">Gooty Sapphire</h3>
+          <div class="prod-tags">
+            <span class="ptag">5.2″ DLS</span>
+            <span class="ptag">♀ Female</span>
+            <span class="ptag">Arboreal</span>
+          </div>
+          <div class="prod-foot">
+            <span class="prod-price">PHP 129.99</span>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card" id="pc3">
+        <div class="prod-img">
+          <img src="assets/images/cobaltblue.webp" alt="Cobalt Blue" loading="lazy">
+          <span class="prod-badge">Hot</span>
+          <div class="prod-ov"></div>
+        </div>
+        <div class="prod-info">
+          <p class="prod-sp">Cyriopagopus lividum</p>
+          <h3 class="prod-name">Cobalt Blue</h3>
+          <div class="prod-tags">
+            <span class="ptag">5.0″ DLS</span>
+            <span class="ptag">♀ Female</span>
+            <span class="ptag">Fossorial</span>
+          </div>
+          <div class="prod-foot">
+            <span class="prod-price">PHP 94.99</span>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== SPECIES SECTION ===== -->
+<section class="sec" id="speciesSec">
+  <div class="sec-inner">
+    <span class="sec-label">Species</span>
+    <h2 class="sec-h2">Explore <em>120+ Species</em></h2>
+    <div class="sp-grid">
+      <div class="sp-card" id="sc1">
+        <img src="assets/images/mexicanredknee.jpg" alt="Mexican Red Knee" loading="lazy">
+        <div class="sp-ov">
+          <div class="sp-name">Mexican Red Knee</div>
+          <div class="sp-lat">Brachypelma hamorii</div>
+        </div>
+      </div>
+      <div class="sp-card" id="sc2">
+        <img src="assets/images/skeleton.webp" alt="Skeleton Tarantula" loading="lazy">
+        <div class="sp-ov">
+          <div class="sp-name">Skeleton Tarantula</div>
+          <div class="sp-lat">Ephebopus murinus</div>
+        </div>
+      </div>
+      <div class="sp-card" id="sc3">
+        <img src="assets/images/salmonpink.webp" alt="Salmon Pink" loading="lazy">
+        <div class="sp-ov">
+          <div class="sp-name">Salmon Pink Bird-Eater</div>
+          <div class="sp-lat">Lasiodora parahybana</div>
+        </div>
+      </div>
+      <div class="sp-card" id="sc4">
+        <img src="assets/images/obt.jpg" alt="OBT Baboon" loading="lazy">
+        <div class="sp-ov">
+          <div class="sp-name">OBT Baboon</div>
+          <div class="sp-lat">Pterinochilus murinus</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPLIANCE ===== -->
+<section class="sec comp-sec" id="compSec">
+  <div class="sec-inner">
+    <div style="text-align:center">
+      <span class="sec-label">Legal</span>
+      <h2 class="sec-h2">Fully Compliant,<br><em>Globally Trusted</em></h2>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-card gc" id="cc1">
+        <div class="comp-ico">📜</div>
+        <div class="comp-title">CITES Certified</div>
+        <p class="comp-txt">All endangered species come with proper CITES documentation and permits for every transaction.</p>
+      </div>
+      <div class="comp-card gc" id="cc2">
+        <div class="comp-ico">🛡</div>
+        <div class="comp-title">Safe Packaging</div>
+        <p class="comp-txt">Humane, secure, temperature-controlled shipping ensuring animal welfare at every step.</p>
+      </div>
+      <div class="comp-card gc" id="cc3">
+        <div class="comp-ico">📋</div>
+        <div class="comp-title">Complete Docs</div>
+        <p class="comp-txt">Every tarantula includes origin details, care guides, health certificates, and lineage info.</p>
+      </div>
+      <div class="comp-card gc" id="cc4">
+        <div class="comp-ico">🌐</div>
+        <div class="comp-title">Global Compliance</div>
+        <p class="comp-txt">Regulations vary by country. We guide you through every legal requirement wherever you are.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="sec" id="statsSec">
+  <div class="stats-inner">
+    <span class="sec-label">Legacy</span>
+    <h2 class="sec-h2">Trusted by Collectors <em>Worldwide</em></h2>
+    <div class="stats-grid">
+      <div class="stat" id="st1"><div class="stat-n">50K+</div><div class="stat-l">Happy Collectors</div></div>
+      <div class="stat" id="st2"><div class="stat-n">120+</div><div class="stat-l">Species Available</div></div>
+      <div class="stat" id="st3"><div class="stat-n">99%</div><div class="stat-l">Survival Rate</div></div>
+      <div class="stat" id="st4"><div class="stat-n">15+</div><div class="stat-l">Years of Service</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" id="faqSec">
+  <div class="faq-inner">
+    <span class="sec-label">FAQ</span>
+    <h2 class="sec-h2">Common <em>Questions</em></h2>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="faq-qt">Are tarantulas legal to own?</span>
+          <span class="faq-tog">+</span>
+        </div>
+        <div class="faq-ans"><div class="faq-ai">Most tarantulas are legal to own worldwide, but some species are protected. We provide complete legal guidance and documentation for each purchase to ensure full compliance with local regulations.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="faq-qt">How should I care for my tarantula?</span>
+          <span class="faq-tog">+</span>
+        </div>
+        <div class="faq-ans"><div class="faq-ai">Each tarantula arrives with a detailed care guide covering temperature, humidity, enclosure size, feeding schedules and more. Our AI chatbot Leggy is available 24/7 for quick questions and expert tips.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="faq-qt">What is your health guarantee?</span>
+          <span class="faq-tog">+</span>
+        </div>
+        <div class="faq-ans"><div class="faq-ai">We offer a 30-day live arrival guarantee and health warranty on all tarantulas. If there are any issues, we provide a replacement or full refund. We prioritize well-being above everything else.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="faq-qt">How is shipping handled?</span>
+          <span class="faq-tog">+</span>
+        </div>
+        <div class="faq-ans"><div class="faq-ai">We use specialized insulated packaging with temperature control. Tarantulas ship via expedited delivery (24-48 hours) to minimize stress. Free shipping on orders over PHP 150.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="faq-qt">Do you have beginner-friendly species?</span>
+          <span class="faq-tog">+</span>
+        </div>
+        <div class="faq-ans"><div class="faq-ai">Absolutely. We have a dedicated beginner collection featuring hardy, docile species like the Brazilian Black, Brachypelma, and Pink Toe. Perfect entry points for first-time keepers with full guidance included.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">8 LEGGED WONDERS</div>
+        <p class="foot-desc">Premium tarantulas and expert care guidance for collectors worldwide. Ethically sourced, legally compliant, collector-focused.</p>
+        <div class="foot-social">
+          <a href="#" class="soc" aria-label="Facebook">f</a>
+          <a href="#" class="soc" aria-label="Instagram">ig</a>
+          <a href="#" class="soc" aria-label="Twitter">𝕏</a>
+          <a href="#" class="soc" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Collection</h5>
+        <ul class="foot-links">
+          <li><a href="shop.html">Browse Shop</a></li>
+          <li><a href="species.html">Species Guide</a></li>
+          <li><a href="supplies.html">Supplies</a></li>
+          <li><a href="gallery.html">Photo Gallery</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Support</h5>
+        <ul class="foot-links">
+          <li><a href="care-guides.html">Care Guides</a></li>
+          <li><a href="contact.html">Help Center</a></li>
+          <li><a href="permits.html">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Legal</h5>
+        <ul class="foot-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="permits.html">Permits</a></li>
+          <li><a href="#">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 8 Legged Wonders. All rights reserved.</span>
+      <span>Ethical · Legal · Collector-Focused</span>
+    </div>
+  </div>
+</footer>
+</div><!-- /page -->
+
+<!-- ===== CHATBOT ===== -->
+<div class="cb-widget" id="cbWidget">
+  <div class="cb-head">
+    <img src="assets/icons/leggy.png" alt="Leggy" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">
+    <h3>Leggy</h3>
+    <button class="cb-cls" id="cbClose">✕</button>
+  </div>
+  <div class="cb-msgs" id="cbMsgs">
+    <div class="bot-msg">Hey! 👋 I'm Leggy, your 8-legged expert. Ask me anything about tarantulas, care, or our collection!</div>
+  </div>
+  <div class="cb-inp-row">
+    <input type="text" class="cb-inp" id="cbInput" placeholder="Ask Leggy anything…" autocomplete="off">
+    <button class="cb-send" id="cbSend">➤</button>
+  </div>
+</div>
+<button class="cb-float" id="cbFloat" aria-label="Chat with Leggy">
+  <img src="assets/icons/leggy.png" alt="Leggy" onerror="this.style.display='none';this.parentNode.innerHTML='🕷'">
+</button>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+(function(){
+'use strict';
+
+/* ─────────────────────────────────────────────
+   THREE.JS — 3D SPIDER SETUP
+───────────────────────────────────────────── */
+const canvas = document.getElementById('c');
+const W = ()=>window.innerWidth, H = ()=>window.innerHeight;
+
+const renderer = new THREE.WebGLRenderer({
+  canvas, antialias:true, alpha:true
+});
+renderer.setSize(W(),H());
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.3;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, W()/H(), 0.1, 100);
+camera.position.set(0, 2.8, 9.5);
+camera.lookAt(0, 0, 0);
+
+/* ─── LIGHTS ─── */
+const ambL = new THREE.AmbientLight(0x0a0510, 2.5);
+scene.add(ambL);
+
+const keyL = new THREE.DirectionalLight(0xfff0d8, 2.2);
+keyL.position.set(3, 9, 6);
+scene.add(keyL);
+
+const rimL = new THREE.PointLight(0x8B0000, 5.0, 28);
+rimL.position.set(6, 1.5, 3);
+scene.add(rimL);
+
+const rimL2 = new THREE.PointLight(0x6B0000, 3.5, 28);
+rimL2.position.set(-6, -0.5, 2);
+scene.add(rimL2);
+
+const faceL = new THREE.PointLight(0xff1500, 2.0, 7);
+faceL.position.set(0, 0.8, 4.5);
+scene.add(faceL);
+
+const groundL = new THREE.PointLight(0x200008, 1.5, 15);
+groundL.position.set(0, -4, 0);
+scene.add(groundL);
+
+/* ─── MATERIALS ─── */
+function mkBodyMat(col){
+  return new THREE.MeshStandardMaterial({
+    color: col || 0x1c0905, roughness:0.90, metalness:0.12,
+  });
+}
+const eyeMat = new THREE.MeshStandardMaterial({
+  color:0x050101, emissive:0xff1200, emissiveIntensity:4.5,
+  roughness:0.05, metalness:0.95,
+});
+const goldMat = new THREE.MeshStandardMaterial({
+  color:0xC5A028, roughness:0.35, metalness:0.75,
+  emissive:0xC5A028, emissiveIntensity:0.25,
+});
+
+/* ─── SPIDER GROUP ─── */
+const spiderGrp = new THREE.Group();
+scene.add(spiderGrp);
+const parts = []; // {mesh, origPos, origRot, explodeP, explodeR, type, mat0}
+
+function addPart(mesh, eP, eR, type){
+  parts.push({
+    mesh,
+    origPos: mesh.position.clone(),
+    origRot: { x:mesh.rotation.x, y:mesh.rotation.y, z:mesh.rotation.z },
+    explodeP: eP || new THREE.Vector3(),
+    explodeR: eR || { x:0,y:0,z:0 },
+    type: type||'body',
+    mat0: mesh.material
+  });
+  return mesh;
+}
+
+/* ─── ABDOMEN ─── */
+const abdGeo = new THREE.SphereGeometry(1.0, 56, 56);
+const abdomen = new THREE.Mesh(abdGeo, mkBodyMat(0x1c0905));
+abdomen.scale.set(0.96, 0.88, 1.48);
+abdomen.position.set(0, 0.08, -1.95);
+spiderGrp.add(abdomen);
+addPart(abdomen, new THREE.Vector3(0.3,3.2,-5.5), {x:0.5,y:0.1,z:0.35}, 'abdomen');
+
+/* ─── CEPHALOTHORAX ─── */
+const cephGeo = new THREE.SphereGeometry(0.84, 48, 48);
+const ceph = new THREE.Mesh(cephGeo, mkBodyMat(0x200a06));
+ceph.scale.set(1.0, 0.76, 1.18);
+ceph.position.set(0, 0.12, 0.5);
+spiderGrp.add(ceph);
+addPart(ceph, new THREE.Vector3(-0.2,0.6,2.8), {x:-0.35,y:0.05,z:0.12}, 'ceph');
+
+/* ─── PEDIPALPS ─── */
+[-1,1].forEach((s,si)=>{
+  const p0=new THREE.Vector3(s*0.28,-0.05,1.28);
+  const p1=new THREE.Vector3(s*0.48, 0.18,1.70);
+  const p2=new THREE.Vector3(s*0.58,-0.05,2.02);
+  const geo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p0,p1,p2]),8,0.052,6,false);
+  const m=new THREE.Mesh(geo,mkBodyMat());
+  spiderGrp.add(m);
+  addPart(m,new THREE.Vector3(s*4.5,-0.8,3.8),{x:1.3,y:s*0.7,z:s*0.9},'palp');
+});
+
+/* ─── CHELICERAE ─── */
+[-1,1].forEach(s=>{
+  const p0=new THREE.Vector3(s*0.16,-0.05,1.58);
+  const p1=new THREE.Vector3(s*0.22,-0.22,1.90);
+  const geo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p0,p1]),4,0.065,6,false);
+  const m=new THREE.Mesh(geo,mkBodyMat());
+  spiderGrp.add(m);
+  addPart(m,new THREE.Vector3(s*2.8,-1.8,4.8),{x:1.9,y:0.4,z:s*0.6},'chel');
+});
+
+/* ─── EYES (8) ─── */
+const eyeData=[
+  [-0.21,0.60,1.37],[0.21,0.60,1.37],
+  [-0.37,0.53,1.30],[0.37,0.53,1.30],
+  [-0.27,0.43,1.23],[0.27,0.43,1.23],
+  [-0.12,0.41,1.18],[0.12,0.41,1.18],
+];
+eyeData.forEach(([ex,ey,ez],ei)=>{
+  const eGeo=new THREE.SphereGeometry(0.053,12,12);
+  const eye=new THREE.Mesh(eGeo, eyeMat.clone());
+  eye.position.set(ex,ey,ez);
+  spiderGrp.add(eye);
+  addPart(eye,new THREE.Vector3(ex*11,ey*5+2.5,ez+4.5),
+    {x:(Math.random()-0.5)*6,y:(Math.random()-0.5)*6,z:(Math.random()-0.5)*6},'eye');
+});
+
+/* ─── SPINNERETS ─── */
+const spnGeo=new THREE.SphereGeometry(0.11,10,10);
+const spn=new THREE.Mesh(spnGeo,mkBodyMat());
+spn.scale.set(1.3,0.7,1.6);
+spn.position.set(0,-0.16,-3.15);
+spiderGrp.add(spn);
+addPart(spn,new THREE.Vector3(0.5,-3.5,-7),{x:0.5,y:0,z:0.2},'body');
+
+/* ─── 8 LEGS ─── */
+const legCfgs=[
+  {z:0.82,sp:0.95,fd:0.45,ht:0.58,rch:3.3,dz:0.9},
+  {z:0.42,sp:1.05,fd:0.18,ht:0.63,rch:3.55,dz:0.5},
+  {z:0.02,sp:1.05,fd:-0.12,ht:0.60,rch:3.48,dz:0.1},
+  {z:-0.45,sp:0.88,fd:-0.35,ht:0.50,rch:3.15,dz:-0.4},
+];
+const legParts=[];
+legCfgs.forEach((cfg,li)=>{
+  [-1,1].forEach(side=>{
+    const ax=side*0.68, ay=0.04, az=cfg.z;
+    const pts=[
+      new THREE.Vector3(ax, ay, az),
+      new THREE.Vector3(ax+side*0.62, ay+0.28, az+cfg.fd*0.28),
+      new THREE.Vector3(ax+side*1.35, ay+cfg.ht, az+cfg.fd*0.18),
+      new THREE.Vector3(ax+side*2.22, ay+0.28, az+cfg.fd*0.08),
+      new THREE.Vector3(ax+side*cfg.rch, ay-0.28, cfg.dz),
+      new THREE.Vector3(ax+side*(cfg.rch-0.18), ay-0.55, cfg.dz+side*0.08),
+    ];
+    const curve=new THREE.CatmullRomCurve3(pts);
+    const geo=new THREE.TubeGeometry(curve,20,0.088-li*0.012,8,false);
+    const leg=new THREE.Mesh(geo, mkBodyMat(0x1a0804));
+    spiderGrp.add(leg);
+    const sideEx=side*(3.8+Math.random()*1.6);
+    const yEx=(Math.random()-0.5)*2.8;
+    const zEx=(Math.random()-0.5)*3.8;
+    const rnd=()=>(Math.random()-0.5)*Math.PI;
+    const partIdx=addPart(leg,
+      new THREE.Vector3(sideEx,yEx,zEx),
+      {x:rnd(),y:rnd(),z:rnd()}, 'leg');
+    legParts.push(parts[parts.length-1]);
+  });
+});
+
+/* ─── PARTICLE CLOUD ─── */
+const PCNT=400;
+const pPos=new Float32Array(PCNT*3);
+const pCol=new Float32Array(PCNT*3);
+for(let i=0;i<PCNT;i++){
+  const r=5+Math.random()*4;
+  const th=Math.random()*Math.PI*2;
+  const ph=Math.acos(2*Math.random()-1);
+  pPos[i*3]=r*Math.sin(ph)*Math.cos(th);
+  pPos[i*3+1]=r*Math.sin(ph)*Math.sin(th)*.5;
+  pPos[i*3+2]=r*Math.cos(ph);
+  const t=Math.random();
+  pCol[i*3]=0.45+t*0.45;
+  pCol[i*3+1]=t*0.22;
+  pCol[i*3+2]=0;
+}
+const pGeo=new THREE.BufferGeometry();
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
+const pMat=new THREE.PointsMaterial({size:0.055,vertexColors:true,transparent:true,opacity:0,sizeAttenuation:true});
+const particles=new THREE.Points(pGeo,pMat);
+scene.add(particles);
+
+/* ─── WEB LINES (for compliance section) ─── */
+const webGeo=new THREE.BufferGeometry();
+const webPts=[];
+const WC=16;
+for(let i=0;i<WC;i++){
+  const a=(i/WC)*Math.PI*2;
+  for(let r=1;r<4;r++){
+    webPts.push(Math.cos(a)*r,Math.sin(a)*r*0.6,0);
+    webPts.push(Math.cos(a+Math.PI*2/WC)*r,Math.sin(a+Math.PI*2/WC)*r*0.6,0);
+    webPts.push(Math.cos(a)*r,Math.sin(a)*r*0.6,0);
+    webPts.push(Math.cos(a)*(r+1),Math.sin(a)*(r+1)*0.6,0);
+  }
+}
+webGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(webPts),3));
+const webMat=new THREE.LineBasicMaterial({color:0x8B0000,transparent:true,opacity:0});
+const web=new THREE.LineSegments(webGeo,webMat);
+web.position.z=1;
+scene.add(web);
+
+/* ─────────────────────────────────────────────
+   GSAP SCROLL ANIMATIONS
+───────────────────────────────────────────── */
+gsap.registerPlugin(ScrollTrigger);
+
+/* Hero entry */
+window.addEventListener('load',()=>{
+  const tl=gsap.timeline({delay:0.4});
+  tl.to('#eyebrow',{opacity:1,y:0,duration:0.9,ease:'expo.out'})
+    .to('#heroTitle',{opacity:1,y:0,duration:1.0,ease:'expo.out'},'-=0.6')
+    .to('#heroSub',{opacity:1,y:0,duration:0.9,ease:'expo.out'},'-=0.7')
+    .to('#heroBtns',{opacity:1,y:0,duration:0.8,ease:'expo.out'},'-=0.6')
+    .to('#scrollHint',{opacity:1,duration:0.8,ease:'expo.out'},'-=0.4');
+  
+  // Subtle spider entry (scale from 0.7 to 1)
+  gsap.from(spiderGrp.scale,{x:0.7,y:0.7,z:0.7,duration:2.0,ease:'expo.out'});
+});
+
+/* Progress bar */
+ScrollTrigger.create({
+  trigger:'.page', start:'top top', end:'bottom bottom',
+  onUpdate:self=>{ document.getElementById('pbar').style.width=(self.progress*100)+'%'; }
+});
+
+/* ── VIDEO SECTION: Abdomen breathes apart ── */
+ScrollTrigger.create({
+  trigger:'#videoSec', start:'top 60%', end:'top 10%', scrub:1,
+  onUpdate:self=>{
+    const p=self.progress;
+    gsap.set(abdomen.position,{z:-1.95 - p*0.5, y:0.08+p*0.15});
+    gsap.set(camera.position,{x:p*0.8, y:2.8+p*0.2, z:9.5-p*0.8});
+  }
+});
+/* video text reveal */
+ScrollTrigger.create({
+  trigger:'#videoSec', start:'top 70%',
+  onEnter:()=>{
+    gsap.to('#vidText',{opacity:1,x:0,duration:1.0,ease:'expo.out'});
+    gsap.to('#vidWrap',{opacity:1,x:0,duration:1.0,ease:'expo.out',delay:0.15});
+  }
+});
+
+/* ── SHOP SECTION: Legs explode outward ── */
+ScrollTrigger.create({
+  trigger:'#shopSec', start:'top 65%',
+  onEnter:()=>{
+    pMat.opacity=0.35;
+    // Legs fly out
+    legParts.forEach((part,i)=>{
+      gsap.to(part.mesh.position,{
+        x:part.explodeP.x, y:part.explodeP.y, z:part.explodeP.z,
+        duration:1.4, ease:'expo.out', delay:i*0.07
+      });
+      gsap.to(part.mesh.rotation,{
+        x:part.explodeR.x, y:part.explodeR.y, z:part.explodeR.z,
+        duration:1.4, ease:'expo.out', delay:i*0.07
+      });
+    });
+    // Camera shift
+    gsap.to(camera.position,{z:8.5,y:2.2,x:-0.5,duration:1.5,ease:'power2.out'});
+    // Reveal product cards
+    ['#pc1','#pc2','#pc3'].forEach((id,i)=>{
+      gsap.to(id,{opacity:1,y:0,scale:1,duration:0.9,ease:'expo.out',delay:0.2+i*0.12});
+    });
+  },
+  onLeaveBack:()=>{
+    pMat.opacity=0;
+    legParts.forEach((part,i)=>{
+      gsap.to(part.mesh.position,{x:0,y:0,z:0,duration:1.1,ease:'expo.out',delay:i*0.04});
+      gsap.to(part.mesh.rotation,{x:0,y:0,z:0,duration:1.1,ease:'expo.out',delay:i*0.04});
+    });
+    gsap.to(camera.position,{z:9.5,y:2.8,x:0,duration:1.2,ease:'power2.inOut'});
+  }
+});
+
+/* ── SPECIES SECTION: Body fragments scatter ── */
+ScrollTrigger.create({
+  trigger:'#speciesSec', start:'top 65%',
+  onEnter:()=>{
+    // Ceph and abdomen scatter
+    const bodyPs=parts.filter(p=>['abdomen','ceph','palp','chel','body'].includes(p.type));
+    bodyPs.forEach((part,i)=>{
+      gsap.to(part.mesh.position,{
+        x:part.explodeP.x, y:part.explodeP.y, z:part.explodeP.z,
+        duration:1.3, ease:'expo.out', delay:i*0.08
+      });
+      gsap.to(part.mesh.rotation,{
+        x:part.explodeR.x, y:part.explodeR.y, z:part.explodeR.z,
+        duration:1.3, ease:'expo.out', delay:i*0.08
+      });
+    });
+    // Eyes scatter
+    const eyePs=parts.filter(p=>p.type==='eye');
+    eyePs.forEach((part,i)=>{
+      gsap.to(part.mesh.position,{
+        x:part.explodeP.x, y:part.explodeP.y, z:part.explodeP.z,
+        duration:0.9, ease:'expo.out', delay:0.2+i*0.05
+      });
+    });
+    pMat.opacity=0.6;
+    particles.rotation.y=0.5;
+    gsap.to(camera.position,{z:9.0,y:3.0,x:0.5,duration:1.4,ease:'power2.out'});
+    // Species cards
+    ['#sc1','#sc2','#sc3','#sc4'].forEach((id,i)=>{
+      gsap.to(id,{opacity:1,y:0,duration:0.85,ease:'expo.out',delay:0.1+i*0.1});
+    });
+  },
+  onLeaveBack:()=>{
+    const bodyPs=parts.filter(p=>['abdomen','ceph','palp','chel','body'].includes(p.type));
+    bodyPs.forEach((part,i)=>{
+      gsap.to(part.mesh.position,{x:part.origPos.x,y:part.origPos.y,z:part.origPos.z,
+        duration:1.0,ease:'back.out(1.2)',delay:i*0.04});
+      gsap.to(part.mesh.rotation,{x:part.origRot.x,y:part.origRot.y,z:part.origRot.z,
+        duration:1.0,ease:'back.out(1.2)',delay:i*0.04});
+    });
+    const eyePs=parts.filter(p=>p.type==='eye');
+    eyePs.forEach((part,i)=>{
+      gsap.to(part.mesh.position,{x:part.origPos.x,y:part.origPos.y,z:part.origPos.z,
+        duration:0.8,ease:'back.out',delay:i*0.03});
+    });
+  }
+});
+
+/* ── COMPLIANCE: Web appears ── */
+ScrollTrigger.create({
+  trigger:'#compSec', start:'top 65%',
+  onEnter:()=>{
+    gsap.to(webMat,{opacity:0.4,duration:1.5,ease:'expo.out'});
+    gsap.to(web.scale,{x:1.5,y:1.5,z:1,duration:1.5,ease:'expo.out'});
+    ['#cc1','#cc2','#cc3','#cc4'].forEach((id,i)=>{
+      gsap.to(id,{opacity:1,y:0,duration:0.85,ease:'expo.out',delay:i*0.11});
+    });
+  },
+  onLeaveBack:()=>{
+    gsap.to(webMat,{opacity:0,duration:0.8});
+    gsap.to(web.scale,{x:0.8,y:0.8,z:1,duration:0.8});
+  }
+});
+
+/* ── STATS: Spider reassembles in GOLD ── */
+ScrollTrigger.create({
+  trigger:'#statsSec', start:'top 65%',
+  onEnter:()=>{
+    // Reassemble all parts
+    parts.forEach((part,i)=>{
+      const d=i*0.04;
+      gsap.to(part.mesh.position,{
+        x:part.origPos.x, y:part.origPos.y, z:part.origPos.z,
+        duration:1.5, ease:'expo.out', delay:d
+      });
+      gsap.to(part.mesh.rotation,{
+        x:part.origRot.x, y:part.origRot.y, z:part.origRot.z,
+        duration:1.5, ease:'expo.out', delay:d
+      });
+      // Turn gold
+      if(part.type!=='eye'){
+        gsap.to(part.mesh.material.color,{
+          r:0.773, g:0.627, b:0.157,
+          duration:1.2, delay:d+0.4
+        });
+        gsap.to(part.mesh.material,{
+          roughness:0.35, metalness:0.72,
+          duration:1.2, delay:d+0.4
+        });
+        gsap.to(part.mesh.material.emissive,{
+          r:0.2, g:0.14, b:0.0,
+          duration:1.2, delay:d+0.4
+        });
+        gsap.to(part.mesh.material,{
+          emissiveIntensity:0.4,
+          duration:1.2, delay:d+0.4
+        });
+      }
+    });
+    rimL.color.set(0xC5A028);
+    gsap.to(rimL,{intensity:6.0,duration:1.5,ease:'expo.out'});
+    gsap.to(camera.position,{z:9.5,y:2.8,x:0,duration:1.5,ease:'power2.out'});
+    // Fade particles
+    gsap.to(pMat,{opacity:0,duration:1.0});
+    gsap.to(webMat,{opacity:0,duration:0.8});
+    // Stats reveal
+    ['#st1','#st2','#st3','#st4'].forEach((id,i)=>{
+      gsap.to(id,{opacity:1,scale:1,duration:0.9,ease:'expo.out',delay:0.3+i*0.12});
+    });
+  },
+  onLeaveBack:()=>{
+    // Revert to dark
+    parts.forEach(part=>{
+      if(part.type!=='eye'){
+        gsap.to(part.mesh.material.color,{r:0.11,g:0.035,b:0.02,duration:0.8});
+        gsap.to(part.mesh.material,{roughness:0.90,metalness:0.12,emissiveIntensity:0,duration:0.8});
+      }
+    });
+    rimL.color.set(0x8B0000);
+    gsap.to(rimL,{intensity:5.0,duration:0.8});
+  }
+});
+
+/* ── FAQ reveal ── */
+ScrollTrigger.create({
+  trigger:'#faqSec', start:'top 65%',
+  onEnter:()=>{
+    document.querySelectorAll('.faq-item').forEach((el,i)=>{
+      gsap.to(el,{opacity:1,x:0,duration:0.85,ease:'expo.out',delay:i*0.1});
+    });
+  }
+});
+
+/* ─────────────────────────────────────────────
+   ANIMATION LOOP
+───────────────────────────────────────────── */
+const clock = new THREE.Clock();
+let mouseX=0, mouseY=0;
+document.addEventListener('mousemove',e=>{
+  mouseX=(e.clientX/window.innerWidth-0.5)*2;
+  mouseY=(e.clientY/window.innerHeight-0.5)*2;
+});
+
+function animate(){
+  requestAnimationFrame(animate);
+  const t=clock.getElapsedTime();
+
+  // Idle spider breath
+  const scrollP=ScrollTrigger.getAll()[0]?.progress||0;
+  if(scrollP<0.18){
+    spiderGrp.rotation.y=Math.sin(t*0.28)*0.06 + mouseX*0.04;
+    spiderGrp.rotation.x=Math.sin(t*0.18)*0.03 + mouseY*0.02;
+    abdomen.scale.z=1.48+Math.sin(t*0.7)*0.018;
+    abdomen.scale.y=0.88+Math.sin(t*0.7)*0.01;
+  } else {
+    // Slow global rotation during explosion
+    spiderGrp.rotation.y+=0.003;
+  }
+
+  // Eye pulse
+  faceL.intensity=2.0+Math.sin(t*2.2)*0.6;
+  const eyeLParts=parts.filter(p=>p.type==='eye');
+  eyeLParts.forEach(ep=>{
+    ep.mesh.material.emissiveIntensity=4.5+Math.sin(t*1.8+Math.random()*0.02)*1.0;
+  });
+
+  // Particle drift
+  particles.rotation.y=t*0.04;
+  particles.rotation.x=t*0.015;
+
+  renderer.render(scene, camera);
+}
+animate();
+
+/* ─────────────────────────────────────────────
+   RESIZE
+───────────────────────────────────────────── */
+window.addEventListener('resize',()=>{
+  camera.aspect=W()/H();
+  camera.updateProjectionMatrix();
+  renderer.setSize(W(),H());
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+});
+
+/* ─────────────────────────────────────────────
+   NAV / MOBILE MENU
+───────────────────────────────────────────── */
+const menuToggle=document.getElementById('menuToggle');
+const mobileMenu=document.getElementById('mobileMenu');
+menuToggle.addEventListener('click',()=>{
+  const open=mobileMenu.classList.toggle('open');
+  menuToggle.classList.toggle('open',open);
+  document.body.style.overflow=open?'hidden':'';
+});
+mobileMenu.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    mobileMenu.classList.remove('open');
+    menuToggle.classList.remove('open');
+    document.body.style.overflow='';
+  });
+});
+
+/* ─────────────────────────────────────────────
+   FAQ ACCORDION
+───────────────────────────────────────────── */
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  });
+});
+
+/* ─────────────────────────────────────────────
+   CHATBOT
+───────────────────────────────────────────── */
+const cbFloat=document.getElementById('cbFloat');
+const cbWidget=document.getElementById('cbWidget');
+const cbClose=document.getElementById('cbClose');
+const cbInput=document.getElementById('cbInput');
+const cbSend=document.getElementById('cbSend');
+const cbMsgs=document.getElementById('cbMsgs');
+
+const cbResponses={
+  'care':'Tarantulas are low-maintenance! They need fresh water, feeding every 1-2 weeks, and appropriate humidity & temperature for their species. Check our Care Guides page for specifics! 🕷',
+  'price':'Our tarantulas range from PHP 45 to PHP 250+ depending on species, sex, and rarity. Females typically live longer and cost more. Browse our Shop for current pricing!',
+  'ship':'We ship with specialized insulated packaging and temperature control. Orders over PHP 150 get free shipping. Live arrival guaranteed within 24-48 hours! 📦',
+  'beginner':'Great choice! We recommend Brachypelma hamorii (Mexican Red Knee), Grammostola pulchripes (Chaco Golden Knee), or Avicularia avicularia (Pinktoe). All docile and forgiving for new keepers!',
+  'legal':'Most tarantulas are legal to own. We provide complete CITES documentation for protected species and guide you through your local regulations. Every T comes with proper paperwork!',
+  'food':'Tarantulas eat live insects - crickets, roaches, and mealworms. Juveniles eat every 5-7 days, adults every 7-14 days. Always remove uneaten prey within 24 hours.',
+  'default':'Great question! I\'m still learning, but check our Care Guides page or Species Guide for detailed info. You can also email us at care@8leggedwonders.com for expert advice! 🕷'
+};
+
+function cbGetReply(msg){
+  msg=msg.toLowerCase();
+  if(msg.includes('care')||msg.includes('how')||msg.includes('keep'))return cbResponses.care;
+  if(msg.includes('price')||msg.includes('cost')||msg.includes('much')||msg.includes('php'))return cbResponses.price;
+  if(msg.includes('ship')||msg.includes('deliver'))return cbResponses.ship;
+  if(msg.includes('begin')||msg.includes('first')||msg.includes('start'))return cbResponses.beginner;
+  if(msg.includes('legal')||msg.includes('permit')||msg.includes('cites'))return cbResponses.legal;
+  if(msg.includes('food')||msg.includes('eat')||msg.includes('feed'))return cbResponses.food;
+  return cbResponses.default;
+}
+
+function cbAddMsg(text,isBot){
+  const div=document.createElement('div');
+  div.className=isBot?'bot-msg':'usr-msg';
+  div.textContent=text;
+  cbMsgs.appendChild(div);
+  cbMsgs.scrollTop=cbMsgs.scrollHeight;
+}
+
+cbFloat.addEventListener('click',()=>cbWidget.classList.toggle('open'));
+cbClose.addEventListener('click',()=>cbWidget.classList.remove('open'));
+
+function cbSubmit(){
+  const msg=cbInput.value.trim();
+  if(!msg)return;
+  cbAddMsg(msg,false);
+  cbInput.value='';
+  setTimeout(()=>cbAddMsg(cbGetReply(msg),true),480);
+}
+cbSend.addEventListener('click',cbSubmit);
+cbInput.addEventListener('keydown',e=>{ if(e.key==='Enter')cbSubmit(); });
+
+/* ─────────────────────────────────────────────
+   ADD TO CART
+───────────────────────────────────────────── */
+let cartN=0;
+document.querySelectorAll('.add-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    cartN++;
+    document.getElementById('cartCount').textContent=cartN;
+    const orig=this.textContent;
+    this.textContent='Added ✓';
+    this.style.background='#2d7a2d';
+    setTimeout(()=>{ this.textContent=orig; this.style.background=''; },1800);
+  });
+});
+
+})();
+</script>
+</body>
+</html>

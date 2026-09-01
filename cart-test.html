@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Test - 8 Legged Wonders</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0d0820;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(212, 175, 55, 0.05);
+            border: 2px solid #d4af37;
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        
+        h1 {
+            color: #d4af37;
+            margin-bottom: 2rem;
+        }
+        
+        .test-section {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .test-section h2 {
+            color: #ff8c42;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .test-button {
+            background: linear-gradient(135deg, #d4af37, #ff8c42);
+            color: #0a0a0a;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .output {
+            background: #0a0a0a;
+            border: 1px solid #d4af37;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .output-line {
+            padding: 0.3rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .success {
+            color: #4caf50;
+        }
+        
+        .error {
+            color: #f44336;
+        }
+        
+        .info {
+            color: #2196f3;
+        }
+        
+        .nav-links {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .nav-links a {
+            display: inline-block;
+            background: #d4af37;
+            color: #0a0a0a;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            background: #ff8c42;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛒 Shopping Cart System - Test Console</h1>
+        
+        <div class="test-section">
+            <h2>View Current Cart</h2>
+            <button class="test-button" onclick="viewCart()">View Cart JSON</button>
+            <button class="test-button" onclick="viewCartCount()">View Cart Count</button>
+            <div class="output" id="output1"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Add Test Items</h2>
+            <button class="test-button" onclick="addTestItem1()">Add Supplies Item</button>
+            <button class="test-button" onclick="addTestItem2()">Add Species Item</button>
+            <button class="test-button" onclick="addTestItem3()">Add Another Item</button>
+            <div class="output" id="output2"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Modify Cart</h2>
+            <button class="test-button" onclick="increaseQty()">Increase First Item Qty</button>
+            <button class="test-button" onclick="decreaseQty()">Decrease First Item Qty</button>
+            <button class="test-button" onclick="removeFirstItem()">Remove First Item</button>
+            <div class="output" id="output3"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Cart Management</h2>
+            <button class="test-button" onclick="clearAllItems()" style="background: #f44336;">Clear All Items</button>
+            <button class="test-button" onclick="testCalculations()">Test Calculations</button>
+            <button class="test-button" onclick="validateCart()">Validate Cart</button>
+            <div class="output" id="output4"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Navigation</h2>
+            <div class="nav-links">
+                <a href="cart.html">Go to Cart Page</a>
+                <a href="supplies.html">Go to Supplies</a>
+                <a href="shop.html">Go to Shop</a>
+                <a href="index.html">Go to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const log = (outputId, message, type = 'info') => {
+            const output = document.getElementById(outputId);
+            const line = document.createElement('div');
+            line.className = `output-line ${type}`;
+            line.textContent = message;
+            output.appendChild(line);
+            output.scrollTop = output.scrollHeight;
+        };
+
+        const clearOutput = (outputId) => {
+            document.getElementById(outputId).innerHTML = '';
+        };
+
+        const viewCart = () => {
+            clearOutput('output1');
+            try {
+                const cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+                log('output1', `✓ Cart contains ${cart.length} items`, 'success');
+                log('output1', JSON.stringify(cart, null, 2), 'info');
+            } catch(e) {
+                log('output1', `✗ Error: ${e.message}`, 'error');
+            }
+        };
+
+        const viewCartCount = () => {
+            clearOutput('output1');
+            try {
+                const cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+                log('output1', `✓ Cart count: ${cart.length} items`, 'success');
+            } catch(e) {
+                log('output1', `✗ Error: ${e.message}`, 'error');
+            }
+        };
+
+        const addTestItem1 = () => {
+            clearOutput('output2');
+            try {
+                let cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+                cart.push({
+                    name: 'Acrylic Sling Enclosure',
+                    category: 'Starter Housing',
+                    price: 'PHP 18.99',
+                    qty: 1,
+                    timestamp: Date.now()
+                });
+                localStorage.setItem('tarantula-cart', JSON.stringify(cart));
+                log('output2', '✓ Added: Acrylic Sling Enclosure', 'success');
+                log('output2', `Cart now has ${cart.length} items`, 'info');
+            } catch(e) {
+                log('output2', `✗ Error: ${e.message}`, 'error');
+            }
+        };
+
+        const addTestItem2 = () => {
+            clearOutput('output2');
+            try {
+                let cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+                cart.push({
+                    name: 'Singapore Blue Tarantula',
+                    category: 'Beginner-Friendly',
+                    price: 'PHP 299.99',
+                    qty: 1,
+                    timestamp: Date.now()
+                });
+                localStorage.setItem('tarantula-cart', JSON.stringify(cart));
+                log('output2', '✓ Added: Singapore Blue Tarantula', 'success');
+                log('output2', `Cart now has ${cart.length} items`, 'info');
+            } catch(e) {
+                log('output2', `✗ Error: ${e.message}`, 'error');
+            }
+        };
+
+        const addTestItem3 = () => {
+            clearOutput('output2');
+            try {
+                let cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+                cart.push({
+                    name: 'Coco Fiber Substrate',
+                    category: 'Substrates & Bedding',
+                    price: 'PHP 12.99',
+                    qty: 2,
+                    timestamp: Date.now()
+                });
+                localStorage.setItem('tarantula-cart', JSON.stringify(cart));
+                log('output2', '✓ Added: Coco Fiber Substrate (qty: 2)', 'success');
+                log('output2', `Cart now has ${cart.length} items`, 'info');
+            } catch(e) {
+                log('output2', `✗ Error: ${e.message}`, 'error');
+            }
+        };
+
+        const increaseQty = () => {
+            clearOutput('output3');
+            try {
+                let cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+                if (cart.length === 0) {
+                    log('output3', '✗ Cart is empty', 'error');
+                    return;
+                }
+                let currentQty = parseInt(cart[0].qty) || 1;
+                currentQty++;
+                if (currentQty > 50) currentQty = 50;
+                cart[0].qty = currentQty;
+                localStorage.setItem('tarantula-cart', JSON.stringify(cart));
+                log('output3', `✓ ${cart[0].name}`, 'success');
+                log('output3', `Quantity increased to: ${currentQty}`, 'success');
+            } catch(e) {
+                log('output3', `✗ Error: ${e.message}`, 'error');
+            }
+        };
+
+        const decreaseQty = () => {
+            clearOutput('output3');
+            try {
+                let cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+                if (cart.length === 0) {
+                    log('output3', '✗ Cart is empty', 'error');
+                    return;
+                }
+                let currentQty = parseInt(cart[0].qty) || 1;
+                currentQty--;
+                if (currentQty < 1) currentQty = 1;
+                cart[0].qty = currentQty;
+                localStorage.setItem('tarantula-cart', JSON.stringify(cart));
+                log('output3', `✓ ${cart[0].name}`, 'success');
+                log('output3', `Quantity decreased to: ${currentQty}`, 'success');
+            } catch(e) {
+                log('output3', `✗ Error: ${e.message}`, 'error');
+            }
+        };
+
+        const removeFirstItem = () => {
+            clearOutput('output3');
+            try {
+                let cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+                if (cart.length === 0) {
+                    log('output3', '✗ Cart is empty', 'error');
+                    return;
+                }
+                const removed = cart.shift();
+                localStorage.setItem('tarantula-cart', JSON.stringify(cart));
+                log('output3', `✓ Removed: ${removed.name}`, 'success');
+                log('output3', `Cart now has ${cart.length} items`, 'info');
+            } catch(e) {
+                log('output3', `✗ Error: ${e.message}`, 'error');
+            }
+        };
+
+        const clearAllItems = () => {
+            clearOutput('output4');
+            if (confirm('Clear all items from cart?')) {
+                try {
+                    localStorage.setItem('tarantula-cart', '[]');
+                    log('output4', '✓ Cart cleared successfully', 'success');
+                } catch(e) {
+                    log('output4', `✗ Error: ${e.message}`, 'error');
+                }
+            }
+        };
+
+        const testCalculations = () => {
+            clearOutput('output4');
+            try {
+                let cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+                if (cart.length === 0) {
+                    log('output4', '✗ Cart is empty', 'error');
+                    return;
+                }
+                
+                let total = 0;
+                let totalItems = 0;
+                
+                cart.forEach((item, i) => {
+                    let price = parseFloat(item.price.replace(/[^\d.]/g, ''));
+                    let qty = parseInt(item.qty) || 1;
+                    let itemTotal = price * qty;
+                    total += itemTotal;
+                    totalItems += qty;
+                    log('output4', `Item ${i+1}: ${item.name}`, 'info');
+                    log('output4', `  Price: ${item.price} × ${qty} = PHP ${itemTotal.toFixed(2)}`, 'info');
+                });
+                
+                log('output4', '---', 'info');
+                log('output4', `Total Items: ${totalItems}`, 'success');
+                log('output4', `Subtotal: PHP ${total.toFixed(2)}`, 'success');
+            } catch(e) {
+                log('output4', `✗ Error: ${e.message}`, 'error');
+            }
+        };
+
+        const validateCart = () => {
+            clearOutput('output4');
+            try {
+                let cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+                log('output4', `Validating ${cart.length} items...`, 'info');
+                
+                let allValid = true;
+                cart.forEach((item, i) => {
+                    let errors = [];
+                    if (!item.name) errors.push('Missing name');
+                    if (!item.price) errors.push('Missing price');
+                    if (item.qty === undefined || item.qty === null || item.qty === '') errors.push('Missing qty');
+                    
+                    if (errors.length === 0) {
+                        log('output4', `✓ Item ${i+1}: ${item.name} - Valid`, 'success');
+                    } else {
+                        log('output4', `✗ Item ${i+1}: ${errors.join(', ')}`, 'error');
+                        allValid = false;
+                    }
+                });
+                
+                if (allValid && cart.length > 0) {
+                    log('output4', '✓ All items valid!', 'success');
+                } else if (cart.length === 0) {
+                    log('output4', 'Cart is empty', 'info');
+                }
+            } catch(e) {
+                log('output4', `✗ Error: ${e.message}`, 'error');
+            }
+        };
+
+        // Auto-check cart on load
+        window.addEventListener('load', () => {
+            console.log('Test console loaded');
+            const cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+            console.log('Current cart:', cart);
+        });
+    </script>
+</body>
+</html>

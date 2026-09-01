@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplies & Accessories - 8 Legged Wonders</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/search-filter.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    
+    <!-- Icons (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .supplies-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            margin-top: 120px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            color: #d4af37;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+        }
+
+        .supplies-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #d4af37;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.15);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .supplies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .supply-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(255, 140, 66, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .supply-card:hover {
+            border-color: #d4af37;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            transform: translateY(-8px);
+        }
+
+        .supply-image {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 140, 66, 0.1));
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .supply-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #d4af37;
+            color: #0d0820;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .supply-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .supply-name {
+            color: #d4af37;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .supply-category {
+            color: #ff8c42;
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .supply-description {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .supply-features {
+            list-style: none;
+            padding: 0;
+            margin: 0.8rem 0;
+            font-size: 0.85rem;
+        }
+
+        .supply-features li {
+            color: #d4af37;
+            padding: 0.2rem 0;
+        }
+
+        .supply-features li:before {
+            content: "✓ ";
+            margin-right: 0.4rem;
+        }
+
+        .supply-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .supply-price {
+            font-size: 1.3rem;
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        .stock-status {
+            font-size: 0.85rem;
+            color: #4caf50;
+            font-weight: 600;
+        }
+
+        .stock-status.low {
+            color: #ff9800;
+        }
+
+        .stock-status.out {
+            color: #f44336;
+        }
+
+        /* Product Enhancement Styles */
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            color: #ffd700;
+        }
+
+        .rating-stars {
+            letter-spacing: 2px;
+        }
+
+        .review-count {
+            color: #aaa;
+            font-size: 0.8rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .qty-selector {
+            display: flex;
+            align-items: center;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 6px;
+            padding: 0.3rem;
+            gap: 0.3rem;
+        }
+
+        .qty-btn {
+            background: transparent;
+            border: none;
+            color: #d4af37;
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: 0.2s ease;
+        }
+
+        .qty-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 4px;
+        }
+
+        .qty-input {
+            width: 35px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .qty-input:focus {
+            outline: none;
+        }
+
+        .btn-add-cart {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            background: linear-gradient(135deg, #d4af37, #ff8c42);
+            color: #0a0a0a;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            min-width: 110px;
+        }
+
+        .btn-add-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-add-cart.added {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+        }
+
+        .btn-quick-view {
+            padding: 0.6rem 0.8rem;
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #d4af37;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s ease;
+        }
+
+        .btn-quick-view:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: #d4af37;
+        }
+
+        .compare-checkbox {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .product-actions {
+                flex-direction: column;
+            }
+
+            .btn-add-cart,
+            .btn-quick-view {
+                width: 100%;
+            }
+        }
+
+        /* Original styles that were conflicting */
+
+        /* Cart functionality moved to dedicated cart.html page */
+
+        .promo-banner {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(255, 140, 66, 0.15));
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .promo-banner h2 {
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        .promo-banner p {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .supplies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+
+            .supplies-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <a href="index.html" class="brand-title">8 Legged Wonders</a>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="shop.html" class="nav-link">Shop</a></li>
+                <li><a href="species.html" class="nav-link">Species</a></li>
+                <li><a href="care-guides.html" class="nav-link">Care Guides</a></li>
+                <li><a href="supplies.html" class="nav-link active">Supplies</a></li>
+                <li><a href="permits.html" class="nav-link">Legal</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="navbar-right">
+                <button class="nav-icon search-toggle" aria-label="Search"><i class="fas fa-search"></i></button>
+                <button class="nav-icon" onclick="goToCart()" aria-label="Shopping Cart"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></button>
+                <button class="nav-icon account-toggle" aria-label="Account"><i class="fas fa-user"></i></button>
+            </div>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search supplies, enclosures, food..." class="search-input">
+            <button class="search-submit"><i class="fas fa-search"></i></button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="supplies-container">
+        <div class="page-header">
+            <h1>🏠 Supplies & Accessories</h1>
+            <p>Everything you need to create the perfect tarantula habitat</p>
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="promo-banner" id="promoBanner1">
+            <h2>🎉 Complete Starter Kits Available</h2>
+            <p>Bundle and save up to 25% on enclosures, substrates, and feeding supplies</p>
+            <a href="shop.html" class="btn btn-primary">Shop All Supplies</a>
+            <button class="close-ad" aria-label="Close advertisement" title="Close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Enclosures & Housing -->
+        <div class="supplies-section">
+            <h3 class="section-title">🏘️ Enclosures & Housing</h3>
+            <div class="supplies-grid">
+                <!-- Product 1 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        🏠
+                        <span class="supply-badge">Best Seller</span>
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★★</span>
+                            <span class="review-count">(127)</span>
+                        </div>
+                        <div class="supply-name">Acrylic Sling Enclosure</div>
+                        <div class="supply-category">Starter Housing</div>
+                        <p class="supply-description">Ideal for slings (baby tarantulas) up to 1 inch. Features secure latch and excellent ventilation.</p>
+                        <ul class="supply-features">
+                            <li>4"x4"x5" dimensions</li>
+                            <li>Clear acrylic view</li>
+                            <li>Secure locking latch</li>
+                            <li>Multiple air holes</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 18.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        🏗️
+                        <span class="supply-badge">Popular</span>
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★☆</span>
+                            <span class="review-count">(95)</span>
+                        </div>
+                        <div class="supply-name">Glass Terrarium - Medium</div>
+                        <div class="supply-category">Mid-Size Housing</div>
+                        <p class="supply-description">Perfect for juveniles and adults. 10-gallon capacity with cork bark and substrate included.</p>
+                        <ul class="supply-features">
+                            <li>10"x8"x10" glass tank</li>
+                            <li>Screen mesh top</li>
+                            <li>Cork bark hide included</li>
+                            <li>Drainage system</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 42.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        🏛️
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★★</span>
+                            <span class="review-count">(82)</span>
+                        </div>
+                        <div class="supply-name">Arboreal Enclosure - Large</div>
+                        <div class="supply-category">Vertical Setup</div>
+                        <p class="supply-description">Tall enclosure for tree-dwelling species. Includes branches, substrate, and humidity monitor.</p>
+                        <ul class="supply-features">
+                            <li>12"x12"x18" height</li>
+                            <li>Vertical orientation</li>
+                            <li>Climbing branches</li>
+                            <li>Humidity gauge</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 64.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Substrates & Bedding -->
+        <div class="supplies-section">
+            <h3 class="section-title">🌱 Substrates & Bedding</h3>
+            <div class="supplies-grid">
+                <!-- Product 1 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        🌾
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★★</span>
+                            <span class="review-count">(156)</span>
+                        </div>
+                        <div class="supply-name">Coco Fiber Substrate - Premium</div>
+                        <div class="supply-category">Natural Bedding</div>
+                        <p class="supply-description">Compressed, pesticide-free coco fiber. Retains moisture and supports burrowing behavior.</p>
+                        <ul class="supply-features">
+                            <li>10-liter bag</li>
+                            <li>100% organic</li>
+                            <li>Pre-moistened option</li>
+                            <li>Great for humidity</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 16.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        🍃
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★☆</span>
+                            <span class="review-count">(89)</span>
+                        </div>
+                        <div class="supply-name">Peat Moss & Sphagnum Mix</div>
+                        <div class="supply-category">Premium Blend</div>
+                        <p class="supply-description">High-quality blend for humidity-loving species. Maintains moisture for 2-3 months.</p>
+                        <ul class="supply-features">
+                            <li>5-liter bag</li>
+                            <li>pH balanced (6.0-6.5)</li>
+                            <li>Long-lasting</li>
+                            <li>Ideal for arboreal species</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 19.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        🪨
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★★</span>
+                            <span class="review-count">(123)</span>
+                        </div>
+                        <div class="supply-name">Topsoil & Aspen Shaving Mix</div>
+                        <div class="supply-category">Dry Substrate</div>
+                        <p class="supply-description">For desert species. Well-draining blend perfect for dry-climate tarantulas.</p>
+                        <ul class="supply-features">
+                            <li>8-liter bag</li>
+                            <li>Low moisture</li>
+                            <li>Dust-free option</li>
+                            <li>Natural composition</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 14.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Heating & Humidity Control -->
+        <div class="supplies-section">
+            <h3 class="section-title">🌡️ Heating & Humidity Control</h3>
+            <div class="supplies-grid">
+                <!-- Product 1 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        🌡️
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★★</span>
+                            <span class="review-count">(134)</span>
+                        </div>
+                        <div class="supply-name">Digital Hygrometer/Thermometer</div>
+                        <div class="supply-category">Monitoring Tool</div>
+                        <p class="supply-description">Accurate LCD display shows humidity and temperature simultaneously with memory feature.</p>
+                        <ul class="supply-features">
+                            <li>±2% humidity accuracy</li>
+                            <li>±1°F temperature</li>
+                            <li>Min/max memory</li>
+                            <li>Battery included</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 16.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        💡
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★☆</span>
+                            <span class="review-count">(76)</span>
+                        </div>
+                        <div class="supply-name">Under-Tank Heat Pad (50W)</div>
+                        <div class="supply-category">Heating Solution</div>
+                        <p class="supply-description">Low-wattage heating pad for maintaining ambient temperature. Adhesive backing.</p>
+                        <ul class="supply-features">
+                            <li>50W output</li>
+                            <li>Energy efficient</li>
+                            <li>Thermostat-ready</li>
+                            <li>10"x10" size</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 24.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        💨
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★★</span>
+                            <span class="review-count">(68)</span>
+                        </div>
+                        <div class="supply-name">Programmable Thermostat Control</div>
+                        <div class="supply-category">Temperature Regulator</div>
+                        <p class="supply-description">Digitally controlled thermostat for precise temperature management up to 120°F.</p>
+                        <ul class="supply-features">
+                            <li>1000W capacity</li>
+                            <li>Programmable timer</li>
+                            <li>LCD display</li>
+                            <li>Day/night cycle</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 34.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feeding Supplies & Equipment -->
+        <div class="supplies-section">
+            <h3 class="section-title">🦗 Feeding Supplies & Equipment</h3>
+            <div class="supplies-grid">
+                <!-- Product 1 -->
+                <div class="supply-card">
+                    <div class="supply-image">
+                        🦗
+                    </div>
+                    <div class="supply-content">
+                        <div class="supply-name">Live Cricket Feeder Colony</div>
+                        <div class="supply-category">Live Insects</div>
+                        <p class="supply-description">250-count mixed-size crickets. Nutritious staple food for most tarantula species.</p>
+                        <ul class="supply-features">
+                            <li>250 crickets (mixed)</li>
+                            <li>Optimal nutrition</li>
+                            <li>Gut-loaded option</li>
+                            <li>Quick ship</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 22.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="supply-card">
+                    <div class="supply-image">
+                        🪳
+                    </div>
+                    <div class="supply-content">
+                        <div class="supply-name">Dubia Roach Starter Kit</div>
+                        <div class="supply-category">Live Colony</div>
+                        <p class="supply-description">75-roach starter culture with breeding container. Self-sustaining colony.</p>
+                        <ul class="supply-features">
+                            <li>75 roaches</li>
+                            <li>Breeding container</li>
+                            <li>Food & care guide</li>
+                            <li>High protein</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 28.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="supply-card">
+                    <div class="supply-image">
+                        🔧
+                    </div>
+                    <div class="supply-content">
+                        <div class="supply-name">Professional Feeding Tweezers Set</div>
+                        <div class="supply-category">Feeding Tools</div>
+                        <p class="supply-description">Stainless steel tweezers (3-piece set) for safe distance feeding without stress.</p>
+                        <ul class="supply-features">
+                            <li>3 different sizes</li>
+                            <li>Stainless steel</li>
+                            <li>Non-slip grip</li>
+                            <li>Rust-resistant</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 12.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hides & Enrichment -->
+        <div class="supplies-section">
+            <h3 class="section-title">🪵 Hides & Enrichment</h3>
+            <div class="supplies-grid">
+                <!-- Product 1 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        🪵
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★★</span>
+                            <span class="review-count">(189)</span>
+                        </div>
+                        <div class="supply-name">Premium Cork Bark Tube</div>
+                        <div class="supply-category">Natural Hide</div>
+                        <p class="supply-description">Curved cork bark tube for burrowing and webbing. Supports natural behaviors.</p>
+                        <ul class="supply-features">
+                            <li>6-8" length</li>
+                            <li>100% natural cork</li>
+                            <li>Lightweight</li>
+                            <li>Easy to clean</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 11.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        🏔️
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★★</span>
+                            <span class="review-count">(94)</span>
+                        </div>
+                        <div class="supply-name">Resin Cave Hide - Large</div>
+                        <div class="supply-category">Decorative Hide</div>
+                        <p class="supply-description">Realistic rock cave for arboreal/terrestrial species. Safe, durable resin construction.</p>
+                        <ul class="supply-features">
+                            <li>6"x4" opening</li>
+                            <li>Lightweight resin</li>
+                            <li>Non-toxic</li>
+                            <li>Easy to disinfect</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 24.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        🌿
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★☆</span>
+                            <span class="review-count">(67)</span>
+                        </div>
+                        <div class="supply-name">Live Plant Kit for Arboreal</div>
+                        <div class="supply-category">Enrichment</div>
+                        <p class="supply-description">4-plant variety pack for arboreal setups. Safe, easy-care species.</p>
+                        <ul class="supply-features">
+                            <li>4 live plants</li>
+                            <li>Care instructions</li>
+                            <li>Tarantula-safe</li>
+                            <li>Moisture-loving</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 24.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Care & Documentation -->
+        <div class="supplies-section">
+            <h3 class="section-title">📚 Care & Documentation</h3>
+            <div class="supplies-grid">
+                <!-- Product 1 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        📚
+                        <span class="supply-badge">Essential</span>
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★★</span>
+                            <span class="review-count">(247)</span>
+                        </div>
+                        <div class="supply-name">Complete Species Care Manual</div>
+                        <div class="supply-category">Reference Guide</div>
+                        <p class="supply-description">Comprehensive 200+ page guide covering 80 popular species with detailed care requirements.</p>
+                        <ul class="supply-features">
+                            <li>200+ pages</li>
+                            <li>80 species covered</li>
+                            <li>Hardcover binding</li>
+                            <li>High-res photos</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 39.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        📋
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★☆</span>
+                            <span class="review-count">(103)</span>
+                        </div>
+                        <div class="supply-name">Breeding & Colony Record Logbook</div>
+                        <div class="supply-category">Documentation</div>
+                        <p class="supply-description">Detailed tracking for breeding, molting, feeding, and health observations.</p>
+                        <ul class="supply-features">
+                            <li>100+ pages</li>
+                            <li>Professional layout</li>
+                            <li>Hardcover</li>
+                            <li>Specimen tracking</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 18.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="supply-card">
+                    <input type="checkbox" class="compare-checkbox" title="Add to comparison">
+                    <div class="supply-image">
+                        🎓
+                    </div>
+                    <div class="supply-content">
+                        <div class="product-rating">
+                            <span class="rating-stars">★★★★★</span>
+                            <span class="review-count">(176)</span>
+                        </div>
+                        <div class="supply-name">Field Identification Poster Set</div>
+                        <div class="supply-category">Reference</div>
+                        <p class="supply-description">3-poster set showing 120+ species with key identification features and care tips.</p>
+                        <ul class="supply-features">
+                            <li>3 laminated posters</li>
+                            <li>120+ species</li>
+                            <li>24"x36" each</li>
+                            <li>Dry-erase friendly</li>
+                        </ul>
+                        <div class="supply-footer">
+                            <div class="supply-price">PHP 34.99</div>
+                            <span class="stock-status">In Stock</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="50">
+                                <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart(this)">🛒 Add</button>
+                            <button class="btn-quick-view" onclick="showDetails(this)">📋 Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="supplies-section" style="text-align: center;">
+            <div class="promo-banner" id="promoBanner2">
+                <h2>Need a Complete Starter Setup?</h2>
+                <p>Browse our shop for bundled deals and special packages</p>
+                <a href="shop.html" class="btn btn-primary">Visit Shop</a>
+                <a href="care-guides.html" class="btn btn-secondary" style="margin-left: 1rem;">View Care Guides</a>
+                <button class="close-ad" aria-label="Close advertisement" title="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>8 LEGGED WONDERS</h3>
+                <p>Your trusted source for premium tarantulas and expert care guidance.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="shop.html">Products</a></li>
+                    <li><a href="care-guides.html">Care Guides</a></li>
+                    <li><a href="supplies.html">Supplies</a></li>
+                    <li><a href="species.html">Species Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="contact.html">Help Center</a></li>
+                    <li><a href="permits.html">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="permits.html">Permits & Legality</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 8 Legged Wonders. All rights reserved. | Ethical Collection | Legally Compliant | Collector Focused</p>
+        </div>
+    </footer>
+
+    <!-- Cart page is now at cart.html -->
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-widget">
+            <div class="chatbot-header">
+                <div class="chatbot-logo"></div>
+                <h3>Leggy</h3>
+                <button class="chatbot-close" id="closeChatbot"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    <p>Hey! 👋 Need help finding the right supplies? I'm here to help!</p>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Ask about supplies...">
+                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button class="chatbot-float" id="chatbotFloat" aria-label="Open Chat - Meet Leggy!">
+            <img src="assets/icons/leggy.png" alt="Leggy" class="leggy-icon-img">
+            <span class="pulse"></span>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/chatbot.js"></script>
+
+    <script>
+        // Quantity controls
+        function increaseQty(btn) {
+            const input = btn.parentElement.querySelector('.qty-input');
+            const max = parseInt(input.max) || 50;
+            if (parseInt(input.value) < max) {
+                input.value = parseInt(input.value) + 1;
+            }
+        }
+
+        function decreaseQty(btn) {
+            const input = btn.parentElement.querySelector('.qty-input');
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-icon">${type === 'success' ? '✓' : '⚠'}</span>
+                    <span class="notification-text">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">×</button>
+                </div>
+            `;
+            document.body.appendChild(notification);
+
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        // Add to cart
+        function addToCart(btn) {
+            const card = btn.closest('.supply-card');
+            const name = card.querySelector('.supply-name').textContent;
+            const category = card.querySelector('.supply-category').textContent;
+            const price = card.querySelector('.supply-price').textContent;
+            const qtyInput = card.querySelector('.qty-input');
+            const qty = parseInt(qtyInput.value) || 1;
+
+            // Show confirmation on button
+            btn.classList.add('added');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '✓ Added!';
+
+            setTimeout(() => {
+                btn.classList.remove('added');
+                btn.innerHTML = originalText;
+            }, 2000);
+
+            // Store in cart
+            let cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+            cart.push({
+                name: name,
+                category: category,
+                price: price,
+                qty: qty,
+                timestamp: Date.now()
+            });
+            localStorage.setItem('tarantula-cart', JSON.stringify(cart));
+
+            // Update cart count
+            const cartCount = document.querySelector('.cart-count');
+            if (cartCount) {
+                cartCount.textContent = cart.length;
+            }
+
+            // Show notification
+            showNotification(`✓ Added ${qty}x ${name} to cart!`, 'success');
+
+            console.log(`✓ Added ${qty}x ${name} to cart`);
+        }
+
+        // Show product details
+        function showDetails(btn) {
+            const card = btn.closest('.supply-card');
+            const name = card.querySelector('.supply-name').textContent;
+            const category = card.querySelector('.supply-category').textContent;
+            const desc = card.querySelector('.supply-description').textContent;
+            const price = card.querySelector('.supply-price').textContent;
+            const rating = card.querySelector('.review-count').textContent;
+            const features = Array.from(card.querySelectorAll('.supply-features li'))
+                .map(li => '  • ' + li.textContent).join('\n');
+
+            alert(
+                `📦 ${name}\n` +
+                `━━━━━━━━━━━━━━━━━━\n` +
+                `Category: ${category}\n` +
+                `Price: ${price}\n` +
+                `⭐ Reviews: ${rating}\n\n` +
+                `📝 ${desc}\n\n` +
+                `✨ Features:\n${features}`
+            );
+        }
+
+        // Initialize cart count on page load
+        window.addEventListener('load', () => {
+            updateCartCount();
+        });
+
+        // Update cart count in navbar
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
+            const cartCount = document.querySelector('.cart-count');
+            if (cartCount) {
+                cartCount.textContent = cart.length || '0';
+            }
+        }
+
+        // Navigate to cart page
+        function goToCart() {
+            window.location.href = 'cart.html';
+        }
+    </script>
+</body>
+</html>
