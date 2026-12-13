@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopping Cart - 8 Legged Wonders</title>
-    
+
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
+
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/chatbot.css">
-    
+
     <!-- Icons (Font Awesome) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <link rel="stylesheet" href="assets/icons/css/all.min.css">
+
     <style>
         .cart-container {
             max-width: 1200px;
@@ -306,36 +306,38 @@
             }
         }
     </style>
+<link rel="icon" href="assets/icons/sapphire.svg">
+<link rel="stylesheet" href="css/sapphire.css">
+<script defer src="js/sapphire.js"></script>
 </head>
-<body>
+<body class="site cart">
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="navbar-container">
-            <div class="navbar-brand">
-                <a href="index.html" class="brand-title">8 Legged Wonders</a>
-            </div>
-            <ul class="navbar-menu">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="shop.html" class="nav-link">Shop</a></li>
-                <li><a href="species.html" class="nav-link">Species</a></li>
-                <li><a href="care-guides.html" class="nav-link">Care Guides</a></li>
-                <li><a href="supplies.html" class="nav-link">Supplies</a></li>
-                <li><a href="permits.html" class="nav-link">Legal</a></li>
-                <li><a href="about.html" class="nav-link">About</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="navbar-right">
-                <button class="nav-icon search-toggle" aria-label="Search"><i class="fas fa-search"></i></button>
-                <button class="nav-icon" onclick="location.href='cart.html'" aria-label="Shopping Cart"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></button>
-                <button class="nav-icon account-toggle" aria-label="Account"><i class="fas fa-user"></i></button>
-            </div>
-        </div>
-    </nav>
+    <a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <a class="signature" href="index.html"><img src="assets/icons/sapphire.svg" width="42" height="42" alt="">8 Legged Wonders</a>
+  <nav id="routes" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="species.html">Species</a>
+      <a href="care-guides.html">Care Guides</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="supplies.html">Supplies</a>
+      <a href="permits.html">Permits</a>
+  </nav>
+  <div class="utilities">
+    <button class="account-toggle" aria-label="Account"><i class="fas fa-user"></i></button>
+    <a class="bag" href="cart.html" aria-label="View cart"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 7h16l1 14H3z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><b>Cart</b><span class="cart-count">0</span></a>
+    <button id="menuToggle" aria-controls="routes" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="content" tabindex="-1">
 
     <!-- Main Content -->
     <div class="cart-container">
         <div class="cart-header">
-            <h1>🛒 Shopping Cart</h1>
+            <h1>Shopping Cart</h1>
             <p>Review and manage your selected products</p>
         </div>
 
@@ -371,50 +373,21 @@
     </div>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>8 LEGGED WONDERS</h3>
-                <p>Your trusted source for premium tarantulas and expert care guidance.</p>
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-facebook"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                </div>
-            </div>
-            <div class="footer-section">
-                <h4>Quick Links</h4>
-                <ul>
-                    <li><a href="shop.html">Products</a></li>
-                    <li><a href="care-guides.html">Care Guides</a></li>
-                    <li><a href="supplies.html">Supplies</a></li>
-                    <li><a href="species.html">Species Guide</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>Support</h4>
-                <ul>
-                    <li><a href="contact.html">Help Center</a></li>
-                    <li><a href="permits.html">Shipping Info</a></li>
-                    <li><a href="#">Returns</a></li>
-                    <li><a href="#">FAQ</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>Legal</h4>
-                <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Service</a></li>
-                    <li><a href="permits.html">Permits & Legality</a></li>
-                    <li><a href="#">Disclaimer</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 8 Legged Wonders. All rights reserved. | Ethical Collection | Legally Compliant | Collector Focused</p>
-        </div>
-    </footer>
+    </main>
+<footer class="end">
+  <div><a class="signature" href="index.html"><img src="assets/icons/sapphire.svg" width="42" height="42" alt="">8 Legged Wonders</a><p>Premium tarantulas and expert care guidance for collectors worldwide.</p></div>
+  <div><strong>Collection</strong>
+      <a href="shop.html">Shop</a>
+      <a href="species.html">Species</a>
+      <a href="supplies.html">Supplies</a>
+      <a href="gallery.html">Gallery</a></div>
+  <div><strong>Information</strong>
+      <a href="care-guides.html">Care Guides</a>
+      <a href="permits.html">Permits</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a></div>
+  <small>© 2026 8 Legged Wonders. All rights reserved.</small>
+</footer>
 
     <!-- Chatbot -->
     <div class="chatbot-container" id="chatbot">
@@ -449,20 +422,16 @@
         function loadCart() {
             const cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
             const container = document.getElementById('cartItemsContainer');
-            
+
             console.log('Cart loaded:', cart);
-            
+
             if (cart.length === 0) {
                 container.innerHTML = `
                     <div class="cart-empty">
                         <i class="fas fa-shopping-cart"></i>
                         <h3>Your cart is empty</h3>
                         <p>Browse our supplies and species to add items to your cart</p>
-                        <a href="supplies.html" style="color: #d4af37; text-decoration: none; margin-top: 1rem; display: inline-block;">
-                            <button style="background: linear-gradient(135deg, #d4af37, #ff8c42); color: #0a0a0a; border: none; padding: 0.8rem 2rem; border-radius: 6px; cursor: pointer; font-weight: 600;">
-                                Go to Supplies
-                            </button>
-                        </a>
+                        <a class="go-supplies" href="supplies.html">Go to Supplies</a>
                     </div>
                 `;
                 document.getElementById('subtotal').textContent = 'PHP 0.00';
@@ -484,10 +453,10 @@
                     } else {
                         priceValue = parseFloat(priceValue);
                     }
-                    
+
                     // Handle quantity - ensure it's a number
                     let itemQty = parseInt(item.qty) || 1;
-                    
+
                     const itemTotal = priceValue * itemQty;
                     total += itemTotal;
                     totalItems += itemQty;
@@ -534,13 +503,13 @@
             try {
                 const cart = JSON.parse(localStorage.getItem('tarantula-cart') || '[]');
                 if (!cart[index]) return;
-                
+
                 let currentQty = parseInt(cart[index].qty) || 1;
                 currentQty += change;
-                
+
                 if (currentQty < 1) currentQty = 1;
                 if (currentQty > 50) currentQty = 50;
-                
+
                 cart[index].qty = currentQty;
                 localStorage.setItem('tarantula-cart', JSON.stringify(cart));
                 loadCart();

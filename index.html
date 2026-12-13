@@ -4,17 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>8 Legged Wonders — Premium Tarantula Collectors</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
 <style>
-:root {
-  --void:#020205; --crimson:#8B0000; --blood:#C40000; --ember:#FF4500;
-  --amber:#C5A028; --ash:#E8DFCF; --ghost:#8A8A8A;
-  --glass:rgba(255,255,255,0.03); --glass-b:rgba(255,255,255,0.07);
-  --ease:cubic-bezier(0.32,0.72,0,1);
-}
+:root{--glass:rgba(255,255,255,0.03)}
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{
@@ -22,213 +14,12 @@ body{
   font-family:'Space Grotesk',sans-serif;
   overflow-x:hidden; line-height:1.6;
 }
-/* — CANVAS — */
-#c{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
-
-/* — GRAIN OVERLAY — */
-.grain{
-  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.03;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-}
-
 /* — SCROLL PROGRESS — */
 .progress-bar{position:fixed;top:0;left:0;height:1px;background:linear-gradient(90deg,var(--crimson),var(--amber));z-index:200;width:0%;}
 
 /* — PAGE LAYER — */
 .page{position:relative;z-index:10;}
 
-/* ===== NAV ===== */
-.nav{
-  position:fixed;top:20px;left:50%;transform:translateX(-50%);
-  z-index:100;width:calc(100% - 40px);max-width:1200px;
-}
-.nav-pill{
-  background:rgba(2,2,5,0.75);
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
-  border:1px solid var(--glass-b);border-radius:100px;
-  padding:12px 24px;
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
-}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.nav-mark{
-  width:30px;height:30px;background:var(--crimson);border-radius:50%;
-  display:flex;align-items:center;justify-content:center;font-size:15px;
-  flex-shrink:0;
-}
-.nav-brand{
-  font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;
-  color:var(--ash);letter-spacing:0.04em;white-space:nowrap;
-}
-.nav-links{display:flex;gap:28px;list-style:none;}
-.nav-links a{
-  color:var(--ghost);text-decoration:none;font-size:12px;font-weight:500;
-  letter-spacing:0.08em;text-transform:uppercase;
-  transition:color 0.4s var(--ease);
-}
-.nav-links a:hover{color:var(--ash);}
-.nav-right{display:flex;align-items:center;gap:12px;}
-.nav-cart{
-  position:relative;background:none;border:1px solid var(--glass-b);
-  border-radius:100px;padding:8px 14px;color:var(--ghost);cursor:pointer;
-  font-size:12px;letter-spacing:0.06em;font-family:'Space Grotesk',sans-serif;
-  transition:all 0.4s var(--ease);
-}
-.nav-cart:hover{border-color:rgba(139,0,0,0.5);color:var(--ash);}
-.nav-cta{
-  background:var(--crimson);color:var(--ash);border:none;border-radius:100px;
-  padding:10px 22px;font-family:'Space Grotesk',sans-serif;font-size:12px;
-  font-weight:600;letter-spacing:0.08em;cursor:pointer;white-space:nowrap;
-  transition:all 0.4s var(--ease);
-}
-.nav-cta:hover{background:var(--blood);transform:translateY(-1px);}
-.hamburger{
-  display:none;flex-direction:column;gap:5px;background:none;border:none;
-  cursor:pointer;padding:4px;
-}
-.hamburger span{
-  display:block;width:20px;height:1.5px;background:var(--ash);
-  transition:all 0.4s var(--ease);transform-origin:center;
-}
-.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
-.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
-.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
-
-/* Mobile menu */
-.mobile-menu{
-  position:fixed;inset:0;z-index:90;
-  background:rgba(2,2,5,0.96);backdrop-filter:blur(30px);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:32px;opacity:0;pointer-events:none;transition:opacity 0.4s var(--ease);
-}
-.mobile-menu.open{opacity:1;pointer-events:all;}
-.mobile-menu a{
-  font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;
-  color:var(--ash);text-decoration:none;letter-spacing:0.05em;
-  opacity:0;transform:translateY(20px);transition:opacity 0.4s var(--ease),transform 0.4s var(--ease);
-}
-.mobile-menu.open a{opacity:1;transform:translateY(0);}
-
-/* ===== HERO ===== */
-.hero{
-  min-height:100dvh;display:grid;
-  grid-template-columns:1.15fr 1fr;align-items:center;
-  padding:140px 48px 90px;position:relative;gap:40px;
-}
-.hero-left{max-width:640px;position:relative;z-index:2;}
-.hero-eyebrow{
-  display:inline-flex;align-items:center;gap:8px;
-  background:rgba(139,0,0,0.12);border:1px solid rgba(139,0,0,0.35);
-  border-radius:100px;padding:6px 16px;
-  font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;
-  color:#FF6633;margin-bottom:28px;
-  opacity:0;transform:translateY(16px);
-}
-.eye-dot{
-  width:6px;height:6px;background:var(--ember);border-radius:50%;
-  animation:blink 3s infinite;
-}
-@keyframes blink{0%,90%,100%{opacity:1}95%{opacity:0}}
-.hero-h1{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(56px,8.5vw,110px);font-weight:300;line-height:0.92;
-  letter-spacing:-0.025em;color:var(--ash);
-  margin-bottom:28px;opacity:0;transform:translateY(40px);
-}
-.hero-h1 em{font-style:italic;color:var(--ember);}
-.hero-sub{
-  font-size:clamp(14px,1.8vw,17px);color:var(--ghost);font-weight:300;
-  max-width:460px;line-height:1.8;margin:0 auto 44px;
-  opacity:0;transform:translateY(24px);
-}
-.hero-sub{margin-left:0;}
-.hero-btns{
-  display:flex;gap:14px;flex-wrap:wrap;
-  opacity:0;transform:translateY(16px);
-}
-.hero-trust{
-  display:flex;gap:28px;margin-top:44px;flex-wrap:wrap;
-  opacity:0;transform:translateY(16px);
-}
-.hero-trust-item{display:flex;align-items:center;gap:10px;}
-.hero-trust-item .chk{width:20px;height:20px;}
-.hero-trust-item span{
-  font-size:11px;color:var(--ghost);letter-spacing:0.06em;
-}
-/* Hero showcase */
-.hero-right{position:relative;z-index:2;opacity:0;transform:translateX(48px) scale(0.96);}
-.hero-frame{
-  position:relative;border-radius:26px;overflow:hidden;
-  aspect-ratio:4/5;border:1px solid var(--glass-b);
-  box-shadow:0 40px 120px rgba(139,0,0,0.22);
-}
-.hero-frame::before{
-  content:'';position:absolute;inset:0;z-index:2;
-  background:linear-gradient(to top,rgba(2,2,5,0.55),transparent 45%);
-}
-.hero-frame img{
-  width:100%;height:100%;object-fit:cover;
-  transform:scale(1.04);
-  transition:transform 1.2s var(--ease);
-}
-.hero-frame:hover img{transform:scale(1.09);}
-.hero-frame-tag{
-  position:absolute;bottom:20px;left:20px;right:20px;z-index:3;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:rgba(2,2,5,0.72);backdrop-filter:blur(16px);
-  border:1px solid var(--glass-b);border-radius:16px;
-  padding:14px 18px;
-}
-.hero-frame-tag .t-name{
-  font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--ash);
-}
-.hero-frame-tag .t-lat{
-  font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ember);
-  letter-spacing:0.09em;margin-top:2px;
-}
-.hero-frame-tag .t-price{
-  font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--amber);
-  white-space:nowrap;
-}
-.hero-chip{
-  position:absolute;z-index:4;background:rgba(2,2,5,0.8);
-  backdrop-filter:blur(14px);border:1px solid var(--glass-b);
-  border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;
-  font-size:11px;color:var(--ash);letter-spacing:0.04em;white-space:nowrap;
-  box-shadow:0 12px 40px rgba(0,0,0,0.4);
-}
-.hero-chip .dot{
-  width:7px;height:7px;border-radius:50%;background:#3ddc84;
-  box-shadow:0 0 8px rgba(61,220,132,0.8);
-}
-.hero-chip b{color:var(--amber);font-weight:600;}
-.chip-a{top:26px;left:-26px;animation:chipFloat 5s ease-in-out infinite;}
-.chip-b{bottom:110px;right:-22px;animation:chipFloat 6.5s ease-in-out 0.8s infinite;}
-@keyframes chipFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-10px)}
-}
-.hero-halo{
-  position:absolute;right:-8%;top:8%;width:60%;aspect-ratio:1;z-index:1;
-  background:radial-gradient(ellipse at center,rgba(139,0,0,0.18),transparent 65%);
-  pointer-events:none;
-}
-.scroll-hint{
-  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:8px;
-  color:var(--ghost);font-size:9px;letter-spacing:0.25em;text-transform:uppercase;
-  opacity:0;
-}
-.scroll-line{
-  width:1px;height:36px;
-  background:linear-gradient(to bottom,var(--ghost),transparent);
-  animation:scrollAnim 2s ease-in-out infinite;
-}
-@keyframes scrollAnim{
-  0%{opacity:0;transform:scaleY(0);transform-origin:top}
-  50%{opacity:1;transform:scaleY(1);transform-origin:top}
-  50.1%{transform-origin:bottom}
-  100%{opacity:0;transform:scaleY(0);transform-origin:bottom}
-}
 .btn-p{
   background:var(--crimson);color:var(--ash);border:none;border-radius:100px;
   padding:15px 30px;font-family:'Space Grotesk',sans-serif;font-size:13px;
@@ -251,24 +42,6 @@ body{
   transition:all 0.5s var(--ease);
 }
 .btn-g:hover{border-color:rgba(232,223,207,0.3);color:var(--ash);}
-.scroll-hint{
-  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:8px;
-  color:var(--ghost);font-size:9px;letter-spacing:0.25em;text-transform:uppercase;
-  opacity:0;
-}
-.scroll-line{
-  width:1px;height:36px;
-  background:linear-gradient(to bottom,var(--ghost),transparent);
-  animation:scrollAnim 2s ease-in-out infinite;
-}
-@keyframes scrollAnim{
-  0%{opacity:0;transform:scaleY(0);transform-origin:top}
-  50%{opacity:1;transform:scaleY(1);transform-origin:top}
-  50.1%{transform-origin:bottom}
-  100%{opacity:0;transform:scaleY(0);transform-origin:bottom}
-}
-
 /* ===== SECTION UTILITIES ===== */
 .sec{position:relative;padding:120px 24px;}
 .sec-inner{max-width:1240px;margin:0 auto;}
@@ -301,9 +74,9 @@ body{
 }
 .gc:hover{
   background:rgba(255,255,255,0.04);
-  border-color:rgba(139,0,0,0.25);
+  border-color:rgba(51,99,199,0.25);
   transform:translateY(-4px);
-  box-shadow:0 24px 60px rgba(139,0,0,0.12);
+  box-shadow:0 24px 60px rgba(51,99,199,0.12);
 }
 
 /* ===== VIDEO SECTION ===== */
@@ -318,14 +91,14 @@ body{
 .vid-wrap video{width:100%;height:100%;object-fit:cover;}
 .vid-glow{
   position:absolute;inset:-30%;
-  background:radial-gradient(ellipse at center,rgba(139,0,0,0.25),transparent 70%);
+  background:radial-gradient(ellipse at center,rgba(51,99,199,0.25),transparent 70%);
   pointer-events:none;
 }
 .feat-list{list-style:none;margin:24px 0 34px;display:flex;flex-direction:column;gap:11px;}
 .feat-list li{display:flex;align-items:center;gap:11px;color:var(--ghost);font-size:14px;}
 .chk{
-  width:18px;height:18px;background:rgba(139,0,0,0.18);
-  border:1px solid rgba(139,0,0,0.45);border-radius:50%;
+  width:18px;height:18px;background:rgba(51,99,199,0.18);
+  border:1px solid rgba(51,99,199,0.45);border-radius:50%;
   display:flex;align-items:center;justify-content:center;
   font-size:9px;color:var(--ember);flex-shrink:0;
 }
@@ -343,9 +116,9 @@ body{
   transition:all 0.55s var(--ease);
 }
 .prod-card:hover{
-  border-color:rgba(139,0,0,0.28);
+  border-color:rgba(51,99,199,0.28);
   transform:translateY(-8px) scale(1.01)!important;
-  box-shadow:0 32px 64px rgba(139,0,0,0.14);
+  box-shadow:0 32px 64px rgba(51,99,199,0.14);
 }
 .prod-img{position:relative;aspect-ratio:4/3;overflow:hidden;}
 .prod-img img{
@@ -421,9 +194,9 @@ body{
 
 /* ===== COMPLIANCE SECTION ===== */
 .comp-sec{
-  background:rgba(139,0,0,0.04);
-  border-top:1px solid rgba(139,0,0,0.09);
-  border-bottom:1px solid rgba(139,0,0,0.09);
+  background:rgba(51,99,199,0.04);
+  border-top:1px solid rgba(51,99,199,0.09);
+  border-bottom:1px solid rgba(51,99,199,0.09);
 }
 .comp-grid{
   display:grid;grid-template-columns:repeat(4,1fr);
@@ -436,12 +209,12 @@ body{
   transition:all 0.5s var(--ease);
 }
 .comp-card:hover{
-  border-color:rgba(139,0,0,0.28);background:rgba(139,0,0,0.04);
+  border-color:rgba(51,99,199,0.28);background:rgba(51,99,199,0.04);
   transform:translateY(-4px);
 }
 .comp-ico{
-  width:52px;height:52px;background:rgba(139,0,0,0.14);
-  border:1px solid rgba(139,0,0,0.28);border-radius:14px;
+  width:52px;height:52px;background:rgba(51,99,199,0.14);
+  border:1px solid rgba(51,99,199,0.28);border-radius:14px;
   display:flex;align-items:center;justify-content:center;
   margin:0 auto 18px;font-size:22px;
 }
@@ -464,7 +237,7 @@ body{
   opacity:0;transform:scale(0.88);
   transition:all 0.55s var(--ease);
 }
-.stat:hover{background:rgba(139,0,0,0.04);}
+.stat:hover{background:rgba(51,99,199,0.04);}
 .stat-n{
   font-family:'Cormorant Garamond',serif;
   font-size:clamp(44px,5vw,68px);font-weight:300;
@@ -489,62 +262,27 @@ body{
   color:var(--ash);
 }
 .faq-tog{
-  width:26px;height:26px;background:rgba(139,0,0,0.14);
-  border:1px solid rgba(139,0,0,0.28);border-radius:50%;
+  width:26px;height:26px;background:rgba(51,99,199,0.14);
+  border:1px solid rgba(51,99,199,0.28);border-radius:50%;
   display:flex;align-items:center;justify-content:center;
   color:var(--ember);font-size:14px;flex-shrink:0;
   transition:transform 0.4s var(--ease);
 }
 .faq-item.open .faq-tog{transform:rotate(45deg);}
-.faq-item.open{border-color:rgba(139,0,0,0.22);}
+.faq-item.open{border-color:rgba(51,99,199,0.22);}
 .faq-ans{max-height:0;overflow:hidden;transition:max-height 0.5s var(--ease);}
 .faq-item.open .faq-ans{max-height:260px;}
 .faq-ai{padding:0 26px 22px;font-size:13px;color:var(--ghost);line-height:1.8;}
-
-/* ===== FOOTER ===== */
-footer{
-  border-top:1px solid var(--glass-b);padding:72px 24px 36px;
-}
-.foot-inner{max-width:1240px;margin:0 auto;}
-.foot-top{
-  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
-  gap:52px;margin-bottom:52px;
-}
-.foot-brand{
-  font-family:'Cormorant Garamond',serif;font-size:22px;
-  font-weight:600;color:var(--ash);margin-bottom:11px;
-}
-.foot-desc{font-size:13px;color:var(--ghost);line-height:1.75;margin-bottom:22px;}
-.foot-social{display:flex;gap:10px;}
-.soc{
-  width:34px;height:34px;background:var(--glass);border:1px solid var(--glass-b);
-  border-radius:50%;display:flex;align-items:center;justify-content:center;
-  color:var(--ghost);font-size:13px;text-decoration:none;
-  transition:all 0.4s var(--ease);
-}
-.soc:hover{background:rgba(139,0,0,0.18);border-color:rgba(139,0,0,0.38);color:var(--ember);}
-.foot-col h5{
-  font-size:10px;font-weight:700;letter-spacing:0.22em;
-  text-transform:uppercase;color:var(--ash);margin-bottom:18px;
-}
-.foot-links{list-style:none;display:flex;flex-direction:column;gap:9px;}
-.foot-links a{font-size:13px;color:var(--ghost);text-decoration:none;transition:color 0.3s;}
-.foot-links a:hover{color:var(--ash);}
-.foot-bottom{
-  border-top:1px solid var(--glass-b);padding-top:22px;
-  display:flex;align-items:center;justify-content:space-between;
-  font-size:11px;color:var(--ghost);flex-wrap:wrap;gap:10px;
-}
 
 /* ===== CHATBOT ===== */
 .cb-float{
   position:fixed;bottom:28px;right:28px;z-index:1000;
   width:56px;height:56px;background:var(--crimson);border-radius:50%;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
-  border:none;box-shadow:0 0 0 0 rgba(139,0,0,0.4);
+  border:none;box-shadow:0 0 0 0 rgba(51,99,199,0.4);
   animation:cbPulse 3.5s infinite;transition:all 0.4s var(--ease);
 }
-@keyframes cbPulse{0%,100%{box-shadow:0 0 0 0 rgba(139,0,0,0.4)}60%{box-shadow:0 0 0 14px rgba(139,0,0,0)}}
+@keyframes cbPulse{0%,100%{box-shadow:0 0 0 0 rgba(51,99,199,0.4)}60%{box-shadow:0 0 0 14px rgba(51,99,199,0)}}
 .cb-float:hover{transform:scale(1.1);background:var(--blood);}
 .cb-float img{width:32px;height:32px;object-fit:contain;border-radius:50%;}
 .cb-widget{
@@ -573,7 +311,7 @@ footer{
 }
 .cb-msgs::-webkit-scrollbar{width:4px;}
 .cb-msgs::-webkit-scrollbar-track{background:transparent;}
-.cb-msgs::-webkit-scrollbar-thumb{background:rgba(139,0,0,0.3);border-radius:2px;}
+.cb-msgs::-webkit-scrollbar-thumb{background:rgba(51,99,199,0.3);border-radius:2px;}
 .bot-msg,.usr-msg{
   max-width:88%;padding:9px 13px;border-radius:14px;
   font-size:12.5px;line-height:1.65;
@@ -595,7 +333,7 @@ footer{
   border-radius:100px;padding:9px 14px;color:var(--ash);
   font-family:'Space Grotesk',sans-serif;font-size:12.5px;outline:none;
 }
-.cb-inp:focus{border-color:rgba(139,0,0,0.45);}
+.cb-inp:focus{border-color:rgba(51,99,199,0.45);}
 .cb-send{
   width:36px;height:36px;background:var(--crimson);border:none;
   border-radius:50%;color:var(--ash);cursor:pointer;
@@ -611,20 +349,6 @@ footer{
 }
 
 /* ===== RESPONSIVE ===== */
-@media(max-width:1000px){
-  .hero{
-    grid-template-columns:1fr;padding:130px 24px 90px;
-    text-align:center;gap:56px;
-  }
-  .hero-left{max-width:560px;margin:0 auto;}
-  .hero-sub{margin:0 auto 44px;}
-  .hero-btns{justify-content:center;}
-  .hero-trust{justify-content:center;}
-  .hero-right{max-width:440px;width:100%;margin:0 auto;}
-  .chip-a{left:14px;}
-  .chip-b{right:14px;}
-  .hero-halo{left:50%;transform:translateX(-50%);right:auto;}
-}
 @media(max-width:900px){
   .nav-links,.nav-cart{display:none;}
   .hamburger{display:flex;}
@@ -649,136 +373,81 @@ footer{
   .hero-frame-tag{left:14px;right:14px;bottom:14px;}
 }
 </style>
+<link rel="icon" href="assets/icons/sapphire.svg">
+<link rel="stylesheet" href="css/sapphire.css">
+<script defer src="js/sapphire.js"></script>
+<link rel="stylesheet" href="css/habitat.css">
+<script defer src="js/vendor/gsap.min.js"></script>
+<script defer src="js/vendor/ScrollTrigger.min.js"></script>
+<script defer src="js/habitat.js"></script>
 </head>
-<body>
+<body class="site index">
 
-<!-- 3D CANVAS -->
-<canvas id="c"></canvas>
-<div class="grain"></div>
 <div class="progress-bar" id="pbar"></div>
 
 <div class="page">
 
 <!-- ===== NAV ===== -->
-<nav class="nav" id="nav">
-  <div class="nav-pill">
-    <a href="index.html" class="nav-logo">
-      <div class="nav-mark">🕷</div>
-      <span class="nav-brand">8 Legged Wonders</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="shop.html">Shop</a></li>
-      <li><a href="species.html">Species</a></li>
-      <li><a href="care-guides.html">Care</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <div class="nav-right">
-      <button class="nav-cart">🛒 Cart <span id="cartCount">0</span></button>
-      <button class="nav-cta" onclick="location.href='shop.html'">Shop Now</button>
-      <button class="hamburger" id="menuToggle" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <a class="signature" href="index.html"><img src="assets/icons/sapphire.svg" width="42" height="42" alt="">8 Legged Wonders</a>
+  <nav id="routes" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="species.html">Species</a>
+      <a href="care-guides.html">Care Guides</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="supplies.html">Supplies</a>
+      <a href="permits.html">Permits</a>
+  </nav>
+  <div class="utilities">
+
+    <a class="bag" href="cart.html" aria-label="View cart"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 7h16l1 14H3z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><b>Cart</b><span id="cartCount">0</span></a>
+    <button id="menuToggle" aria-controls="routes" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="content" tabindex="-1">
+
+<section id="hero" aria-label="Gooty Sapphire">
+  <div class="stage">
+    <div class="habitat" role="img" aria-label="A sapphire blue tarantula resting on bark">
+      <img class="poster" src="assets/images/sapphire.webp" fetchpriority="high" alt="">
+    </div>
+    <div class="intro">
+      <p class="kicker">Premium tarantula collection</p>
+      <h1>Eight Legs.<br><em>One Obsession.</em></h1>
+      <p class="pitch">Ethically sourced tarantulas for serious collectors. Every specimen documented, certified and cared for.</p>
+      <div class="actions">
+        <a href="shop.html" class="primary">Explore Collection <span aria-hidden="true">→</span></a>
+        <a href="species.html" class="secondary">Browse Species</a>
+      </div>
+    </div>
+    <div class="field-note">
+      <p class="kicker">Gooty Sapphire</p>
+      <h2>Poecilotheria<br>metallica</h2>
+      <a href="shop.html">PHP 129.99 &nbsp; →</a>
+    </div>
+    <div class="scene-controls">
+      <a href="#shopSec" class="scroll-link"><span aria-hidden="true">↓</span> Scroll to explore</a>
+      <div class="subject"><i></i><span>Gooty Sapphire<em>Poecilotheria metallica</em></span></div>
+      <button id="motion" hidden aria-label="Pause motion" title="Pause motion">Ⅱ</button>
     </div>
   </div>
-</nav>
-
-<!-- Mobile menu -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="shop.html">Shop</a>
-  <a href="species.html">Species</a>
-  <a href="care-guides.html">Care</a>
-  <a href="gallery.html">Gallery</a>
-  <a href="about.html">About</a>
-  <a href="contact.html">Contact</a>
-</div>
-
-<!-- ===== HERO ===== -->
-<section class="hero" id="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow" id="eyebrow">
-      <span class="eye-dot"></span>
-      Premium Tarantula Collection
-    </div>
-    <h1 class="hero-h1" id="heroTitle">
-      Eight Legs.<br><em>One Obsession.</em>
-    </h1>
-    <p class="hero-sub" id="heroSub">
-      Ethically-sourced premium tarantulas for serious collectors.
-      Every specimen documented, certified and cared for.
-    </p>
-    <div class="hero-btns" id="heroBtns">
-      <a href="shop.html" class="btn-p">
-        Explore Collection
-        <span class="ico">→</span>
-      </a>
-      <a href="species.html" class="btn-g">Browse Species</a>
-    </div>
-    <div class="hero-trust" id="heroTrust">
+</section>
+<!-- ===== SHOP SECTION ===== -->
+<section class="sec" id="shopSec">
+  <div class="hero-trust" id="heroTrust">
       <div class="hero-trust-item"><span class="chk">✓</span><span>CITES Certified</span></div>
       <div class="hero-trust-item"><span class="chk">✓</span><span>Live Arrival Guarantee</span></div>
       <div class="hero-trust-item"><span class="chk">✓</span><span>30-Day Health Warranty</span></div>
     </div>
-  </div>
-  <div class="hero-right" id="heroRight">
-    <div class="hero-halo"></div>
-    <div class="hero-frame">
-      <img src="assets/images/gootysapphire.jpeg" alt="Gooty Sapphire tarantula" id="heroImg">
-      <div class="hero-chip chip-a"><span class="dot"></span> 120+ Species In Stock</div>
-      <div class="hero-chip chip-b">99% <b>Survival Rate</b></div>
-      <div class="hero-frame-tag">
-        <div>
-          <div class="t-name">Gooty Sapphire</div>
-          <div class="t-lat">Poecilotheria metallica</div>
-        </div>
-        <div class="t-price">PHP 129.99</div>
-      </div>
-    </div>
-  </div>
-  <div class="scroll-hint" id="scrollHint">
-    Scroll
-    <div class="scroll-line"></div>
-  </div>
-</section>
 
-<!-- ===== VIDEO SECTION ===== -->
-<section class="sec" id="videoSec" style="padding-top:0;">
-  <div class="sec-inner">
-    <div class="vid-grid">
-      <div class="vid-text" id="vidText">
-        <span class="sec-label">Experience</span>
-        <h2 class="sec-h2">Nature's Most<br><em>Captivating</em> Architects</h2>
-        <p class="sec-p">Up close and personal with our stunning tarantulas. Watch how they move with grace and precision. Every specimen is carefully selected for unique characteristics and temperament.</p>
-        <ul class="feat-list">
-          <li><span class="chk">✓</span> Extreme macro footage of live specimens</li>
-          <li><span class="chk">✓</span> Ethically sourced & fully documented</li>
-          <li><span class="chk">✓</span> Health certificates included with every order</li>
-          <li><span class="chk">✓</span> Expert care support for the lifetime of your T</li>
-        </ul>
-        <a href="about.html" class="btn-p">
-          Our Story
-          <span class="ico">→</span>
-        </a>
-      </div>
-      <div class="vid-wrap" id="vidWrap">
-        <div class="vid-glow"></div>
-        <video autoplay muted loop playsinline>
-          <source src="assets/videos/motion2Fast_Ultrarealistic_tarantula_captured_in_extreme_macro_0.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ===== SHOP SECTION ===== -->
-<section class="sec" id="shopSec">
   <div class="sec-inner">
     <div class="shop-head">
       <div>
-        <span class="sec-label">Collection</span>
+        <span class="sec-label">Collection · 120+ species in stock · 99% survival rate</span>
         <h2 class="sec-h2">Featured <em>Specimens</em></h2>
       </div>
       <a href="shop.html" class="btn-g">View All →</a>
@@ -851,6 +520,37 @@ footer{
 <div class="divider"></div>
 
 <!-- ===== SPECIES SECTION ===== -->
+<!-- ===== VIDEO SECTION ===== -->
+<section class="sec" id="videoSec" style="padding-top:0;">
+  <div class="sec-inner">
+    <div class="vid-grid">
+      <div class="vid-text" id="vidText">
+        <span class="sec-label">Experience</span>
+        <h2 class="sec-h2">Nature's Most<br><em>Captivating</em> Architects</h2>
+        <p class="sec-p">Up close and personal with our stunning tarantulas. Watch how they move with grace and precision. Every specimen is carefully selected for unique characteristics and temperament.</p>
+        <ul class="feat-list">
+          <li><span class="chk">✓</span> Extreme macro footage of live specimens</li>
+          <li><span class="chk">✓</span> Ethically sourced & fully documented</li>
+          <li><span class="chk">✓</span> Health certificates included with every order</li>
+          <li><span class="chk">✓</span> Expert care support for the lifetime of your T</li>
+        </ul>
+        <a href="about.html" class="btn-p">
+          Our Story
+          <span class="ico">→</span>
+        </a>
+      </div>
+      <div class="vid-wrap" id="vidWrap">
+        <div class="vid-glow"></div>
+        <video controls muted aria-label="Tarantula macro footage" preload="metadata" playsinline>
+          <source src="assets/videos/motion2Fast_Ultrarealistic_tarantula_captured_in_extreme_macro_0.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
 <section class="sec" id="speciesSec">
   <div class="sec-inner">
     <span class="sec-label">Species</span>
@@ -941,38 +641,38 @@ footer{
     <h2 class="sec-h2">Common <em>Questions</em></h2>
     <div class="faq-list" id="faqList">
       <div class="faq-item">
-        <div class="faq-q">
+        <button class="faq-q" aria-expanded="false">
           <span class="faq-qt">Are tarantulas legal to own?</span>
           <span class="faq-tog">+</span>
-        </div>
+        </button>
         <div class="faq-ans"><div class="faq-ai">Most tarantulas are legal to own worldwide, but some species are protected. We provide complete legal guidance and documentation for each purchase to ensure full compliance with local regulations.</div></div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">
+        <button class="faq-q" aria-expanded="false">
           <span class="faq-qt">How should I care for my tarantula?</span>
           <span class="faq-tog">+</span>
-        </div>
+        </button>
         <div class="faq-ans"><div class="faq-ai">Each tarantula arrives with a detailed care guide covering temperature, humidity, enclosure size, feeding schedules and more. Our AI chatbot Leggy is available 24/7 for quick questions and expert tips.</div></div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">
+        <button class="faq-q" aria-expanded="false">
           <span class="faq-qt">What is your health guarantee?</span>
           <span class="faq-tog">+</span>
-        </div>
+        </button>
         <div class="faq-ans"><div class="faq-ai">We offer a 30-day live arrival guarantee and health warranty on all tarantulas. If there are any issues, we provide a replacement or full refund. We prioritize well-being above everything else.</div></div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">
+        <button class="faq-q" aria-expanded="false">
           <span class="faq-qt">How is shipping handled?</span>
           <span class="faq-tog">+</span>
-        </div>
+        </button>
         <div class="faq-ans"><div class="faq-ai">We use specialized insulated packaging with temperature control. Tarantulas ship via expedited delivery (24-48 hours) to minimize stress. Free shipping on orders over PHP 150.</div></div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">
+        <button class="faq-q" aria-expanded="false">
           <span class="faq-qt">Do you have beginner-friendly species?</span>
           <span class="faq-tog">+</span>
-        </div>
+        </button>
         <div class="faq-ans"><div class="faq-ai">Absolutely. We have a dedicated beginner collection featuring hardy, docile species like the Brazilian Black, Brachypelma, and Pink Toe. Perfect entry points for first-time keepers with full guidance included.</div></div>
       </div>
     </div>
@@ -980,52 +680,20 @@ footer{
 </section>
 
 <!-- ===== FOOTER ===== -->
-<footer>
-  <div class="foot-inner">
-    <div class="foot-top">
-      <div>
-        <div class="foot-brand">8 LEGGED WONDERS</div>
-        <p class="foot-desc">Premium tarantulas and expert care guidance for collectors worldwide. Ethically sourced, legally compliant, collector-focused.</p>
-        <div class="foot-social">
-          <a href="#" class="soc" aria-label="Facebook">f</a>
-          <a href="#" class="soc" aria-label="Instagram">ig</a>
-          <a href="#" class="soc" aria-label="Twitter">𝕏</a>
-          <a href="#" class="soc" aria-label="YouTube">▶</a>
-        </div>
-      </div>
-      <div class="foot-col">
-        <h5>Collection</h5>
-        <ul class="foot-links">
-          <li><a href="shop.html">Browse Shop</a></li>
-          <li><a href="species.html">Species Guide</a></li>
-          <li><a href="supplies.html">Supplies</a></li>
-          <li><a href="gallery.html">Photo Gallery</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h5>Support</h5>
-        <ul class="foot-links">
-          <li><a href="care-guides.html">Care Guides</a></li>
-          <li><a href="contact.html">Help Center</a></li>
-          <li><a href="permits.html">Shipping Info</a></li>
-          <li><a href="#">Returns</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h5>Legal</h5>
-        <ul class="foot-links">
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Terms of Service</a></li>
-          <li><a href="permits.html">Permits</a></li>
-          <li><a href="#">Disclaimer</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 8 Legged Wonders. All rights reserved.</span>
-      <span>Ethical · Legal · Collector-Focused</span>
-    </div>
-  </div>
+</main>
+<footer class="end">
+  <div><a class="signature" href="index.html"><img src="assets/icons/sapphire.svg" width="42" height="42" alt="">8 Legged Wonders</a><p>Premium tarantulas and expert care guidance for collectors worldwide.</p></div>
+  <div><strong>Collection</strong>
+      <a href="shop.html">Shop</a>
+      <a href="species.html">Species</a>
+      <a href="supplies.html">Supplies</a>
+      <a href="gallery.html">Gallery</a></div>
+  <div><strong>Information</strong>
+      <a href="care-guides.html">Care Guides</a>
+      <a href="permits.html">Permits</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a></div>
+  <small>© 2026 8 Legged Wonders. All rights reserved.</small>
 </footer>
 </div><!-- /page -->
 
@@ -1034,14 +702,14 @@ footer{
   <div class="cb-head">
     <img src="assets/icons/leggy.png" alt="Leggy" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">
     <h3>Leggy</h3>
-    <button class="cb-cls" id="cbClose">✕</button>
+    <button class="cb-cls" id="cbClose" aria-label="Close chat">✕</button>
   </div>
   <div class="cb-msgs" id="cbMsgs">
     <div class="bot-msg">Hey! 👋 I'm Leggy, your 8-legged expert. Ask me anything about tarantulas, care, or our collection!</div>
   </div>
   <div class="cb-inp-row">
-    <input type="text" class="cb-inp" id="cbInput" placeholder="Ask Leggy anything…" autocomplete="off">
-    <button class="cb-send" id="cbSend">➤</button>
+    <input type="text" class="cb-inp" aria-label="Message Leggy" id="cbInput" placeholder="Ask Leggy anything…" autocomplete="off">
+    <button class="cb-send" id="cbSend" aria-label="Send message">➤</button>
   </div>
 </div>
 <button class="cb-float" id="cbFloat" aria-label="Chat with Leggy">
@@ -1049,135 +717,10 @@ footer{
 </button>
 
 <!-- ===== SCRIPTS ===== -->
-<script src="js/ambient.js"></script>
+
 <script>
 (function(){
 'use strict';
-
-/* ─────────────────────────────────────────────
-   GSAP SCROLL ANIMATIONS
-   ───────────────────────────────────────────── */
-function initAnimations(){
-  gsap.registerPlugin(ScrollTrigger);
-
-  /* Hero entry */
-  const tl=gsap.timeline({delay:0.2});
-  tl.to('#eyebrow',{opacity:1,y:0,duration:0.9,ease:'expo.out'})
-    .to('#heroTitle',{opacity:1,y:0,duration:1.0,ease:'expo.out'},'-=0.6')
-    .to('#heroSub',{opacity:1,y:0,duration:0.9,ease:'expo.out'},'-=0.7')
-    .to('#heroBtns',{opacity:1,y:0,duration:0.8,ease:'expo.out'},'-=0.6')
-    .to('#heroTrust',{opacity:1,y:0,duration:0.8,ease:'expo.out'},'-=0.6')
-    .to('#heroRight',{opacity:1,x:0,scale:1,duration:1.2,ease:'expo.out'},'-=1.0')
-    .to('#scrollHint',{opacity:1,duration:0.8,ease:'expo.out'},'-=0.4');
-
-  /* Parallax on hero image */
-  gsap.to('#heroImg',{
-    yPercent:6,ease:'none',
-    scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}
-  });
-
-  /* Progress bar */
-  ScrollTrigger.create({
-    trigger:'.page', start:'top top', end:'bottom bottom',
-    onUpdate:self=>{ document.getElementById('pbar').style.width=(self.progress*100)+'%'; }
-  });
-
-  /* video text reveal */
-  ScrollTrigger.create({
-    trigger:'#videoSec', start:'top 70%',
-    onEnter:()=>{
-      gsap.to('#vidText',{opacity:1,x:0,duration:1.0,ease:'expo.out'});
-      gsap.to('#vidWrap',{opacity:1,x:0,duration:1.0,ease:'expo.out',delay:0.15});
-    }
-  });
-
-  /* Product cards */
-  ScrollTrigger.create({
-    trigger:'#shopSec', start:'top 65%',
-    onEnter:()=>{
-      ['#pc1','#pc2','#pc3'].forEach((id,i)=>{
-        gsap.to(id,{opacity:1,y:0,scale:1,duration:0.9,ease:'expo.out',delay:0.2+i*0.12});
-      });
-    }
-  });
-
-  /* Species cards */
-  ScrollTrigger.create({
-    trigger:'#speciesSec', start:'top 65%',
-    onEnter:()=>{
-      ['#sc1','#sc2','#sc3','#sc4'].forEach((id,i)=>{
-        gsap.to(id,{opacity:1,y:0,duration:0.85,ease:'expo.out',delay:0.1+i*0.1});
-      });
-    }
-  });
-
-  /* Compliance cards */
-  ScrollTrigger.create({
-    trigger:'#compSec', start:'top 65%',
-    onEnter:()=>{
-      ['#cc1','#cc2','#cc3','#cc4'].forEach((id,i)=>{
-        gsap.to(id,{opacity:1,y:0,duration:0.85,ease:'expo.out',delay:i*0.11});
-      });
-    }
-  });
-
-  /* Stats */
-  ScrollTrigger.create({
-    trigger:'#statsSec', start:'top 65%',
-    onEnter:()=>{
-      ['#st1','#st2','#st3','#st4'].forEach((id,i)=>{
-        gsap.to(id,{opacity:1,scale:1,duration:0.9,ease:'expo.out',delay:0.3+i*0.12});
-      });
-    }
-  });
-
-  /* FAQ reveal */
-  ScrollTrigger.create({
-    trigger:'#faqSec', start:'top 65%',
-    onEnter:()=>{
-      document.querySelectorAll('.faq-item').forEach((el,i)=>{
-        gsap.to(el,{opacity:1,x:0,duration:0.85,ease:'expo.out',delay:i*0.1});
-      });
-    }
-  });
-}
-
-/* Run once GSAP (loaded with defer) is available */
-if(window.gsap){
-  initAnimations();
-}else{
-  window.addEventListener('load',initAnimations);
-}
-
-/* ─────────────────────────────────────────────
-   NAV / MOBILE MENU
-   ───────────────────────────────────────────── */
-const menuToggle=document.getElementById('menuToggle');
-const mobileMenu=document.getElementById('mobileMenu');
-menuToggle.addEventListener('click',()=>{
-  const open=mobileMenu.classList.toggle('open');
-  menuToggle.classList.toggle('open',open);
-  document.body.style.overflow=open?'hidden':'';
-});
-mobileMenu.querySelectorAll('a').forEach(a=>{
-  a.addEventListener('click',()=>{
-    mobileMenu.classList.remove('open');
-    menuToggle.classList.remove('open');
-    document.body.style.overflow='';
-  });
-});
-
-/* ─────────────────────────────────────────────
-   FAQ ACCORDION
-───────────────────────────────────────────── */
-document.querySelectorAll('.faq-q').forEach(q=>{
-  q.addEventListener('click',()=>{
-    const item=q.parentElement;
-    const isOpen=item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
-    if(!isOpen) item.classList.add('open');
-  });
-});
 
 /* ─────────────────────────────────────────────
    CHATBOT

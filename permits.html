@@ -3,33 +3,25 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Permits & Compliance — 8 Legged Wonders</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
 <style>
-:root{--void:#020205;--crimson:#8B0000;--blood:#C40000;--ember:#FF4500;--amber:#C5A028;--ash:#E8DFCF;--ghost:#8A8A8A;--glass:rgba(255,255,255,0.03);--glass-b:rgba(255,255,255,0.07);--ease:cubic-bezier(0.32,0.72,0,1);}
+:root{--glass:rgba(255,255,255,0.03)}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;}
-#c{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
-.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");}
+
+
 .page{position:relative;z-index:10;}
-.nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:100;width:calc(100% - 40px);max-width:1200px;}
-.nav-pill{background:rgba(2,2,5,0.82);backdrop-filter:blur(24px);border:1px solid var(--glass-b);border-radius:100px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.nav-mark{width:30px;height:30px;background:var(--crimson);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
-.nav-brand{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--ash);}
-.nav-links{display:flex;gap:28px;list-style:none;}
-.nav-links a{color:var(--ghost);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.4s;}
-.nav-links a:hover{color:var(--ash);}
-.nav-cta{background:var(--crimson);color:var(--ash);border:none;border-radius:100px;padding:10px 22px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;cursor:pointer;}
+
 /* HERO */
 .pg-hero{min-height:55vh;display:flex;align-items:flex-end;padding:0 24px 56px;}
 .pg-inner{max-width:1240px;margin:0 auto;width:100%;}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(139,0,0,0.1);border:1px solid rgba(139,0,0,0.3);border-radius:100px;padding:5px 14px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#FF6633;margin-bottom:22px;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(51,99,199,0.1);border:1px solid rgba(51,99,199,0.3);border-radius:100px;padding:5px 14px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#8cadff;margin-bottom:22px;}
 .pg-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,7vw,88px);font-weight:300;line-height:0.92;letter-spacing:-0.025em;margin-bottom:18px;}
 .pg-h1 em{font-style:italic;color:var(--ember);}
 .pg-sub{font-size:15px;color:var(--ghost);max-width:500px;line-height:1.75;}
 /* DISCLAIMER BANNER */
 .disclaimer{max-width:1240px;margin:0 auto 60px;padding:0 24px;}
-.disclaimer-inner{background:rgba(139,0,0,0.08);border:1px solid rgba(139,0,0,0.25);border-radius:18px;padding:22px 28px;display:flex;gap:18px;align-items:flex-start;}
+.disclaimer-inner{background:rgba(51,99,199,0.08);border:1px solid rgba(51,99,199,0.25);border-radius:18px;padding:22px 28px;display:flex;gap:18px;align-items:flex-start;}
 .disc-ico{font-size:24px;flex-shrink:0;margin-top:2px;}
 .disc-t{font-size:14px;font-weight:600;color:var(--ash);margin-bottom:6px;}
 .disc-d{font-size:13px;color:var(--ghost);line-height:1.7;}
@@ -41,7 +33,7 @@ body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-se
 .sidebar-title{font-size:10px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--ghost);margin-bottom:18px;}
 .sidebar-links{display:flex;flex-direction:column;gap:2px;}
 .slink{display:block;padding:10px 14px;border-radius:10px;font-size:13px;color:var(--ghost);text-decoration:none;transition:all 0.3s;border:1px solid transparent;}
-.slink:hover,.slink.act{background:rgba(139,0,0,0.15);border-color:rgba(139,0,0,0.25);color:var(--ash);}
+.slink:hover,.slink.act{background:rgba(51,99,199,0.15);border-color:rgba(51,99,199,0.25);color:var(--ash);}
 .slink-icon{margin-right:8px;}
 /* CONTENT */
 .legal-content{}
@@ -65,7 +57,7 @@ body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-se
 /* STEP CARDS */
 .step-cards{display:flex;flex-direction:column;gap:14px;margin:24px 0;}
 .step-card{display:flex;gap:20px;background:rgba(255,255,255,0.025);border:1px solid var(--glass-b);border-radius:16px;padding:22px;}
-.step-num{width:36px;height:36px;background:rgba(139,0,0,0.18);border:1px solid rgba(139,0,0,0.35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--ember);flex-shrink:0;}
+.step-num{width:36px;height:36px;background:rgba(51,99,199,0.18);border:1px solid rgba(51,99,199,0.35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--ember);flex-shrink:0;}
 .step-body{}
 .step-t{font-size:15px;font-weight:600;color:var(--ash);margin-bottom:6px;}
 .step-d{font-size:13px;color:var(--ghost);line-height:1.72;}
@@ -74,7 +66,7 @@ body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-se
 .hl-t{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;color:var(--amber);margin-bottom:8px;}
 .hl-d{font-size:13px;color:var(--ghost);line-height:1.75;}
 /* CTA BOX */
-.cta-box{background:radial-gradient(ellipse at center,rgba(139,0,0,0.12),transparent 70%);border:1px solid rgba(139,0,0,0.2);border-radius:22px;padding:44px;text-align:center;margin-top:24px;}
+.cta-box{background:radial-gradient(ellipse at center,rgba(51,99,199,0.12),transparent 70%);border:1px solid rgba(51,99,199,0.2);border-radius:22px;padding:44px;text-align:center;margin-top:24px;}
 .cta-h3{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,40px);font-weight:300;color:var(--ash);margin-bottom:14px;}
 .cta-h3 em{font-style:italic;color:var(--ember);}
 .cta-p{font-size:14px;color:var(--ghost);max-width:420px;margin:0 auto 28px;line-height:1.75;}
@@ -84,24 +76,34 @@ footer{border-top:1px solid var(--glass-b);padding:36px 24px 24px;}
 .foot-bottom{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--ghost);}
 @media(max-width:900px){.legal-grid{grid-template-columns:1fr;}.legal-sidebar{position:static;}.nav-links{display:none;}}
 </style>
+<link rel="icon" href="assets/icons/sapphire.svg">
+<link rel="stylesheet" href="css/sapphire.css">
+<script defer src="js/sapphire.js"></script>
 </head>
-<body>
-<canvas id="c"></canvas>
-<div class="grain"></div>
+<body class="site permits">
+
 <div class="page">
-<nav class="nav">
-  <div class="nav-pill">
-    <a href="index.html" class="nav-logo"><div class="nav-mark">🕷</div><span class="nav-brand">8 Legged Wonders</span></a>
-    <ul class="nav-links">
-      <li><a href="shop.html">Shop</a></li>
-      <li><a href="species.html">Species</a></li>
-      <li><a href="care-guides.html">Care</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <button class="nav-cta" onclick="location.href='shop.html'">Shop Now</button>
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <a class="signature" href="index.html"><img src="assets/icons/sapphire.svg" width="42" height="42" alt="">8 Legged Wonders</a>
+  <nav id="routes" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="species.html">Species</a>
+      <a href="care-guides.html">Care Guides</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="supplies.html">Supplies</a>
+      <a href="permits.html" aria-current="page">Permits</a>
+  </nav>
+  <div class="utilities">
+
+    <a class="bag" href="cart.html" aria-label="View cart"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 7h16l1 14H3z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><b>Cart</b></a>
+    <button id="menuToggle" aria-controls="routes" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
   </div>
-</nav>
+</header>
+<main id="content" tabindex="-1">
 
 <section class="pg-hero">
   <div class="pg-inner">
@@ -243,14 +245,23 @@ footer{border-top:1px solid var(--glass-b);padding:36px 24px 24px;}
   </div>
 </div>
 
-<footer>
-  <div class="foot-bottom">
-    <span>© 2026 8 Legged Wonders — This page is for general guidance only, not legal advice.</span>
-    <a href="index.html" style="color:var(--ember);text-decoration:none;">← Back to Home</a>
-  </div>
+</main>
+<footer class="end">
+  <div><a class="signature" href="index.html"><img src="assets/icons/sapphire.svg" width="42" height="42" alt="">8 Legged Wonders</a><p>Premium tarantulas and expert care guidance for collectors worldwide.</p></div>
+  <div><strong>Collection</strong>
+      <a href="shop.html">Shop</a>
+      <a href="species.html">Species</a>
+      <a href="supplies.html">Supplies</a>
+      <a href="gallery.html">Gallery</a></div>
+  <div><strong>Information</strong>
+      <a href="care-guides.html">Care Guides</a>
+      <a href="permits.html" aria-current="page">Permits</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a></div>
+  <small>© 2026 8 Legged Wonders. All rights reserved.</small>
 </footer>
 </div>
-<script src="js/ambient.js"></script>
+
 <script>
 (function(){
 // Section reveal

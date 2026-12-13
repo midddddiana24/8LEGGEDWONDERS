@@ -3,32 +3,20 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Shop — 8 Legged Wonders</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
 <style>
-:root{--void:#020205;--crimson:#8B0000;--blood:#C40000;--ember:#FF4500;--amber:#C5A028;--ash:#E8DFCF;--ghost:#8A8A8A;--glass:rgba(255,255,255,0.03);--glass-b:rgba(255,255,255,0.07);--ease:cubic-bezier(0.32,0.72,0,1);}
+:root{--glass:rgba(255,255,255,0.03)}
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;}
-#c{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
-.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");}
+
+
 .page{position:relative;z-index:10;}
-.nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:100;width:calc(100% - 40px);max-width:1200px;}
-.nav-pill{background:rgba(2,2,5,0.8);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--glass-b);border-radius:100px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.nav-mark{width:30px;height:30px;background:var(--crimson);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
-.nav-brand{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--ash);letter-spacing:0.04em;}
-.nav-links{display:flex;gap:28px;list-style:none;}
-.nav-links a{color:var(--ghost);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.4s var(--ease);}
-.nav-links a:hover,.nav-links a.act{color:var(--ash);}
-.nav-cta{background:var(--crimson);color:var(--ash);border:none;border-radius:100px;padding:10px 22px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.08em;cursor:pointer;transition:all 0.4s var(--ease);}
-.nav-cta:hover{background:var(--blood);}
 
 /* PAGE HERO */
 .pg-hero{min-height:55vh;display:flex;align-items:flex-end;padding:0 24px 60px;position:relative;}
 .pg-hero-inner{max-width:1240px;margin:0 auto;width:100%;}
-.pg-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(139,0,0,0.1);border:1px solid rgba(139,0,0,0.3);border-radius:100px;padding:5px 14px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#FF6633;margin-bottom:22px;}
+.pg-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(51,99,199,0.1);border:1px solid rgba(51,99,199,0.3);border-radius:100px;padding:5px 14px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#8cadff;margin-bottom:22px;}
 .pg-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,7vw,96px);font-weight:300;line-height:0.92;letter-spacing:-0.025em;color:var(--ash);margin-bottom:18px;}
 .pg-h1 em{font-style:italic;color:var(--ember);}
 .pg-sub{font-size:15px;color:var(--ghost);max-width:460px;line-height:1.75;}
@@ -38,7 +26,7 @@ body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-se
 .filter-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
 .filter-lbl{font-size:11px;color:var(--ghost);letter-spacing:0.15em;text-transform:uppercase;margin-right:4px;}
 .ftag{background:var(--glass);border:1px solid var(--glass-b);border-radius:100px;padding:7px 16px;font-size:11px;color:var(--ghost);cursor:pointer;transition:all 0.35s var(--ease);}
-.ftag:hover,.ftag.act{background:rgba(139,0,0,0.18);border-color:rgba(139,0,0,0.4);color:var(--ash);}
+.ftag:hover,.ftag.act{background:rgba(51,99,199,0.18);border-color:rgba(51,99,199,0.4);color:var(--ash);}
 .f-sort{margin-left:auto;background:var(--glass);border:1px solid var(--glass-b);border-radius:100px;padding:7px 16px;font-size:11px;color:var(--ghost);cursor:pointer;appearance:none;font-family:'Space Grotesk',sans-serif;padding-right:28px;}
 
 /* GRID */
@@ -48,13 +36,13 @@ body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-se
 .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
 .prod-card{background:rgba(255,255,255,0.02);border:1px solid var(--glass-b);border-radius:22px;overflow:hidden;opacity:0;transform:translateY(36px);transition:all 0.55s var(--ease);}
 .prod-card.vis{opacity:1;transform:translateY(0);}
-.prod-card:hover{border-color:rgba(139,0,0,0.28);transform:translateY(-8px)!important;box-shadow:0 28px 60px rgba(139,0,0,0.12);}
+.prod-card:hover{border-color:rgba(51,99,199,0.28);transform:translateY(-8px)!important;box-shadow:0 28px 60px rgba(51,99,199,0.12);}
 .prod-img{position:relative;aspect-ratio:1;overflow:hidden;}
 .prod-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s var(--ease);}
 .prod-card:hover .prod-img img{transform:scale(1.08);}
 .prod-badge{position:absolute;top:12px;right:12px;background:var(--crimson);color:var(--ash);font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:4px 10px;border-radius:100px;}
 .prod-wish{position:absolute;top:12px;left:12px;width:28px;height:28px;background:rgba(2,2,5,0.7);border:1px solid var(--glass-b);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;transition:all 0.3s;}
-.prod-wish:hover{background:rgba(139,0,0,0.5);border-color:var(--crimson);}
+.prod-wish:hover{background:rgba(51,99,199,0.5);border-color:var(--crimson);}
 .prod-ov{position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(to top,rgba(2,2,5,0.8),transparent);}
 .prod-info{padding:18px 18px 20px;}
 .prod-sp{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ember);letter-spacing:0.1em;margin-bottom:4px;}
@@ -75,25 +63,34 @@ footer{border-top:1px solid var(--glass-b);padding:52px 24px 32px;}
 @media(max-width:700px){.prod-grid{grid-template-columns:repeat(2,1fr);}.nav-links{display:none;}}
 @media(max-width:450px){.prod-grid{grid-template-columns:1fr;}}
 </style>
+<link rel="icon" href="assets/icons/sapphire.svg">
+<link rel="stylesheet" href="css/sapphire.css">
+<script defer src="js/sapphire.js"></script>
 </head>
-<body>
-<canvas id="c"></canvas>
-<div class="grain"></div>
+<body class="site shop">
+
 <div class="page">
-<nav class="nav">
-  <div class="nav-pill">
-    <a href="index.html" class="nav-logo"><div class="nav-mark">🕷</div><span class="nav-brand">8 Legged Wonders</span></a>
-    <ul class="nav-links">
-      <li><a href="shop.html" class="act">Shop</a></li>
-      <li><a href="species.html">Species</a></li>
-      <li><a href="care-guides.html">Care</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <button class="nav-cta">🛒 Cart <span id="cC">0</span></button>
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <a class="signature" href="index.html"><img src="assets/icons/sapphire.svg" width="42" height="42" alt="">8 Legged Wonders</a>
+  <nav id="routes" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="shop.html" aria-current="page">Shop</a>
+      <a href="species.html">Species</a>
+      <a href="care-guides.html">Care Guides</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="supplies.html">Supplies</a>
+      <a href="permits.html">Permits</a>
+  </nav>
+  <div class="utilities">
+
+    <a class="bag" href="cart.html" aria-label="View cart"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 7h16l1 14H3z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><b>Cart</b><span id="cC">0</span></a>
+    <button id="menuToggle" aria-controls="routes" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
   </div>
-</nav>
+</header>
+<main id="content" tabindex="-1">
 
 <section class="pg-hero">
   <div class="pg-hero-inner">
@@ -112,11 +109,12 @@ footer{border-top:1px solid var(--glass-b);padding:52px 24px 32px;}
     <button class="ftag" data-filter="fossorial">Fossorial</button>
     <button class="ftag" data-filter="beginner">Beginner</button>
     <button class="ftag" data-filter="rare">Rare & Exotic</button>
-    <select class="f-sort">
+    <select aria-label="Sort specimens" class="f-sort">
       <option>Sort: Featured</option>
       <option>Price: Low → High</option>
       <option>Price: High → Low</option>
       <option>Newest</option>
+
     </select>
   </div>
 </div>
@@ -193,28 +191,39 @@ footer{border-top:1px solid var(--glass-b);padding:52px 24px 32px;}
   </div>
 </section>
 
-<footer>
-  <div class="foot-inner">
-    <div class="foot-bottom">
-      <span>© 2026 8 Legged Wonders. All rights reserved.</span>
-      <a href="index.html" style="color:var(--ember);text-decoration:none;">← Back to Home</a>
-    </div>
-  </div>
+</main>
+<footer class="end">
+  <div><a class="signature" href="index.html"><img src="assets/icons/sapphire.svg" width="42" height="42" alt="">8 Legged Wonders</a><p>Premium tarantulas and expert care guidance for collectors worldwide.</p></div>
+  <div><strong>Collection</strong>
+      <a href="shop.html" aria-current="page">Shop</a>
+      <a href="species.html">Species</a>
+      <a href="supplies.html">Supplies</a>
+      <a href="gallery.html">Gallery</a></div>
+  <div><strong>Information</strong>
+      <a href="care-guides.html">Care Guides</a>
+      <a href="permits.html">Permits</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a></div>
+  <small>© 2026 8 Legged Wonders. All rights reserved.</small>
 </footer>
 </div>
 
-<script src="js/ambient.js"></script>
 <script>
 (function(){
-/* ─── SCROLL CARD REVEAL ─── */
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){e.target.classList.add('vis');observer.unobserve(e.target);}
-  });
-},{threshold:0.12});
-document.querySelectorAll('.prod-card').forEach((c,i)=>{c.style.transitionDelay=(i%4)*0.08+'s';observer.observe(c);});
-
-/* ─── FILTER ─── */
+const cards = [...document.querySelectorAll('.prod-card')];
+const total = document.querySelector('.results-bar strong');
+function countVisible(){
+  total.textContent = cards.filter(card => card.style.display !== 'none').length;
+}
+countVisible();
+document.querySelector('.f-sort').onchange = function(){
+  const price = card => Number(card.querySelector('.prod-price').textContent.replace(/[^0-9.]/g,''));
+  const ordered = [...cards];
+  const markedNew = card => Number(card.querySelector('.prod-badge')?.textContent.trim() === 'New');
+  if (this.selectedIndex === 3) ordered.sort((a,b) => markedNew(b)-markedNew(a));
+  else if (this.selectedIndex) ordered.sort((a,b) => (price(a)-price(b))*(this.selectedIndex===1 ? 1 : -1));
+  document.getElementById('grid').append(...ordered);
+};
 document.querySelectorAll('.ftag').forEach(btn=>{
   btn.addEventListener('click',function(){
     document.querySelectorAll('.ftag').forEach(b=>b.classList.remove('act'));
@@ -224,6 +233,7 @@ document.querySelectorAll('.ftag').forEach(btn=>{
       const show=f==='all'||c.dataset.cat.includes(f);
       c.style.display=show?'':'none';
     });
+    countVisible();
   });
 });
 
@@ -243,16 +253,6 @@ document.querySelectorAll('.prod-wish').forEach(b=>{
   });
 });
 
-/* ─── ANIMATIONS (GSAP optional) ─── */
-function initAnims(){
-  if(!window.gsap||!window.ScrollTrigger)return;
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.from('.pg-eyebrow',{opacity:0,y:16,duration:0.8,ease:'expo.out',delay:0.2});
-  gsap.from('.pg-h1',{opacity:0,y:40,duration:1.0,ease:'expo.out',delay:0.35});
-  gsap.from('.pg-sub',{opacity:0,y:24,duration:0.9,ease:'expo.out',delay:0.5});
-}
-if(window.gsap&&window.ScrollTrigger){initAnims();}
-else{window.addEventListener('load',initAnims);}
 })();
 </script>
 </body>

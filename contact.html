@@ -3,36 +3,28 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Contact — 8 Legged Wonders</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
 <style>
-:root{--void:#020205;--crimson:#8B0000;--blood:#C40000;--ember:#FF4500;--amber:#C5A028;--ash:#E8DFCF;--ghost:#8A8A8A;--glass:rgba(255,255,255,0.03);--glass-b:rgba(255,255,255,0.07);--ease:cubic-bezier(0.32,0.72,0,1);}
+:root{--glass:rgba(255,255,255,0.03)}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;}
-#c{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
-.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");}
+
+
 .page{position:relative;z-index:10;}
-.nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:100;width:calc(100% - 40px);max-width:1200px;}
-.nav-pill{background:rgba(2,2,5,0.82);backdrop-filter:blur(24px);border:1px solid var(--glass-b);border-radius:100px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.nav-mark{width:30px;height:30px;background:var(--crimson);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
-.nav-brand{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--ash);letter-spacing:0.04em;}
-.nav-links{display:flex;gap:28px;list-style:none;}
-.nav-links a{color:var(--ghost);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.4s;}
-.nav-links a:hover{color:var(--ash);}
-.nav-cta{background:var(--crimson);color:var(--ash);border:none;border-radius:100px;padding:10px 22px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;cursor:pointer;}
+
 /* MAIN LAYOUT */
 .contact-wrap{min-height:100dvh;display:grid;grid-template-columns:1fr 1fr;max-width:1440px;margin:0 auto;}
 .contact-left{padding:140px 60px 80px 40px;display:flex;flex-direction:column;justify-content:center;}
 .contact-right{padding:140px 40px 80px 60px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--glass-b);}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(139,0,0,0.1);border:1px solid rgba(139,0,0,0.3);border-radius:100px;padding:5px 14px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#FF6633;margin-bottom:24px;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(51,99,199,0.1);border:1px solid rgba(51,99,199,0.3);border-radius:100px;padding:5px 14px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#8cadff;margin-bottom:24px;}
 .contact-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,6vw,80px);font-weight:300;line-height:0.92;letter-spacing:-0.025em;margin-bottom:22px;}
 .contact-h1 em{font-style:italic;color:var(--ember);}
 .contact-lead{font-size:14px;color:var(--ghost);line-height:1.82;max-width:400px;margin-bottom:52px;}
 /* CONTACT CARDS */
 .contact-cards{display:flex;flex-direction:column;gap:14px;}
 .contact-card{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,0.025);border:1px solid var(--glass-b);border-radius:16px;padding:20px 22px;transition:all 0.4s var(--ease);text-decoration:none;}
-.contact-card:hover{border-color:rgba(139,0,0,0.28);transform:translateX(4px);}
-.cc-ico{width:44px;height:44px;background:rgba(139,0,0,0.18);border:1px solid rgba(139,0,0,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.contact-card:hover{border-color:rgba(51,99,199,0.28);transform:translateX(4px);}
+.cc-ico{width:44px;height:44px;background:rgba(51,99,199,0.18);border:1px solid rgba(51,99,199,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
 .cc-label{font-size:10px;color:var(--ghost);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:3px;}
 .cc-val{font-size:14px;color:var(--ash);font-weight:500;}
 /* FORM */
@@ -44,7 +36,7 @@ body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-se
 .form-group{display:flex;flex-direction:column;gap:7px;}
 .form-label{font-size:10px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--ghost);}
 .form-input,.form-select,.form-textarea{background:rgba(255,255,255,0.04);border:1px solid var(--glass-b);border-radius:12px;padding:13px 16px;color:var(--ash);font-family:'Space Grotesk',sans-serif;font-size:13px;outline:none;transition:all 0.4s var(--ease);width:100%;}
-.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(139,0,0,0.5);background:rgba(139,0,0,0.04);}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(51,99,199,0.5);background:rgba(51,99,199,0.04);}
 .form-input::placeholder,.form-textarea::placeholder{color:rgba(138,138,138,0.6);}
 .form-select{appearance:none;cursor:pointer;}
 .form-textarea{resize:vertical;min-height:120px;}
@@ -67,24 +59,34 @@ footer{border-top:1px solid var(--glass-b);padding:32px 24px 24px;}
 .foot-bottom{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--ghost);}
 @media(max-width:900px){.contact-wrap{grid-template-columns:1fr;}.contact-right{border-left:none;border-top:1px solid var(--glass-b);}.contact-left,.contact-right{padding:80px 24px 52px;}.nav-links{display:none;}.form-row{grid-template-columns:1fr;}}
 </style>
+<link rel="icon" href="assets/icons/sapphire.svg">
+<link rel="stylesheet" href="css/sapphire.css">
+<script defer src="js/sapphire.js"></script>
 </head>
-<body>
-<canvas id="c"></canvas>
-<div class="grain"></div>
+<body class="site contact">
+
 <div class="page">
-<nav class="nav">
-  <div class="nav-pill">
-    <a href="index.html" class="nav-logo"><div class="nav-mark">🕷</div><span class="nav-brand">8 Legged Wonders</span></a>
-    <ul class="nav-links">
-      <li><a href="shop.html">Shop</a></li>
-      <li><a href="species.html">Species</a></li>
-      <li><a href="care-guides.html">Care</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <button class="nav-cta" onclick="location.href='shop.html'">Shop Now</button>
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <a class="signature" href="index.html"><img src="assets/icons/sapphire.svg" width="42" height="42" alt="">8 Legged Wonders</a>
+  <nav id="routes" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="species.html">Species</a>
+      <a href="care-guides.html">Care Guides</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a href="supplies.html">Supplies</a>
+      <a href="permits.html">Permits</a>
+  </nav>
+  <div class="utilities">
+
+    <a class="bag" href="cart.html" aria-label="View cart"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 7h16l1 14H3z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><b>Cart</b></a>
+    <button id="menuToggle" aria-controls="routes" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
   </div>
-</nav>
+</header>
+<main id="content" tabindex="-1">
 
 <div class="contact-wrap">
   <div class="contact-left">
@@ -126,21 +128,21 @@ footer{border-top:1px solid var(--glass-b);padding:32px 24px 24px;}
     <form class="contact-form" id="contactForm">
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">First Name</label>
-          <input type="text" class="form-input" placeholder="Marcus" required>
+          <label for="first" class="form-label">First Name</label>
+          <input id="first" type="text" class="form-input" placeholder="Marcus" required>
         </div>
         <div class="form-group">
-          <label class="form-label">Last Name</label>
-          <input type="text" class="form-input" placeholder="Rivera" required>
+          <label for="last" class="form-label">Last Name</label>
+          <input id="last" type="text" class="form-input" placeholder="Rivera" required>
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">Email Address</label>
-        <input type="email" class="form-input" placeholder="your@email.com" required>
+        <label for="email" class="form-label">Email Address</label>
+        <input id="email" type="email" class="form-input" placeholder="your@email.com" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Topic</label>
-        <select class="form-select">
+        <label for="topic" class="form-label">Topic</label>
+        <select id="topic" class="form-select">
           <option value="">Select a topic...</option>
           <option>Order & Shipping Inquiry</option>
           <option>Species Availability</option>
@@ -152,12 +154,12 @@ footer{border-top:1px solid var(--glass-b);padding:32px 24px 24px;}
         </select>
       </div>
       <div class="form-group">
-        <label class="form-label">Species of Interest</label>
-        <input type="text" class="form-input" placeholder="e.g. Poecilotheria metallica (optional)">
+        <label for="species" class="form-label">Species of Interest</label>
+        <input id="species" type="text" class="form-input" placeholder="e.g. Poecilotheria metallica (optional)">
       </div>
       <div class="form-group">
-        <label class="form-label">Your Message</label>
-        <textarea class="form-textarea" placeholder="Tell us how we can help..."></textarea>
+        <label for="message" class="form-label">Your Message</label>
+        <textarea id="message" class="form-textarea" placeholder="Tell us how we can help..."></textarea>
       </div>
       <button type="submit" class="submit-btn">
         Send Message
@@ -173,14 +175,23 @@ footer{border-top:1px solid var(--glass-b);padding:32px 24px 24px;}
   </div>
 </div>
 
-<footer>
-  <div class="foot-bottom">
-    <span>© 2026 8 Legged Wonders</span>
-    <a href="index.html" style="color:var(--ember);text-decoration:none;">← Back to Home</a>
-  </div>
+</main>
+<footer class="end">
+  <div><a class="signature" href="index.html"><img src="assets/icons/sapphire.svg" width="42" height="42" alt="">8 Legged Wonders</a><p>Premium tarantulas and expert care guidance for collectors worldwide.</p></div>
+  <div><strong>Collection</strong>
+      <a href="shop.html">Shop</a>
+      <a href="species.html">Species</a>
+      <a href="supplies.html">Supplies</a>
+      <a href="gallery.html">Gallery</a></div>
+  <div><strong>Information</strong>
+      <a href="care-guides.html">Care Guides</a>
+      <a href="permits.html">Permits</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Contact</a></div>
+  <small>© 2026 8 Legged Wonders. All rights reserved.</small>
 </footer>
 </div>
-<script src="js/ambient.js"></script>
+
 <script>
 (function(){
 // Form submit

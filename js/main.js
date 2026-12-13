@@ -73,6 +73,7 @@ function initializeNavigation() {
     // Navbar scroll effect
     window.addEventListener('scroll', () => {
         const navbar = document.querySelector('.navbar');
+        if (!navbar) return;
         if (window.scrollY > 50) {
             navbar.style.background = 'rgba(10, 10, 10, 0.95)';
         } else {

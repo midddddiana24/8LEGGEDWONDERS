@@ -3,29 +3,18 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>About Us — 8 Legged Wonders</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
 <style>
-:root{--void:#020205;--crimson:#8B0000;--blood:#C40000;--ember:#FF4500;--amber:#C5A028;--ash:#E8DFCF;--ghost:#8A8A8A;--glass:rgba(255,255,255,0.03);--glass-b:rgba(255,255,255,0.07);--ease:cubic-bezier(0.32,0.72,0,1);}
+:root{--glass:rgba(255,255,255,0.03)}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;}
-#c{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
-.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");}
+
+
 .page{position:relative;z-index:10;}
-.nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:100;width:calc(100% - 40px);max-width:1200px;}
-.nav-pill{background:rgba(2,2,5,0.82);backdrop-filter:blur(24px);border:1px solid var(--glass-b);border-radius:100px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.nav-mark{width:30px;height:30px;background:var(--crimson);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
-.nav-brand{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--ash);letter-spacing:0.04em;}
-.nav-links{display:flex;gap:28px;list-style:none;}
-.nav-links a{color:var(--ghost);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.4s;}
-.nav-links a:hover,.nav-links a.act{color:var(--ash);}
-.nav-cta{background:var(--crimson);color:var(--ash);border:none;border-radius:100px;padding:10px 22px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.4s;}
-.nav-cta:hover{background:var(--blood);}
+
 /* HERO */
 .about-hero{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 60px;position:relative;}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(139,0,0,0.1);border:1px solid rgba(139,0,0,0.3);border-radius:100px;padding:5px 14px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#FF6633;margin-bottom:24px;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(51,99,199,0.1);border:1px solid rgba(51,99,199,0.3);border-radius:100px;padding:5px 14px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#8cadff;margin-bottom:24px;}
 .about-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,8vw,100px);font-weight:300;line-height:0.90;letter-spacing:-0.025em;color:var(--ash);margin-bottom:22px;}
 .about-h1 em{font-style:italic;color:var(--ember);}
 .about-lead{font-size:clamp(15px,2vw,18px);color:var(--ghost);max-width:560px;line-height:1.8;font-weight:300;}
@@ -38,7 +27,7 @@ body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-se
 .story{max-width:1240px;margin:0 auto;padding:0 24px 100px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
 .story-img{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;}
 .story-img img{width:100%;height:100%;object-fit:cover;}
-.story-glow{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(139,0,0,0.2),transparent 70%);}
+.story-glow{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(51,99,199,0.2),transparent 70%);}
 .story-label{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--ember);margin-bottom:18px;}
 .story-label::before{content:'';display:block;width:18px;height:1px;background:var(--ember);}
 .story-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4.5vw,58px);font-weight:300;line-height:1.05;letter-spacing:-0.02em;margin-bottom:22px;}
@@ -53,18 +42,18 @@ body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-se
 .tl-item{display:flex;gap:24px;margin-bottom:40px;opacity:0;transform:translateX(-24px);}
 .tl-item.vis{opacity:1;transform:translateX(0);transition:all 0.8s var(--ease);}
 .tl-left{display:flex;flex-direction:column;align-items:center;gap:0;}
-.tl-dot{width:14px;height:14px;background:var(--crimson);border-radius:50%;flex-shrink:0;border:2px solid rgba(139,0,0,0.4);}
-.tl-line{width:1px;flex:1;background:linear-gradient(to bottom,rgba(139,0,0,0.4),transparent);min-height:40px;}
+.tl-dot{width:14px;height:14px;background:var(--crimson);border-radius:50%;flex-shrink:0;border:2px solid rgba(51,99,199,0.4);}
+.tl-line{width:1px;flex:1;background:linear-gradient(to bottom,rgba(51,99,199,0.4),transparent);min-height:40px;}
 .tl-year{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ember);letter-spacing:0.1em;margin-bottom:6px;}
 .tl-t{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:var(--ash);margin-bottom:6px;}
 .tl-d{font-size:13px;color:var(--ghost);line-height:1.75;}
 /* VALUES */
-.values{background:rgba(139,0,0,0.04);border-top:1px solid rgba(139,0,0,0.1);border-bottom:1px solid rgba(139,0,0,0.1);padding:100px 24px;}
+.values{background:rgba(51,99,199,0.04);border-top:1px solid rgba(51,99,199,0.1);border-bottom:1px solid rgba(51,99,199,0.1);padding:100px 24px;}
 .values-inner{max-width:1240px;margin:0 auto;}
 .val-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;}
 .val-card{background:rgba(255,255,255,0.025);border:1px solid var(--glass-b);border-radius:20px;padding:32px 24px;opacity:0;transform:translateY(24px);transition:all 0.6s var(--ease);}
 .val-card.vis{opacity:1;transform:translateY(0);}
-.val-card:hover{border-color:rgba(139,0,0,0.25);transform:translateY(-4px)!important;}
+.val-card:hover{border-color:rgba(51,99,199,0.25);transform:translateY(-4px)!important;}
 .val-ico{font-size:32px;margin-bottom:16px;}
 .val-t{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:var(--ash);margin-bottom:10px;}
 .val-d{font-size:13px;color:var(--ghost);line-height:1.75;}
@@ -77,7 +66,7 @@ body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-se
 .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
 .team-card{background:rgba(255,255,255,0.02);border:1px solid var(--glass-b);border-radius:22px;overflow:hidden;opacity:0;transform:translateY(30px);transition:all 0.6s var(--ease);}
 .team-card.vis{opacity:1;transform:translateY(0);}
-.team-card:hover{border-color:rgba(139,0,0,0.25);transform:translateY(-4px)!important;}
+.team-card:hover{border-color:rgba(51,99,199,0.25);transform:translateY(-4px)!important;}
 .team-img{aspect-ratio:3/2;overflow:hidden;position:relative;}
 .team-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s var(--ease);}
 .team-card:hover .team-img img{transform:scale(1.05);}
@@ -86,7 +75,7 @@ body{background:var(--void);color:var(--ash);font-family:'Space Grotesk',sans-se
 .team-role{font-size:11px;color:var(--ember);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:10px;font-family:'JetBrains Mono',monospace;}
 .team-bio{font-size:13px;color:var(--ghost);line-height:1.7;}
 /* CTA */
-.about-cta{text-align:center;padding:100px 24px;background:radial-gradient(ellipse at center,rgba(139,0,0,0.1),transparent 70%);}
+.about-cta{text-align:center;padding:100px 24px;background:radial-gradient(ellipse at center,rgba(51,99,199,0.1),transparent 70%);}
 .about-cta h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,68px);font-weight:300;margin-bottom:22px;}
 .about-cta h2 em{font-style:italic;color:var(--ember);}
 .about-cta p{font-size:15px;color:var(--ghost);max-width:440px;margin:0 auto 40px;line-height:1.75;}
@@ -100,24 +89,34 @@ footer{border-top:1px solid var(--glass-b);padding:40px 24px 28px;}
 @media(max-width:900px){.story{grid-template-columns:1fr;}.team-grid{grid-template-columns:1fr 1fr;}.val-grid{grid-template-columns:1fr 1fr;}.nav-links{display:none;}}
 @media(max-width:600px){.team-grid{grid-template-columns:1fr;}.val-grid{grid-template-columns:1fr;}}
 </style>
+<link rel="icon" href="assets/icons/sapphire.svg">
+<link rel="stylesheet" href="css/sapphire.css">
+<script defer src="js/sapphire.js"></script>
 </head>
-<body>
-<canvas id="c"></canvas>
-<div class="grain"></div>
+<body class="site about">
+
 <div class="page">
-<nav class="nav">
-  <div class="nav-pill">
-    <a href="index.html" class="nav-logo"><div class="nav-mark">🕷</div><span class="nav-brand">8 Legged Wonders</span></a>
-    <ul class="nav-links">
-      <li><a href="shop.html">Shop</a></li>
-      <li><a href="species.html">Species</a></li>
-      <li><a href="care-guides.html">Care</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
-      <li><a href="about.html" class="act">About</a></li>
-    </ul>
-    <button class="nav-cta" onclick="location.href='contact.html'">Contact Us</button>
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <a class="signature" href="index.html"><img src="assets/icons/sapphire.svg" width="42" height="42" alt="">8 Legged Wonders</a>
+  <nav id="routes" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="species.html">Species</a>
+      <a href="care-guides.html">Care Guides</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="supplies.html">Supplies</a>
+      <a href="permits.html">Permits</a>
+  </nav>
+  <div class="utilities">
+
+    <a class="bag" href="cart.html" aria-label="View cart"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 7h16l1 14H3z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><b>Cart</b></a>
+    <button id="menuToggle" aria-controls="routes" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
   </div>
-</nav>
+</header>
+<main id="content" tabindex="-1">
 
 <section class="about-hero">
   <div class="eyebrow">Our Story</div>
@@ -132,7 +131,7 @@ footer{border-top:1px solid var(--glass-b);padding:40px 24px 28px;}
 
 <div class="story">
   <div class="story-img">
-    <img src="assets/images/about-founder.jpg" alt="Founder" onerror="this.style.background='linear-gradient(135deg,#1a0500,#0a0205)';this.style.minHeight='400px';this.alt='';">
+    <video controls playsinline preload="none" poster="assets/images/sapphire.webp" src="assets/videos/VIDEO1.mp4" aria-label="8 Legged Wonders story"></video>
     <div class="story-glow"></div>
   </div>
   <div>
@@ -180,15 +179,15 @@ footer{border-top:1px solid var(--glass-b);padding:40px 24px 28px;}
   <h2 class="team-h2">Meet the <em>Keepers</em></h2>
   <div class="team-grid">
     <div class="team-card">
-      <div class="team-img"><img src="assets/images/team1.jpg" alt="Marcus" onerror="this.parentElement.style.background='linear-gradient(135deg,#1a0500,#0a0205)';this.style.display='none';"></div>
+      <div class="team-img"><span aria-hidden="true">MR</span></div>
       <div class="team-info"><div class="team-name">Marcus Rivera</div><div class="team-role">Founder &amp; Head Keeper</div><p class="team-bio">15+ years keeping tarantulas across 120+ species. BSc Zoology. Passionate about Poecilotheria conservation.</p></div>
     </div>
     <div class="team-card">
-      <div class="team-img"><img src="assets/images/team2.jpg" alt="Sofia" onerror="this.parentElement.style.background='linear-gradient(135deg,#0a0205,#1a0500)';this.style.display='none';"></div>
+      <div class="team-img"><span aria-hidden="true">SC</span></div>
       <div class="team-info"><div class="team-name">Sofia Chen</div><div class="team-role">Head of Operations</div><p class="team-bio">Former wildlife compliance officer. Manages all CITES documentation, international shipping, and legal affairs.</p></div>
     </div>
     <div class="team-card">
-      <div class="team-img"><img src="assets/images/team3.jpg" alt="Diego" onerror="this.parentElement.style.background='linear-gradient(135deg,#050a00,#1a0500)';this.style.display='none';"></div>
+      <div class="team-img"><span aria-hidden="true">DR</span></div>
       <div class="team-info"><div class="team-name">Diego Reyes</div><div class="team-role">Senior Keeper &amp; Photographer</div><p class="team-bio">Specialis in arboreal species. Responsible for our species photography and husbandry protocols.</p></div>
     </div>
   </div>
@@ -204,33 +203,22 @@ footer{border-top:1px solid var(--glass-b);padding:40px 24px 28px;}
   </div>
 </section>
 
-<footer>
-  <div class="foot-bottom">
-    <span>© 2026 8 Legged Wonders</span>
-    <a href="index.html" style="color:var(--ember);text-decoration:none;">← Back to Home</a>
-  </div>
+</main>
+<footer class="end">
+  <div><a class="signature" href="index.html"><img src="assets/icons/sapphire.svg" width="42" height="42" alt="">8 Legged Wonders</a><p>Premium tarantulas and expert care guidance for collectors worldwide.</p></div>
+  <div><strong>Collection</strong>
+      <a href="shop.html">Shop</a>
+      <a href="species.html">Species</a>
+      <a href="supplies.html">Supplies</a>
+      <a href="gallery.html">Gallery</a></div>
+  <div><strong>Information</strong>
+      <a href="care-guides.html">Care Guides</a>
+      <a href="permits.html">Permits</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="contact.html">Contact</a></div>
+  <small>© 2026 8 Legged Wonders. All rights reserved.</small>
 </footer>
 </div>
-<script src="js/ambient.js"></script>
-<script>
-(function(){
-// Scroll reveals
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});
-},{threshold:0.12});
-document.querySelectorAll('.tl-item,.val-card,.team-card').forEach((c,i)=>{c.style.transitionDelay=(i%3)*0.1+'s';obs.observe(c);});
 
-// Animations (GSAP optional)
-function initAnims(){
-  if(!window.gsap||!window.ScrollTrigger)return;
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.from('.pg-eyebrow',{opacity:0,y:16,duration:0.8,ease:'expo.out',delay:0.2});
-  gsap.from('.pg-h1',{opacity:0,y:40,duration:1.0,ease:'expo.out',delay:0.35});
-  gsap.from('.pg-sub',{opacity:0,y:24,duration:0.9,ease:'expo.out',delay:0.5});
-}
-if(window.gsap&&window.ScrollTrigger){initAnims();}
-else{window.addEventListener('load',initAnims);}
-})();
-</script>
 </body>
 </html>
